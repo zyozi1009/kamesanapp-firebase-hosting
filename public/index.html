@@ -597,6 +597,29 @@
             text-decoration: underline;
         }
 
+        .support-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #ffffff;
+            background: linear-gradient(100deg, var(--accent), var(--accent-strong));
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .support-button:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .support-thanks {
+            margin-top: 16px !important;
+        }
+
         .footer {
             width: min(1500px, 93vw);
             margin: 0 auto 30px;
@@ -665,7 +688,8 @@
         <article class="info-card">
             <h3 id="support-title"></h3>
             <p id="support-text"></p>
-            <a class="text-link" id="support-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <a class="support-button" id="support-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+            <p class="support-thanks" id="support-thanks"></p>
         </article>
         <article class="info-card">
             <h3 id="privacy-title"></h3>
@@ -686,7 +710,7 @@
     <p class="copyright">Copyright &copy; 2017 Kamesan App</p>
 </footer>
 
-<script src="i18n.js?v=f8c4c6a"></script>
+<script src="i18n.js?v=7e43327"></script>
 <script>
     const STORAGE_KEY = "kamesan_language";
     const FALLBACK_LANG = "en";
@@ -767,6 +791,7 @@
         const supportLinkEl = document.getElementById("support-link");
         supportLinkEl.textContent = words.supportLink;
         supportLinkEl.setAttribute("href", words.supportUrl);
+        document.getElementById("support-thanks").textContent = words.supportThanks;
 
         document.getElementById("privacy-title").textContent = words.privacyTitle;
         document.getElementById("privacy-text").textContent = words.privacyText;

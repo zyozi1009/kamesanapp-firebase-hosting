@@ -203,6 +203,42 @@
             margin-top: 18px;
         }
 
+        .app-specific-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 2px solid #b7dceb;
+        }
+
+        .app-specific-title {
+            margin: 0;
+            font-size: 1.22rem;
+        }
+
+        .app-policy-group {
+            margin-top: 16px;
+            padding: 18px;
+            border: 1px solid #c9e7f4;
+            border-radius: 16px;
+            background: #f2faff;
+        }
+
+        .app-policy-group:first-child {
+            margin-top: 0;
+        }
+
+        .app-policy-group-title {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .app-policy-group-list {
+            margin-top: 8px;
+        }
+
+        .app-policy-group-list .policy-item:first-child {
+            padding-top: 10px;
+        }
+
         .policy-item {
             padding: 20px 0;
             border-top: 1px solid #cae6f3;
@@ -302,6 +338,11 @@
         <p class="intro" id="intro"></p>
         <div class="policy-list" id="policy-list"></div>
 
+        <section class="app-specific-section" aria-labelledby="app-specific-title">
+            <h2 class="app-specific-title" id="app-specific-title"></h2>
+            <div class="policy-list" id="app-specific-list"></div>
+        </section>
+
         <div class="contact-block">
             <h2 class="policy-title" id="contact-title"></h2>
             <p class="policy-text" id="contact-text"></p>
@@ -316,7 +357,7 @@
 </footer>
 
 <script src="i18n.js"></script>
-<script src="privacy-policy-i18n.js"></script>
+<script src="privacy-policy-i18n.js?v=aed0792"></script>
 <script>
     const STORAGE_KEY = "kamesan_language";
     const FALLBACK_LANG = "en";
@@ -374,6 +415,30 @@
         ).join("");
     }
 
+    function policyItemsHtml(items, headingTag) {
+        return items.map((item) => `
+            <section class="policy-item">
+                <${headingTag} class="policy-title">${escapeHtml(item.title)}</${headingTag}>
+                <p class="policy-text">${escapeHtml(item.text)}</p>
+            </section>
+        `).join("");
+    }
+
+    function renderPolicyItems(list, items) {
+        list.innerHTML = policyItemsHtml(items, "h3");
+    }
+
+    function renderAppPolicyGroups(list, groups) {
+        list.innerHTML = groups.map((group) => `
+            <section class="app-policy-group">
+                <h3 class="app-policy-group-title">${escapeHtml(group.title)}</h3>
+                <div class="app-policy-group-list">
+                    ${policyItemsHtml(group.items, "h4")}
+                </div>
+            </section>
+        `).join("");
+    }
+
     function setLanguage(selectedLanguage) {
         const language = SUPPORTED.has(selectedLanguage) ? selectedLanguage : FALLBACK_LANG;
         const uiWords = TEXT[language] || TEXT[FALLBACK_LANG];
@@ -392,14 +457,20 @@
         document.getElementById("contact-address").textContent = CONTACT_ADDRESS;
         document.getElementById("lang-switch-label").textContent = uiWords.languageLabel;
         document.querySelector(".footer-mail").setAttribute("aria-label", uiWords.mailAria);
+        document.getElementById("app-specific-title").textContent = APP_SPECIFIC_TITLES[language]
+            || APP_SPECIFIC_TITLES[FALLBACK_LANG];
 
-        const list = document.getElementById("policy-list");
-        list.innerHTML = words.policyItems.map((item) => `
-            <section class="policy-item">
-                <h2 class="policy-title">${escapeHtml(item.title)}</h2>
-                <p class="policy-text">${escapeHtml(item.text)}</p>
-            </section>
-        `).join("");
+        renderPolicyItems(document.getElementById("policy-list"), words.policyItems);
+        renderAppPolicyGroups(document.getElementById("app-specific-list"), [
+            {
+                title: APP_POLICY_GROUP_TITLES.gomiHub[language] || APP_POLICY_GROUP_TITLES.gomiHub.en,
+                items: GOMIHUB_POLICY_APPENDIX[language] || GOMIHUB_POLICY_APPENDIX.en
+            },
+            {
+                title: APP_POLICY_GROUP_TITLES.squareCrop[language] || APP_POLICY_GROUP_TITLES.squareCrop.en,
+                items: SQUARECROP_POLICY_APPENDIX[language] || SQUARECROP_POLICY_APPENDIX.en
+            }
+        ]);
 
         const select = document.getElementById("lang-select");
         select.setAttribute("aria-label", uiWords.languageLabel);

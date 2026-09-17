@@ -863,10 +863,44 @@ const POLICY_TEXT = {
     }
 };
 
+const APP_SPECIFIC_TITLES = {
+    en: "App-Specific Information",
+    de: "App-spezifische Informationen",
+    "es-ES": "Información específica de cada aplicación",
+    "es-419": "Información específica de cada app",
+    fr: "Informations spécifiques à chaque application",
+    id: "Informasi Khusus Aplikasi",
+    ja: "アプリ個別の案内",
+    ko: "앱별 안내",
+    "pt-BR": "Informações específicas de cada app",
+    "zh-CN": "应用专属说明",
+    "zh-TW": "應用程式專屬說明",
+    it: "Informazioni specifiche per app",
+    pl: "Informacje dotyczące poszczególnych aplikacji",
+    ru: "Информация для отдельных приложений",
+    hi: "ऐप-विशिष्ट जानकारी",
+    tr: "Uygulamaya Özel Bilgiler",
+    ar: "معلومات خاصة بكل تطبيق",
+    nl: "App-specifieke informatie",
+    vi: "Thông tin riêng cho từng ứng dụng",
+    th: "ข้อมูลเฉพาะของแต่ละแอป"
+};
+
+const APP_POLICY_GROUP_TITLES = {
+    gomiHub: {
+        en: "Minna no Gomi no Hi (GomiHub)",
+        ja: "「みんなのごみの日」（GomiHub）"
+    },
+    squareCrop: {
+        en: "Batch Square Crop",
+        ja: "「一括正方形 トリミング＆余白追加」"
+    }
+};
+
 const GOMIHUB_POLICY_APPENDIX = {
     en: [
         {
-            title: "Additional Notice for Minna no Gomi no Hi (GomiHub)",
+            title: "Scope and Data",
             text: "This notice applies to the Android and iOS versions of Minna no Gomi no Hi (GomiHub). When the relevant features are used, the app may handle the following information:\n- Anonymous user IDs issued by Firebase Authentication\n- Public schedule content and related metadata, including an area, collection rules, descriptions, reference URLs, timestamps, and the anonymous ID of the publisher\n- Schedule-application records, Good/Bad feedback, reports, and any report note entered by the user\n- Device, network, advertising, and app-interaction information processed by Google Mobile Ads / AdMob for ad delivery and measurement\nPublic schedules and the information needed to display, manage, or moderate them may be visible to other users. Do not enter personal information in a schedule title, area, description, reference URL, or report note."
         },
         {
@@ -888,7 +922,7 @@ const GOMIHUB_POLICY_APPENDIX = {
     ],
     ja: [
         {
-            title: "「みんなのごみの日」（GomiHub）の対象範囲と情報",
+            title: "対象範囲と情報",
             text: "本補足は「みんなのごみの日」（GomiHub）の Android 版および iOS 版に適用されます。関連機能を利用する場合、以下の情報を取り扱うことがあります。\n・Firebase Authentication が発行する匿名ユーザーID\n・公開するスケジュールの内容および関連情報（地域、収集ルール、説明メモ、参考URL、日時、公開者の匿名ID等）\n・スケジュールの適用記録、Good／Badの評価、通報および利用者が入力した通報メモ\n・Google Mobile Ads / AdMob が広告配信・効果測定のために処理する端末情報、ネットワーク情報、広告関連情報、アプリ操作情報\n公開スケジュールおよびその表示・管理・審査に必要な情報は、他の利用者に表示される場合があります。スケジュールの名称、地域、説明メモ、参考URL、通報メモには個人情報を入力しないでください。"
         },
         {
@@ -913,31 +947,31 @@ const GOMIHUB_POLICY_APPENDIX = {
 const SQUARECROP_POLICY_APPENDIX = {
     en: [{
         title: "Additional Notice for Batch Square Crop",
-        text: "This notice applies to Batch Square Crop (Android package: kamesan.squarecrop). Photos selected in the app are processed on the device for cropping, adding margins, previewing, and exporting. The image files and their visual content are not uploaded to servers operated by Kamesan App. Exported images are saved to device storage.\nThe app uses Google Mobile Ads / AdMob and Google's User Messaging Platform (UMP) for advertising and consent management. Under Google's policies, these services may process device and advertising identifiers, IP address and approximate location inferred from it, ad impressions, clicks and other interactions, consent choices, and diagnostic information. Advertising communications are separate from photo processing; the app does not provide selected photos to these advertising services."
+        text: "This notice applies to Batch Square Crop (Android package: kamesan.squarecrop; iOS bundle ID: kamesan.squarecrop.ios). Photos selected in the app are processed on the device for cropping, adding margins, previewing, and exporting. The image files and their visual content are not uploaded to servers operated by Kamesan App. Exported images are saved to device storage.\nThe app uses Google Mobile Ads / AdMob and Google's User Messaging Platform (UMP) for advertising and consent management. Under Google's policies, these services may process device and advertising identifiers, IP address and approximate location inferred from it, ad impressions, clicks and other interactions, consent choices, and diagnostic information. Advertising communications are separate from photo processing; the app does not provide selected photos to these advertising services."
     }],
     de: [{
         title: "Zusätzlicher Hinweis für Batch Square Crop",
-        text: "Dieser Hinweis gilt für Batch Square Crop (Android-Paket: kamesan.squarecrop). In der App ausgewählte Fotos werden auf dem Gerät verarbeitet, um sie zuzuschneiden, Ränder hinzuzufügen, eine Vorschau anzuzeigen und sie zu exportieren. Die Bilddateien und ihre visuellen Inhalte werden nicht auf Server von Kamesan App hochgeladen. Exportierte Bilder werden im Gerätespeicher gespeichert.\nDie App verwendet Google Mobile Ads / AdMob und die User Messaging Platform (UMP) von Google für Werbung und Einwilligungsverwaltung. Gemäß den Richtlinien von Google können diese Dienste Geräte- und Werbekennungen, die IP-Adresse und den daraus abgeleiteten ungefähren Standort, Anzeigenimpressionen, Klicks und andere Interaktionen, Einwilligungsentscheidungen sowie Diagnoseinformationen verarbeiten. Die Werbekommunikation ist von der Fotoverarbeitung getrennt; die App stellt diesen Werbediensten keine ausgewählten Fotos bereit."
+        text: "Dieser Hinweis gilt für Batch Square Crop (Android-Paket: kamesan.squarecrop; iOS-Bundle-ID: kamesan.squarecrop.ios). In der App ausgewählte Fotos werden auf dem Gerät verarbeitet, um sie zuzuschneiden, Ränder hinzuzufügen, eine Vorschau anzuzeigen und sie zu exportieren. Die Bilddateien und ihre visuellen Inhalte werden nicht auf Server von Kamesan App hochgeladen. Exportierte Bilder werden im Gerätespeicher gespeichert.\nDie App verwendet Google Mobile Ads / AdMob und die User Messaging Platform (UMP) von Google für Werbung und Einwilligungsverwaltung. Gemäß den Richtlinien von Google können diese Dienste Geräte- und Werbekennungen, die IP-Adresse und den daraus abgeleiteten ungefähren Standort, Anzeigenimpressionen, Klicks und andere Interaktionen, Einwilligungsentscheidungen sowie Diagnoseinformationen verarbeiten. Die Werbekommunikation ist von der Fotoverarbeitung getrennt; die App stellt diesen Werbediensten keine ausgewählten Fotos bereit."
     }],
     "es-ES": [{
         title: "Aviso adicional para Batch Square Crop",
-        text: "Este aviso se aplica a Batch Square Crop (paquete de Android: kamesan.squarecrop). Las fotos seleccionadas en la app se procesan en el dispositivo para recortarlas, añadir márgenes, previsualizarlas y exportarlas. Los archivos de imagen y su contenido visual no se suben a servidores operados por Kamesan App. Las imágenes exportadas se guardan en el almacenamiento del dispositivo.\nLa app utiliza Google Mobile Ads / AdMob y la User Messaging Platform (UMP) de Google para la publicidad y la gestión del consentimiento. De acuerdo con las políticas de Google, estos servicios pueden tratar identificadores del dispositivo y publicitarios, la dirección IP y la ubicación aproximada deducida de ella, impresiones de anuncios, clics y otras interacciones, decisiones de consentimiento e información de diagnóstico. Las comunicaciones publicitarias están separadas del procesamiento de las fotos; la app no proporciona las fotos seleccionadas a estos servicios publicitarios."
+        text: "Este aviso se aplica a Batch Square Crop (paquete de Android: kamesan.squarecrop; ID de paquete de iOS: kamesan.squarecrop.ios). Las fotos seleccionadas en la app se procesan en el dispositivo para recortarlas, añadir márgenes, previsualizarlas y exportarlas. Los archivos de imagen y su contenido visual no se suben a servidores operados por Kamesan App. Las imágenes exportadas se guardan en el almacenamiento del dispositivo.\nLa app utiliza Google Mobile Ads / AdMob y la User Messaging Platform (UMP) de Google para la publicidad y la gestión del consentimiento. De acuerdo con las políticas de Google, estos servicios pueden tratar identificadores del dispositivo y publicitarios, la dirección IP y la ubicación aproximada deducida de ella, impresiones de anuncios, clics y otras interacciones, decisiones de consentimiento e información de diagnóstico. Las comunicaciones publicitarias están separadas del procesamiento de las fotos; la app no proporciona las fotos seleccionadas a estos servicios publicitarios."
     }],
     "es-419": [{
         title: "Aviso adicional para Batch Square Crop",
-        text: "Este aviso se aplica a Batch Square Crop (paquete de Android: kamesan.squarecrop). Las fotos seleccionadas en la app se procesan en el dispositivo para recortarlas, agregar márgenes, previsualizarlas y exportarlas. Los archivos de imagen y su contenido visual no se suben a servidores operados por Kamesan App. Las imágenes exportadas se guardan en el almacenamiento del dispositivo.\nLa app utiliza Google Mobile Ads / AdMob y la User Messaging Platform (UMP) de Google para publicidad y gestión del consentimiento. De acuerdo con las políticas de Google, estos servicios pueden procesar identificadores del dispositivo y publicitarios, la dirección IP y la ubicación aproximada inferida de ella, impresiones de anuncios, clics y otras interacciones, decisiones de consentimiento e información de diagnóstico. Las comunicaciones publicitarias están separadas del procesamiento de las fotos; la app no proporciona las fotos seleccionadas a estos servicios publicitarios."
+        text: "Este aviso se aplica a Batch Square Crop (paquete de Android: kamesan.squarecrop; ID de paquete de iOS: kamesan.squarecrop.ios). Las fotos seleccionadas en la app se procesan en el dispositivo para recortarlas, agregar márgenes, previsualizarlas y exportarlas. Los archivos de imagen y su contenido visual no se suben a servidores operados por Kamesan App. Las imágenes exportadas se guardan en el almacenamiento del dispositivo.\nLa app utiliza Google Mobile Ads / AdMob y la User Messaging Platform (UMP) de Google para publicidad y gestión del consentimiento. De acuerdo con las políticas de Google, estos servicios pueden procesar identificadores del dispositivo y publicitarios, la dirección IP y la ubicación aproximada inferida de ella, impresiones de anuncios, clics y otras interacciones, decisiones de consentimiento e información de diagnóstico. Las comunicaciones publicitarias están separadas del procesamiento de las fotos; la app no proporciona las fotos seleccionadas a estos servicios publicitarios."
     }],
     fr: [{
         title: "Avis complémentaire pour Batch Square Crop",
-        text: "Le présent avis s'applique à Batch Square Crop (package Android : kamesan.squarecrop). Les photos sélectionnées dans l'application sont traitées sur l'appareil pour le recadrage, l'ajout de marges, l'aperçu et l'exportation. Les fichiers image et leur contenu visuel ne sont pas téléversés vers des serveurs exploités par Kamesan App. Les images exportées sont enregistrées dans le stockage de l'appareil.\nL'application utilise Google Mobile Ads / AdMob et la User Messaging Platform (UMP) de Google pour la publicité et la gestion du consentement. Conformément aux règles de Google, ces services peuvent traiter les identifiants de l'appareil et publicitaires, l'adresse IP et la localisation approximative qui en est déduite, les impressions publicitaires, les clics et autres interactions, les choix de consentement et les informations de diagnostic. Les communications publicitaires sont distinctes du traitement des photos ; l'application ne fournit pas les photos sélectionnées à ces services publicitaires."
+        text: "Le présent avis s'applique à Batch Square Crop (package Android : kamesan.squarecrop ; identifiant de bundle iOS : kamesan.squarecrop.ios). Les photos sélectionnées dans l'application sont traitées sur l'appareil pour le recadrage, l'ajout de marges, l'aperçu et l'exportation. Les fichiers image et leur contenu visuel ne sont pas téléversés vers des serveurs exploités par Kamesan App. Les images exportées sont enregistrées dans le stockage de l'appareil.\nL'application utilise Google Mobile Ads / AdMob et la User Messaging Platform (UMP) de Google pour la publicité et la gestion du consentement. Conformément aux règles de Google, ces services peuvent traiter les identifiants de l'appareil et publicitaires, l'adresse IP et la localisation approximative qui en est déduite, les impressions publicitaires, les clics et autres interactions, les choix de consentement et les informations de diagnostic. Les communications publicitaires sont distinctes du traitement des photos ; l'application ne fournit pas les photos sélectionnées à ces services publicitaires."
     }],
     id: [{
         title: "Pemberitahuan Tambahan untuk Batch Square Crop",
-        text: "Pemberitahuan ini berlaku untuk Batch Square Crop (paket Android: kamesan.squarecrop). Foto yang dipilih di aplikasi diproses di perangkat untuk memotong, menambahkan margin, melihat pratinjau, dan mengekspor. File gambar dan konten visualnya tidak diunggah ke server yang dioperasikan oleh Kamesan App. Gambar hasil ekspor disimpan di penyimpanan perangkat.\nAplikasi menggunakan Google Mobile Ads / AdMob dan User Messaging Platform (UMP) Google untuk iklan dan pengelolaan persetujuan. Berdasarkan kebijakan Google, layanan ini dapat memproses pengenal perangkat dan iklan, alamat IP dan perkiraan lokasi yang disimpulkan darinya, tayangan iklan, klik dan interaksi lainnya, pilihan persetujuan, serta informasi diagnostik. Komunikasi iklan terpisah dari pemrosesan foto; aplikasi tidak memberikan foto yang dipilih kepada layanan iklan tersebut."
+        text: "Pemberitahuan ini berlaku untuk Batch Square Crop (paket Android: kamesan.squarecrop; ID bundel iOS: kamesan.squarecrop.ios). Foto yang dipilih di aplikasi diproses di perangkat untuk memotong, menambahkan margin, melihat pratinjau, dan mengekspor. File gambar dan konten visualnya tidak diunggah ke server yang dioperasikan oleh Kamesan App. Gambar hasil ekspor disimpan di penyimpanan perangkat.\nAplikasi menggunakan Google Mobile Ads / AdMob dan User Messaging Platform (UMP) Google untuk iklan dan pengelolaan persetujuan. Berdasarkan kebijakan Google, layanan ini dapat memproses pengenal perangkat dan iklan, alamat IP dan perkiraan lokasi yang disimpulkan darinya, tayangan iklan, klik dan interaksi lainnya, pilihan persetujuan, serta informasi diagnostik. Komunikasi iklan terpisah dari pemrosesan foto; aplikasi tidak memberikan foto yang dipilih kepada layanan iklan tersebut."
     }],
     ja: [{
-        title: "「Batch Square Crop」に関する補足",
-        text: "本補足は「Batch Square Crop」（Android パッケージ名: kamesan.squarecrop）に適用されます。本アプリで選択した写真は、切り抜き、余白追加、プレビューおよび書き出しのために端末内で処理されます。画像ファイルおよびその画像内容を、Kamesan App が運営するサーバーへアップロードすることはありません。書き出した画像は端末のストレージへ保存されます。\n本アプリは、広告配信および同意管理のために Google Mobile Ads / AdMob と Google User Messaging Platform（UMP）を利用します。これらのサービスでは、Google のポリシーに基づき、端末識別子・広告識別子、IPアドレスおよびそこから推定されるおおよその位置情報、広告の表示・クリック等の操作情報、同意の選択、診断情報が処理される場合があります。広告に関する通信は写真処理とは独立しており、本アプリが選択した写真をこれらの広告サービスへ提供することはありません。"
+        title: "画像・広告・保存先について",
+        text: "本補足は「一括正方形 トリミング＆余白追加」（Android パッケージ名: kamesan.squarecrop、iOS Bundle ID: kamesan.squarecrop.ios）に適用されます。本アプリで選択した写真は、切り抜き、余白追加、プレビューおよび書き出しのために端末内で処理されます。画像ファイルおよびその画像内容を、Kamesan App が運営するサーバーへアップロードすることはありません。書き出した画像は端末のストレージへ保存されます。\n本アプリは、広告配信および同意管理のために Google Mobile Ads / AdMob と Google User Messaging Platform（UMP）を利用します。これらのサービスでは、Google のポリシーに基づき、端末識別子・広告識別子、IPアドレスおよびそこから推定されるおおよその位置情報、広告の表示・クリック等の操作情報、同意の選択、診断情報が処理される場合があります。広告に関する通信は写真処理とは独立しており、本アプリが選択した写真をこれらの広告サービスへ提供することはありません。"
     }],
     ko: [{
         title: "Batch Square Crop 추가 안내",
@@ -993,10 +1027,103 @@ const SQUARECROP_POLICY_APPENDIX = {
     }]
 };
 
-for (const [language, words] of Object.entries(POLICY_TEXT)) {
-    words.policyItems = [
-        ...words.policyItems,
-        ...(GOMIHUB_POLICY_APPENDIX[language] || GOMIHUB_POLICY_APPENDIX.en),
-        ...(SQUARECROP_POLICY_APPENDIX[language] || SQUARECROP_POLICY_APPENDIX.en)
-    ];
+// Keep the shared notice precise while the Android and iOS editions use distinct identifiers.
+// The identifier itself is intentionally left in its canonical form in every language.
+for (const notices of Object.values(SQUARECROP_POLICY_APPENDIX)) {
+    for (const notice of notices) {
+        notice.text = notice.text
+            .replace("kamesan.squarecrop)", "kamesan.squarecrop; iOS bundle ID: kamesan.squarecrop.ios)")
+            .replace("kamesan.squarecrop）", "kamesan.squarecrop；iOS Bundle ID: kamesan.squarecrop.ios）");
+    }
+}
+
+const SQUARECROP_DATA_HANDLING_APPENDIX = {
+    en: [{
+        title: "Accounts, storage, and cloud destinations",
+        text: "Batch Square Crop has no user accounts, does not use Firebase Analytics, and does not operate image storage. If you choose a cloud-backed document provider as the export destination, that provider may upload the exported file under its own policy. Kamesan App does not receive selected or exported images."
+    }],
+    de: [{
+        title: "Konten, Speicher und Cloud-Ziele",
+        text: "Batch Square Crop hat keine Benutzerkonten, verwendet kein Firebase Analytics und betreibt keinen Bildspeicher. Wenn Sie einen cloudbasierten Dokumentanbieter als Exportziel auswählen, kann dieser Anbieter die exportierte Datei gemäß seiner eigenen Richtlinie hochladen. Kamesan App erhält keine ausgewählten oder exportierten Bilder."
+    }],
+    "es-ES": [{
+        title: "Cuentas, almacenamiento y destinos en la nube",
+        text: "Batch Square Crop no tiene cuentas de usuario, no utiliza Firebase Analytics ni opera almacenamiento de imágenes. Si eliges un proveedor de documentos con almacenamiento en la nube como destino de exportación, dicho proveedor puede subir el archivo exportado conforme a su propia política. Kamesan App no recibe las imágenes seleccionadas ni las exportadas."
+    }],
+    "es-419": [{
+        title: "Cuentas, almacenamiento y destinos en la nube",
+        text: "Batch Square Crop no tiene cuentas de usuario, no usa Firebase Analytics ni opera almacenamiento de imágenes. Si eliges un proveedor de documentos con respaldo en la nube como destino de exportación, ese proveedor puede subir el archivo exportado según su propia política. Kamesan App no recibe las imágenes seleccionadas ni las exportadas."
+    }],
+    fr: [{
+        title: "Comptes, stockage et destinations cloud",
+        text: "Batch Square Crop ne propose aucun compte utilisateur, n'utilise pas Firebase Analytics et n'exploite aucun stockage d'images. Si vous choisissez un fournisseur de documents associé au cloud comme destination d'exportation, ce fournisseur peut téléverser le fichier exporté selon sa propre politique. Kamesan App ne reçoit ni les images sélectionnées ni les images exportées."
+    }],
+    id: [{
+        title: "Akun, penyimpanan, dan tujuan cloud",
+        text: "Batch Square Crop tidak memiliki akun pengguna, tidak menggunakan Firebase Analytics, dan tidak mengoperasikan penyimpanan gambar. Jika Anda memilih penyedia dokumen berbasis cloud sebagai tujuan ekspor, penyedia tersebut dapat mengunggah file hasil ekspor sesuai kebijakannya sendiri. Kamesan App tidak menerima gambar yang dipilih maupun diekspor."
+    }],
+    ja: [{
+        title: "アカウント・保存先・クラウド保存先について",
+        text: "Batch Square Crop はユーザーアカウントを作成せず、Firebase Analytics および開発者が運営する画像保管サービスを利用しません。書き出し先としてクラウド連携のドキュメントプロバイダを選択した場合、書き出したファイルはそのプロバイダ自身のポリシーに従ってアップロードされることがあります。Kamesan App が選択した画像または書き出した画像を受け取ることはありません。"
+    }],
+    ko: [{
+        title: "계정, 저장소 및 클라우드 대상",
+        text: "Batch Square Crop은 사용자 계정을 제공하지 않고 Firebase Analytics를 사용하지 않으며 이미지 저장소를 운영하지 않습니다. 내보내기 대상으로 클라우드 기반 문서 제공업체를 선택하면 해당 제공업체는 자체 정책에 따라 내보낸 파일을 업로드할 수 있습니다. Kamesan App은 선택한 이미지나 내보낸 이미지를 받지 않습니다."
+    }],
+    "pt-BR": [{
+        title: "Contas, armazenamento e destinos na nuvem",
+        text: "O Batch Square Crop não possui contas de usuário, não usa Firebase Analytics nem opera armazenamento de imagens. Se você escolher um provedor de documentos com armazenamento na nuvem como destino de exportação, esse provedor poderá enviar o arquivo exportado de acordo com sua própria política. A Kamesan App não recebe imagens selecionadas nem exportadas."
+    }],
+    "zh-CN": [{
+        title: "帐户、存储和云端目标位置",
+        text: "Batch Square Crop 不提供用户帐户、不使用 Firebase Analytics，也不运营图片存储服务。若您选择云端文档提供方作为导出位置，该提供方可能会依照其自身政策上传导出的文件。Kamesan App 不会接收所选图片或导出图片。"
+    }],
+    "zh-TW": [{
+        title: "帳戶、儲存與雲端目的地",
+        text: "Batch Square Crop 不提供使用者帳戶、不使用 Firebase Analytics，也不營運圖片儲存服務。若您選擇雲端文件提供者作為匯出目的地，該提供者可能會依其自身政策上傳匯出的檔案。Kamesan App 不會接收所選圖片或匯出圖片。"
+    }],
+    it: [{
+        title: "Account, archiviazione e destinazioni cloud",
+        text: "Batch Square Crop non offre account utente, non utilizza Firebase Analytics e non gestisce archivi di immagini. Se scegli come destinazione di esportazione un provider di documenti basato sul cloud, tale provider potrebbe caricare il file esportato secondo la propria informativa. Kamesan App non riceve né le immagini selezionate né quelle esportate."
+    }],
+    pl: [{
+        title: "Konta, pamięć i lokalizacje w chmurze",
+        text: "Batch Square Crop nie oferuje kont użytkowników, nie korzysta z Firebase Analytics i nie prowadzi magazynu obrazów. Jeśli jako miejsce eksportu wybierzesz dostawcę dokumentów działającego w chmurze, może on przesłać wyeksportowany plik zgodnie z własną polityką. Kamesan App nie otrzymuje wybranych ani wyeksportowanych obrazów."
+    }],
+    ru: [{
+        title: "Учётные записи, хранилище и облачные назначения",
+        text: "Batch Square Crop не использует учётные записи пользователей, Firebase Analytics и собственное хранилище изображений. Если выбрать облачного поставщика документов в качестве места экспорта, он может загрузить экспортированный файл в соответствии со своей политикой. Kamesan App не получает выбранные или экспортированные изображения."
+    }],
+    hi: [{
+        title: "खाते, संग्रहण और क्लाउड गंतव्य",
+        text: "Batch Square Crop में उपयोगकर्ता खाते नहीं हैं, Firebase Analytics का उपयोग नहीं होता और यह इमेज संग्रहण संचालित नहीं करता। यदि आप निर्यात गंतव्य के रूप में क्लाउड-आधारित दस्तावेज़ प्रदाता चुनते हैं, तो वह प्रदाता अपनी नीति के अनुसार निर्यात की गई फ़ाइल अपलोड कर सकता है। Kamesan App को चुनी गई या निर्यात की गई इमेज प्राप्त नहीं होतीं।"
+    }],
+    tr: [{
+        title: "Hesaplar, depolama ve bulut hedefleri",
+        text: "Batch Square Crop kullanıcı hesabı sunmaz, Firebase Analytics kullanmaz ve görüntü depolama hizmeti işletmez. Dışa aktarma hedefi olarak bulut destekli bir belge sağlayıcısı seçerseniz, bu sağlayıcı dışa aktarılan dosyayı kendi politikasına göre yükleyebilir. Kamesan App seçilen veya dışa aktarılan görüntüleri almaz."
+    }],
+    ar: [{
+        title: "الحسابات والتخزين ووجهات السحابة",
+        text: "لا يوفّر Batch Square Crop حسابات للمستخدمين، ولا يستخدم Firebase Analytics، ولا يدير تخزينًا للصور. إذا اخترت موفّر مستندات مرتبطًا بالسحابة كوجهة للتصدير، فقد يرفع هذا الموفّر الملف المصدّر وفقًا لسياسته الخاصة. لا تتلقى Kamesan App الصور المحددة أو المصدّرة."
+    }],
+    nl: [{
+        title: "Accounts, opslag en clouddoelen",
+        text: "Batch Square Crop heeft geen gebruikersaccounts, gebruikt geen Firebase Analytics en beheert geen afbeeldingsopslag. Als u een documentprovider met cloudopslag als exportbestemming kiest, kan die provider het geëxporteerde bestand volgens zijn eigen beleid uploaden. Kamesan App ontvangt geen geselecteerde of geëxporteerde afbeeldingen."
+    }],
+    vi: [{
+        title: "Tài khoản, lưu trữ và đích đám mây",
+        text: "Batch Square Crop không có tài khoản người dùng, không sử dụng Firebase Analytics và không vận hành dịch vụ lưu trữ ảnh. Nếu bạn chọn nhà cung cấp tài liệu có kết nối đám mây làm đích xuất, nhà cung cấp đó có thể tải tệp đã xuất lên theo chính sách riêng của họ. Kamesan App không nhận ảnh đã chọn hoặc đã xuất."
+    }],
+    th: [{
+        title: "บัญชี พื้นที่จัดเก็บ และปลายทางบนคลาวด์",
+        text: "Batch Square Crop ไม่มีบัญชีผู้ใช้ ไม่ใช้ Firebase Analytics และไม่ได้ดำเนินการพื้นที่จัดเก็บรูปภาพ หากคุณเลือกผู้ให้บริการเอกสารที่เชื่อมต่อกับคลาวด์เป็นปลายทางการส่งออก ผู้ให้บริการนั้นอาจอัปโหลดไฟล์ที่ส่งออกตามนโยบายของตนเอง Kamesan App จะไม่ได้รับรูปภาพที่เลือกหรือรูปภาพที่ส่งออก"
+    }]
+};
+
+// The storage and cloud-destination details apply only to Batch Square Crop,
+// so keep them in its existing app-specific notice instead of a separate card.
+for (const [language, notices] of Object.entries(SQUARECROP_POLICY_APPENDIX)) {
+    const [dataHandling] = SQUARECROP_DATA_HANDLING_APPENDIX[language]
+        || SQUARECROP_DATA_HANDLING_APPENDIX.en;
+    notices[0].text += `\n\n${dataHandling.text}`;
 }
