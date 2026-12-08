@@ -255,6 +255,12 @@
             letter-spacing: 0.01em;
         }
 
+        .policy-link a {
+            color: var(--ink);
+            font-weight: 700;
+            text-underline-offset: 0.2em;
+        }
+
         .policy-text {
             margin: 10px 0 0;
             color: var(--ink-muted);
@@ -357,11 +363,24 @@
 </footer>
 
 <script src="i18n.js"></script>
-<script src="privacy-policy-i18n.js?v=aed0792"></script>
+<script src="privacy-policy-i18n.js?v=20261202-webview"></script>
+<script src="wallpaper-privacy-i18n.js?v=20261201-cs"></script>
 <script>
     const STORAGE_KEY = "kamesan_language";
     const FALLBACK_LANG = "en";
-    const SUPPORTED = new Set(LANGUAGES.map((l) => l.code));
+    const POLICY_LANGUAGES = [LANGUAGES[0], {code: "cs", label: "Čeština"}].concat(LANGUAGES.slice(1));
+    const SUPPORTED = new Set(POLICY_LANGUAGES.map((language) => language.code));
+    const CZECH_POLICY_UI = {
+        privacyTitle: "Zásady ochrany soukromí",
+        appsTitle: "Aplikace",
+        languageLabel: "Jazyk",
+        mailAria: "Kontaktní e-mail"
+    };
+    const WALLPAPER_SECTION_ID = "multiple-picture-wallpaper";
+    const wallpaperApp = APPS.find((app) => app.icon === "icon/multiple-picture-wallpaper.png");
+    const wallpaperNames = Object.assign({}, wallpaperApp ? wallpaperApp.name : {}, {
+        cs: "Tapeta z více fotografií"
+    });
 
     function escapeHtml(str) {
         return String(str).replace(/[&<>\"']/g, (c) => ({
@@ -387,7 +406,7 @@
 
         const base = lower.split("-")[0];
         const map = {
-            en: "en", de: "de", fr: "fr", id: "id", in: "id", ja: "ja", ko: "ko",
+            en: "en", cs: "cs", de: "de", fr: "fr", id: "id", in: "id", ja: "ja", ko: "ko",
             it: "it", pl: "pl", ru: "ru", hi: "hi", tr: "tr", ar: "ar",
             nl: "nl", vi: "vi", th: "th"
         };
@@ -395,6 +414,8 @@
     }
 
     function getInitialLanguage() {
+        const requested = new URLSearchParams(location.search).get("lang");
+        if (SUPPORTED.has(requested)) return requested;
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored && SUPPORTED.has(stored)) return stored;
 
@@ -410,7 +431,7 @@
 
     function populateLanguageSelect() {
         const select = document.getElementById("lang-select");
-        select.innerHTML = LANGUAGES.map((language) =>
+        select.innerHTML = POLICY_LANGUAGES.map((language) =>
             `<option value="${language.code}">${escapeHtml(language.label)}</option>`
         ).join("");
     }
@@ -419,6 +440,9 @@
         return items.map((item) => `
             <section class="policy-item">
                 <${headingTag} class="policy-title">${escapeHtml(item.title)}</${headingTag}>
+                ${item.link ? `
+                    <p class="policy-text policy-link"><a href="${escapeHtml(item.link.url)}" hreflang="${item.link.language}">${escapeHtml(item.link.label)}</a></p>
+                ` : ""}
                 <p class="policy-text">${escapeHtml(item.text)}</p>
             </section>
         `).join("");
@@ -430,7 +454,7 @@
 
     function renderAppPolicyGroups(list, groups) {
         list.innerHTML = groups.map((group) => `
-            <section class="app-policy-group">
+            <section class="app-policy-group"${group.id ? ` id="${escapeHtml(group.id)}"` : ""}>
                 <h3 class="app-policy-group-title">${escapeHtml(group.title)}</h3>
                 <div class="app-policy-group-list">
                     ${policyItemsHtml(group.items, "h4")}
@@ -441,9 +465,12 @@
 
     function setLanguage(selectedLanguage) {
         const language = SUPPORTED.has(selectedLanguage) ? selectedLanguage : FALLBACK_LANG;
-        const uiWords = TEXT[language] || TEXT[FALLBACK_LANG];
+        const uiWords = language === "cs" ? CZECH_POLICY_UI : TEXT[language] || TEXT[FALLBACK_LANG];
         const words = POLICY_TEXT[language] || POLICY_TEXT[FALLBACK_LANG];
         const isRtl = RTL_LANGUAGES.has(language);
+        const deletionFormUrl = new URL("https://multiple-picture-wallpaper-2.web.app/account-deletion/");
+        if (language === "en") deletionFormUrl.pathname += "en.html";
+        else if (language !== "ja") deletionFormUrl.searchParams.set("lang", language);
 
         document.documentElement.lang = language;
         document.documentElement.dir = isRtl ? "rtl" : "ltr";
@@ -469,6 +496,16 @@
             {
                 title: APP_POLICY_GROUP_TITLES.squareCrop[language] || APP_POLICY_GROUP_TITLES.squareCrop.en,
                 items: SQUARECROP_POLICY_APPENDIX[language] || SQUARECROP_POLICY_APPENDIX.en
+            },
+            {
+                id: WALLPAPER_SECTION_ID,
+                title: wallpaperNames[language] || wallpaperNames.en || "Multiple Picture Wallpaper",
+                items: (WALLPAPER_POLICY_APPENDIX[language] || WALLPAPER_POLICY_APPENDIX.en)
+                    .map(([title, text, action]) => ({
+                        title,
+                        text,
+                        link: action ? {url: deletionFormUrl.href, language, label: action} : null
+                    }))
             }
         ]);
 
@@ -482,9 +519,15 @@
     populateLanguageSelect();
     document.getElementById("lang-select").addEventListener("change", (event) => {
         setLanguage(event.target.value);
+        const url = new URL(location.href);
+        url.searchParams.set("lang", document.documentElement.lang);
+        history.replaceState(history.state, "", url);
     });
 
     setLanguage(getInitialLanguage());
+    if (location.hash === `#${WALLPAPER_SECTION_ID}`) {
+        document.getElementById(WALLPAPER_SECTION_ID).scrollIntoView();
+    }
 </script>
 </body>
 

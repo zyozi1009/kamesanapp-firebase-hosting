@@ -1,6 +1,49 @@
 const CONTACT_ADDRESS = "Kamesan App / Mail: ike147359 [at] yahoo.co.jp";
 
 const POLICY_TEXT = {
+    cs: {
+        intro: "Tyto zásady platí pro všechny mobilní aplikace pro Android a iOS a související služby poskytované společností Kamesan App.\nPoslední aktualizace: 4. září 2026",
+        contactTitle: "Kontakt",
+        contactText: "S dotazy ohledně zpracování osobních údajů se obraťte na níže uvedenou kontaktní adresu.",
+        policyItems: [
+            {
+                title: "Shromažďované údaje",
+                text: "Následující údaje můžeme shromažďovat, sdílet s externími poskytovateli nebo ukládat v externích službách:\n- Údaje o používání aplikace (spuštění, přechody mezi obrazovkami, interakce, jejich počty a zobrazení reklam či kliknutí na ně)\n- Údaje a identifikátory zařízení (verze operačního systému, model zařízení, IP adresa, reklamní ID a App Set ID)\n- Anonymní identifikátory využívané funkcemi aplikace, například ID anonymního ověření nebo uživatelská ID generovaná externími službami\n- Obsah vytvořený uživateli a související metadata, pokud aplikace umožňuje přidávání příspěvků, zveřejňování, sdílení, zpětnou vazbu nebo podobné funkce\n- Údaje o poloze (přibližná poloha, například oblast odvozená z IP adresy, vybraná uživatelem nebo zjištěná z PSČ zadaného při vyhledávání oblasti)\n- Diagnostické údaje (údaje o pádech, výkonu a chybové protokoly)"
+            },
+            {
+                title: "Účely použití",
+                text: "Shromážděné údaje lze použít k těmto účelům:\n- Poskytování a údržba funkcí aplikace\n- Zveřejňování, sdílení, synchronizace nebo správa obsahu odeslaného uživateli, pokud jsou tyto funkce k dispozici\n- Určení autora nebo správce odeslaného obsahu, zabránění opakovaným akcím a vyřizování zpětné vazby, hlášení či případů zneužití\n- Zobrazování reklam a měření jejich výkonu\n- Analýza používání a vylepšování funkcí\n- Řešení závad, reakce na incidenty a prevence zneužití"
+            },
+            {
+                title: "Sdílení se službami třetích stran",
+                text: "Kvůli funkcím aplikace, ukládání dat, ověřování, zobrazování reklam, analýze používání, prevenci zneužití, zvyšování kvality a vyhledávání oblastí podle PSČ mohou být údaje předány těmto externím poskytovatelům:\n- Google LLC (služby Google Play, Google Mobile Ads / AdMob, Google Analytics for Firebase, Firebase Authentication, Cloud Firestore, Firebase App Check / Play Integrity a další služby Firebase používané jednotlivými aplikacemi)\n- Poskytovatel rozhraní API pro vyhledávání PSČ, v současnosti zipcloud\nZpracování údajů se u každého příjemce řídí jeho zásadami ochrany soukromí."
+            },
+            {
+                title: "Poskytování třetím stranám a předávání údajů",
+                text: "Osobní údaje neposkytujeme neoprávněně třetím stranám. Můžeme je poskytnout, pokud to vyžaduje zákon.\nVýše uvedeným externím službám mohou být údaje předávány v rozsahu, který je nezbytný pro fungování aplikace.\nPokud aplikace umožňuje přidávání příspěvků, zveřejňování, sdílení nebo podobné funkce, mohou odeslaný obsah a související údaje zobrazované v aplikaci vidět další uživatelé. Obsah může být dále sdílen.\nV prohlášeních o bezpečnosti údajů mohou být příslušné údaje podle funkce a poskytovatele uvedeny jako shromažďované, sdílené nebo obojí."
+            },
+            {
+                title: "Uchovávání a mazání údajů",
+                text: "Shromážděné údaje uchováváme pouze po dobu nezbytnou k výše uvedeným účelům. Poté je smažeme nebo anonymizujeme.\nObsah odeslaný uživateli, anonymní identifikátory, zpětnou vazbu, hlášení a související metadata můžeme uchovávat po dobu nezbytnou ke zveřejňování, sdílení, synchronizaci, prevenci zneužití či správě.\nPokud uchovávání údajů vyžaduje zákon, mohou být uchovávány po předepsanou dobu.\nDoba uchovávání údajů shromážděných externími poskytovateli se řídí jejich zásadami."
+            },
+            {
+                title: "Zabezpečení údajů",
+                text: "Používáme vhodná opatření k zajištění přesnosti a bezpečnosti osobních údajů.\nPři přenosu jsou údaje šifrovány."
+            },
+            {
+                title: "Informace o smazání údajů",
+                text: "Naše aplikace obvykle neumožňují uživatelům vytvořit si účet. Některé aplikace mohou pro své funkce používat anonymní ověřování nebo identifikátory od externích služeb.\nObecně nenabízíme samostatný způsob, jak požádat o smazání údajů, které uchováváme. Výjimkou jsou konkrétní aplikace, které umožňují smazání nebo stažení obsahu přímo v aplikaci, případně uvádějí jiný postup v doplňujících informacích.\nU údajů uchovávaných externími poskytovateli se řiďte nastavením a postupy jednotlivých poskytovatelů."
+            },
+            {
+                title: "Možnosti uživatelů",
+                text: "V nastavení zařízení můžete resetovat reklamní ID nebo omezit personalizaci reklam.\nPodle nastavení účtu Google můžete také upravit předvolby pro reklamy a analýzu používání."
+            },
+            {
+                title: "Dodržování předpisů a změny zásad",
+                text: "Dodržujeme platné zákony a předpisy a tyto zásady podle potřeby revidujeme a vylepšujeme."
+            }
+        ]
+    },
     en: {
         intro: "This policy applies to all Android and iOS mobile apps and related services provided by Kamesan App.\nLast updated: September 4, 2026",
         contactTitle: "Contact",
@@ -864,6 +907,7 @@ const POLICY_TEXT = {
 };
 
 const APP_SPECIFIC_TITLES = {
+    cs: "Informace pro jednotlivé aplikace",
     en: "App-Specific Information",
     de: "App-spezifische Informationen",
     "es-ES": "Información específica de cada aplicación",
@@ -888,16 +932,40 @@ const APP_SPECIFIC_TITLES = {
 
 const APP_POLICY_GROUP_TITLES = {
     gomiHub: {
+        cs: "Minna no Gomi no Hi (GomiHub)",
         en: "Minna no Gomi no Hi (GomiHub)",
         ja: "「みんなのごみの日」（GomiHub）"
     },
     squareCrop: {
+        cs: "Hromadný ořez na čtverec (Batch Square Crop)",
         en: "Batch Square Crop",
         ja: "「一括正方形 トリミング＆余白追加」"
     }
 };
 
 const GOMIHUB_POLICY_APPENDIX = {
+    cs: [
+        {
+            title: "Rozsah a zpracovávané údaje",
+            text: "Tyto informace platí pro verze aplikace Minna no Gomi no Hi (GomiHub) pro Android a iOS. Při používání příslušných funkcí může aplikace zpracovávat tyto údaje:\n- Anonymní uživatelská ID vydaná službou Firebase Authentication\n- Obsah veřejných harmonogramů svozu a související metadata, například oblast, pravidla svozu, popisy, referenční adresy URL, časové údaje a anonymní ID autora\n- Záznamy o použití harmonogramu, hodnocení Dobré/Špatné, hlášení a poznámky uživatelů v hlášeních\n- Údaje o zařízení, síti, reklamách a používání aplikace, které Google Mobile Ads / AdMob zpracovává kvůli zobrazování reklam a měření jejich výkonu\nVeřejné harmonogramy a informace nezbytné pro jejich zobrazení, správu nebo moderování mohou vidět další uživatelé. Do názvu harmonogramu, oblasti, popisu, referenční adresy URL ani poznámky k hlášení nezadávejte osobní údaje."
+        },
+        {
+            title: "Poloha, oznámení a ukládání v zařízení na iOS",
+            text: "Aplikace pro iOS zjišťuje aktuální polohu zařízení až poté, co zvolíte funkci používající aktuální polohu. K určení prefektury, obce nebo městské části při vyhledávání či nastavování harmonogramu používá Apple Core Location a reverzní geokódování. Aplikace neposílá souřadnice do Firebase ani automaticky nevkládá aktuální polohu či adresu do veřejného harmonogramu.\nHarmonogramy, nastavení, nastavení připomenutí a údaje widgetu se ukládají v zařízení. Údaje widgetu se přes skupinu aplikací sdílejí pouze s widgetem téže aplikace pro iOS. Připomenutí jsou místní oznámení naplánovaná v zařízení. Aplikace nepoužívá server k odesílání oznámení push."
+        },
+        {
+            title: "Externí služby a vaše možnosti",
+            text: "Kvůli výše uvedeným funkcím mohou být údaje předávány společnosti Google LLC prostřednictvím služeb Google Mobile Ads / AdMob, Firebase Authentication, Cloud Firestore a Firebase App Check (s využitím Play Integrity na Androidu a App Attest na iOS). Na iOS zpracovávají služby Apple polohu a požadavek na reverzní geokódování potřebný pro funkci aktuální polohy.\nAplikace pro iOS nežádá o oprávnění App Tracking Transparency a nesleduje vás napříč aplikacemi nebo weby jiných společností. Oprávnění k poloze a oznámením můžete odmítnout v nastavení iOS. Předvolby pro reklamy lze upravit v nastavení zařízení nebo účtu Google, pokud je tato možnost dostupná."
+        },
+        {
+            title: "Identifikace autora, zpětná vazba a blokování autorů",
+            text: "Uchováváme anonymní Firebase ID autora, abychom určili, kdo může harmonogram upravit nebo stáhnout z veřejného seznamu, a omezili opakovaná hodnocení Dobré/Špatné. V běžném rozhraní aplikace se tento identifikátor nezobrazuje jako uživatelský profil.\nKdyž zablokujete konkrétního autora, aplikace použije jeho anonymní ID a vaše nastavení blokování k tomu, aby vám jeho veřejné harmonogramy nezobrazovala. Nastavení blokování se ukládá v zařízení a ostatním uživatelům se nezobrazuje. Harmonogram můžete také nahlásit hodnocením Špatné. Hlášení, hodnocení a související anonymní ID používáme ke správě kvality a prevenci zneužití. Harmonogram může být během kontroly skryt ve veřejném vyhledávání."
+        },
+        {
+            title: "Uchovávání, stažení zveřejněného obsahu a žádosti o smazání",
+            text: "Veřejné harmonogramy, související anonymní ID, záznamy hodnocení, hlášení a poznámky k nim uchováváme v Cloud Firestore pouze po dobu nezbytnou pro zveřejnění, řízení kvality, prevenci zneužití nebo splnění právních povinností. Autor může v aplikaci stáhnout harmonogram z veřejného vyhledávání. Záznam na serveru po této akci zůstane skrytý a hned se nesmaže. Autor pak může smazat místní kopii. Vlastní hodnocení Dobré nebo Špatné můžete zrušit, čímž se smaže příslušný záznam zpětné vazby.\nPokud potřebujete odstranit veřejný harmonogram, hlášení, záznam zpětné vazby nebo související údaje, které nemůžete spravovat v aplikaci, využijte kontaktní adresu v těchto zásadách. Uveďte název harmonogramu, oblast, fiskální rok a další údaje, které nejsou citlivé a pomohou záznam vyhledat. Můžeme požádat o údaje potřebné k ověření žádosti a vyřízení v souladu s právem a požadavky na uchovávání."
+        }
+    ],
     en: [
         {
             title: "Scope and Data",
@@ -945,6 +1013,10 @@ const GOMIHUB_POLICY_APPENDIX = {
 };
 
 const SQUARECROP_POLICY_APPENDIX = {
+    cs: [{
+        title: "Doplňující informace pro Batch Square Crop",
+        text: "Tyto informace platí pro Batch Square Crop (balíček pro Android: kamesan.squarecrop; identifikátor balíčku pro iOS: kamesan.squarecrop.ios). Fotografie vybrané v aplikaci se zpracovávají přímo v zařízení při ořezu, přidávání okrajů, náhledu a exportu. Soubory obrázků ani jejich vizuální obsah se nenahrávají na servery provozované Kamesan App. Exportované snímky se ukládají do úložiště zařízení.\nPro reklamy a správu souhlasů aplikace používá Google Mobile Ads / AdMob a platformu User Messaging Platform (UMP) od Googlu. Podle zásad Googlu mohou tyto služby zpracovávat identifikátory zařízení a reklamy, IP adresu a přibližnou polohu z ní odvozenou, zobrazení reklam, kliknutí či jiné interakce, nastavení souhlasu a diagnostické údaje. Reklamní komunikace probíhá odděleně od zpracování fotografií. Aplikace vybrané fotografie reklamním službám neposkytuje."
+    }],
     en: [{
         title: "Additional Notice for Batch Square Crop",
         text: "This notice applies to Batch Square Crop (Android package: kamesan.squarecrop; iOS bundle ID: kamesan.squarecrop.ios). Photos selected in the app are processed on the device for cropping, adding margins, previewing, and exporting. The image files and their visual content are not uploaded to servers operated by Kamesan App. Exported images are saved to device storage.\nThe app uses Google Mobile Ads / AdMob and Google's User Messaging Platform (UMP) for advertising and consent management. Under Google's policies, these services may process device and advertising identifiers, IP address and approximate location inferred from it, ad impressions, clicks and other interactions, consent choices, and diagnostic information. Advertising communications are separate from photo processing; the app does not provide selected photos to these advertising services."
@@ -1029,8 +1101,8 @@ const SQUARECROP_POLICY_APPENDIX = {
 
 // Keep the shared notice precise while the Android and iOS editions use distinct identifiers.
 // The identifier itself is intentionally left in its canonical form in every language.
-for (const notices of Object.values(SQUARECROP_POLICY_APPENDIX)) {
-    for (const notice of notices) {
+for (const language of Object.keys(SQUARECROP_POLICY_APPENDIX)) {
+    for (const notice of SQUARECROP_POLICY_APPENDIX[language]) {
         notice.text = notice.text
             .replace("kamesan.squarecrop)", "kamesan.squarecrop; iOS bundle ID: kamesan.squarecrop.ios)")
             .replace("kamesan.squarecrop）", "kamesan.squarecrop；iOS Bundle ID: kamesan.squarecrop.ios）");
@@ -1038,6 +1110,10 @@ for (const notices of Object.values(SQUARECROP_POLICY_APPENDIX)) {
 }
 
 const SQUARECROP_DATA_HANDLING_APPENDIX = {
+    cs: [{
+        title: "Účty, úložiště a cloudové cíle",
+        text: "Batch Square Crop nemá uživatelské účty, nepoužívá Firebase Analytics a neprovozuje úložiště obrázků. Pokud jako cíl exportu zvolíte službu pro ukládání dokumentů do cloudu, provozovatel této služby může exportovaný soubor nahrát podle vlastních zásad. Kamesan App vybrané ani exportované snímky neobdrží."
+    }],
     en: [{
         title: "Accounts, storage, and cloud destinations",
         text: "Batch Square Crop has no user accounts, does not use Firebase Analytics, and does not operate image storage. If you choose a cloud-backed document provider as the export destination, that provider may upload the exported file under its own policy. Kamesan App does not receive selected or exported images."
@@ -1122,8 +1198,8 @@ const SQUARECROP_DATA_HANDLING_APPENDIX = {
 
 // The storage and cloud-destination details apply only to Batch Square Crop,
 // so keep them in its existing app-specific notice instead of a separate card.
-for (const [language, notices] of Object.entries(SQUARECROP_POLICY_APPENDIX)) {
+for (const language of Object.keys(SQUARECROP_POLICY_APPENDIX)) {
     const [dataHandling] = SQUARECROP_DATA_HANDLING_APPENDIX[language]
         || SQUARECROP_DATA_HANDLING_APPENDIX.en;
-    notices[0].text += `\n\n${dataHandling.text}`;
+    SQUARECROP_POLICY_APPENDIX[language][0].text += `\n\n${dataHandling.text}`;
 }
