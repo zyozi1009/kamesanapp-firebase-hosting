@@ -53,11 +53,13 @@ jobs:
         uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
         with:
           workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
           create_credentials_file: false
           export_environment_variables: false
       - name: Publish only the validated holiday files
         env:
-          HOSTING_TOKEN: ${{ steps.auth.outputs.auth_token }}
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
           CHECK_ONLY: ${{ inputs.check_only || false }}
         run: |
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
