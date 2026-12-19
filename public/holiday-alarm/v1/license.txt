@@ -1,5 +1,5 @@
 Holiday Alarm | National holidays 2020-2035
-Generated with Vacanza holidays 0.83. Local names adapted by Holiday Alarm. Future dates may change.
+Generated with Vacanza holidays 0.111. Local names adapted by Holiday Alarm. Future dates may change.
 https://github.com/vacanza/holidays
 
 Copyright (c) Vacanza Team and individual contributors (see CONTRIBUTORS file)
