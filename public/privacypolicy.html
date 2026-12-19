@@ -319,6 +319,15 @@
                 flex-direction: column;
             }
         }
+        #holiday-alarm .policy-item {
+            overflow-wrap: anywhere;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #holiday-alarm .policy-link {
+            order: 1;
+        }
     </style>
 </head>
 
@@ -362,7 +371,8 @@
     <p class="copyright">Copyright &copy; 2017 Kamesan App</p>
 </footer>
 
-<script src="i18n.js"></script>
+<script src="i18n.js?v=20261219-alarm"></script>
+<script src="holiday-alarm-privacy-i18n.js?v=20261219"></script>
 <script src="privacy-policy-i18n.js?v=20261202-webview"></script>
 <script src="wallpaper-privacy-i18n.js?v=20261201-cs"></script>
 <script>
@@ -489,6 +499,7 @@
 
         renderPolicyItems(document.getElementById("policy-list"), words.policyItems);
         renderAppPolicyGroups(document.getElementById("app-specific-list"), [
+            holidayAlarmPolicy(language),
             {
                 title: APP_POLICY_GROUP_TITLES.gomiHub[language] || APP_POLICY_GROUP_TITLES.gomiHub.en,
                 items: GOMIHUB_POLICY_APPENDIX[language] || GOMIHUB_POLICY_APPENDIX.en
@@ -525,8 +536,8 @@
     });
 
     setLanguage(getInitialLanguage());
-    if (location.hash === `#${WALLPAPER_SECTION_ID}`) {
-        document.getElementById(WALLPAPER_SECTION_ID).scrollIntoView();
+    if ([WALLPAPER_SECTION_ID, "holiday-alarm"].includes(location.hash.slice(1))) {
+        document.getElementById(location.hash.slice(1)).scrollIntoView();
     }
 </script>
 </body>

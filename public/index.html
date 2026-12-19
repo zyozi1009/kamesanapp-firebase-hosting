@@ -552,6 +552,16 @@
             filter: brightness(1.06);
         }
 
+        #holiday-alarm .app-store-links {
+            flex-direction: column;
+            align-items: flex-start;
+            overflow-wrap: anywhere;
+        }
+
+        #holiday-alarm .play-link {
+            white-space: normal;
+        }
+
         .app-store-links {
             display: flex;
             flex-wrap: wrap;
@@ -737,7 +747,7 @@
     <p class="copyright">Copyright &copy; 2017 Kamesan App</p>
 </footer>
 
-<script src="i18n.js?v=6a71e7d182"></script>
+<script src="i18n.js?v=20261219-alarm"></script>
 <script>
     const STORAGE_KEY = "kamesan_language";
     const FALLBACK_LANG = "en";
@@ -841,11 +851,16 @@
             const infoLink = app.officialInfoUrl
                 ? `<a class="app-info-link" href="${app.officialInfoUrl}">${escapeHtml(app.officialInfoLabel || "")}</a>`
                 : "";
-            const storeLinks = app.iosUrl
+            const storeLinks = app.id === "holiday-alarm"
+                ? `<div class="app-store-links">
+                    <a class="play-link" href="mailto:ike147359@yahoo.co.jp?subject=${encodeURIComponent(name)}">${escapeHtml(words.mailAria)}</a>
+                    <a class="app-info-link" href="privacypolicy.html?lang=${language}#holiday-alarm">${escapeHtml(words.privacyTitle)}</a>
+                </div>`
+                : app.iosUrl
                 ? `<div class="app-store-links"><a class="play-link" href="${app.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(words.openStore)}</a><a class="play-link store-secondary" href="${app.iosUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(words.openAppStore)}</a></div>`
                 : `<a class="play-link" href="${app.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(words.openStore)}</a>`;
             return `
-                <article class="app-card">
+                <article class="app-card"${app.id ? ` id="${escapeHtml(app.id)}"` : ""}>
                     <div class="app-card-top">
                         <div class="app-icon-frame">
                             <img class="app-icon" src="${app.icon}" alt="${escapeHtml(name)}" loading="lazy" decoding="async" width="60" height="60">
@@ -880,6 +895,7 @@
     });
 
     applyLanguage(getInitialLanguage());
+    if (location.hash === "#holiday-alarm") document.getElementById("holiday-alarm").scrollIntoView();
 </script>
 </body>
 
