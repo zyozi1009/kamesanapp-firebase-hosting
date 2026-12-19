@@ -1,0 +1,75 @@
+name: Holiday feeds
+on:
+  schedule:
+    - cron: '17 18 * * 0'
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: Validate data and test Firebase access without publishing
+        type: boolean
+        default: true
+permissions: {}
+concurrency:
+  group: holiday-feeds
+  cancel-in-progress: false
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - run: |
+          python -m pip install --only-binary=:all: --upgrade 'holidays>=0.111'
+          python holidays/generate.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: feeds
+          path: candidate/
+          retention-days: 7
+          if-no-files-found: error
+  release:
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: feeds
+          path: candidate
+      - run: python3 holidays/validate.py
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Publish only the validated holiday files
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.auth_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          python3 holidays/publish.py
+      - name: Record published feeds
+        if: ${{ !inputs.check_only }}
+        run: |
+          cp candidate/* public/holiday-alarm/v1/
+          git add -- public/holiday-alarm/v1
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh Holiday Alarm feeds from Vacanza'
+            git push origin HEAD:main
+          fi
