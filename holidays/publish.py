@@ -8,11 +8,15 @@ import time
 import urllib.parse
 import urllib.request
 
-from validate import BASE, NEW, validate
+TEMPERATURE = os.environ.get("FEED_KIND") == "temperature"
+if TEMPERATURE:
+    from temperature_feed import NEW, PREFIX, validate
+else:
+    from validate import NEW, validate
+    PREFIX = "/holiday-alarm/v1/"
 
 SITE = "sites/kamesanapp"
 ROOT = "https://firebasehosting.googleapis.com/v1beta1/"
-PREFIX = "/holiday-alarm/v1/"
 ORIGIN = "https://kamesanapp.web.app"
 TOKEN = os.environ["HOSTING_TOKEN"]
 
@@ -75,9 +79,10 @@ def main():
         digest = hashlib.sha256(payload).hexdigest()
         blobs[digest] = payload
         replacement[PREFIX+p.name] = digest
-    if {k for k in files if k.startswith(PREFIX)} != set(replacement):
+    existing = {k for k in files if k.startswith(PREFIX)}
+    if existing != set(replacement) and not (TEMPERATURE and existing <= set(replacement)):
         raise ValueError("Unexpected live feed paths")
-    if all(files[k] == v for k,v in replacement.items()):
+    if all(files.get(k) == v for k,v in replacement.items()):
         print("No deployment necessary")
         return
     files.update(replacement)
@@ -93,11 +98,11 @@ def main():
     final = call(version + "?updateMask=status", {"status":"FINALIZED"}, "PATCH")
     if final["status"] != "FINALIZED" or current()["name"] != live["name"]:
         raise ValueError("Hosting version changed during deployment")
-    call(SITE + "/releases?versionName=" + version, {"message":"Holiday feeds " + os.environ["GITHUB_RUN_ID"]})
+    call(SITE + "/releases?versionName=" + version, {"message":("Temperature averages " if TEMPERATURE else "Holiday feeds ") + os.environ["GITHUB_RUN_ID"]})
     print("Released", version, flush=True)
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         list(pool.map(verify, NEW.iterdir()))
-    print("Verified all 244 live files")
+    print("Verified", len(replacement), "live files under", PREFIX)
 
 
 if __name__ == "__main__":

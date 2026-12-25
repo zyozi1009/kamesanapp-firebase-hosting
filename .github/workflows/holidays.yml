@@ -2,8 +2,13 @@ name: Holiday feeds
 on:
   schedule:
     - cron: '17 18 * * 0'
+    - cron: '37 3,9,15,21 * * *'
   workflow_dispatch:
     inputs:
+      temperature:
+        description: Update Japan temperature averages instead of holidays
+        type: boolean
+        default: false
       check_only:
         description: Validate data and test Firebase access without publishing
         type: boolean
@@ -14,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '17 18 * * 0' || (github.event_name == 'workflow_dispatch' && !inputs.temperature))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -78,5 +83,61 @@ jobs:
               message='Record monthly Holiday Alarm feed verification'
             fi
             git commit -m "$message"
+            git push origin HEAD:main
+          fi
+  temperature:
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 3,9,15,21 * * *' || inputs.temperature)
+    permissions:
+      contents: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Collect forecasts and compute rolling averages
+        run: |
+          git fetch --depth=1 origin refs/heads/temperature-v1
+          git worktree add --detach "$RUNNER_TEMP/feed" FETCH_HEAD
+          python3 -B temperature/collect.py "$RUNNER_TEMP/feed"
+          cd "$RUNNER_TEMP/feed"
+          mkdir "$GITHUB_WORKSPACE/temperature-candidate"
+          cp *.tsv "$GITHUB_WORKSPACE/temperature-candidate/"
+          cd "$GITHUB_WORKSPACE"
+          PYTHONPATH=holidays python3 -B -c 'import temperature_feed; temperature_feed.validate()'
+          if [ "${{ inputs.check_only || false }}" = true ]; then exit 0; fi
+          cd "$RUNNER_TEMP/feed"
+          git add -- history *.tsv
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Collect JMA forecast temperatures and update 14-day averages"
+            git push origin HEAD:refs/heads/temperature-v1
+          fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Publish only the validated temperature averages
+        env:
+          FEED_KIND: temperature
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          python3 holidays/publish.py
+      - name: Keep full Hosting deployments in sync
+        if: ${{ !inputs.check_only }}
+        run: |
+          mkdir -p public/holiday-alarm/temperature/v1
+          cp temperature-candidate/*.tsv public/holiday-alarm/temperature/v1/
+          git add -- public/holiday-alarm/temperature/v1
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Sync daily JMA temperature averages with Firebase Hosting"
             git push origin HEAD:main
           fi
