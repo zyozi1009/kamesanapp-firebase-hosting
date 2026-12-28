@@ -33,5 +33,5 @@ class TestCollector(unittest.TestCase):
             folder = Path(tmp) / "assets"
             issue = "20261228080000"
             stage(issue, ["20261228090000", "20261228120000"], [temps, other], folder)
-            rows = (folder / "v1" / issue / f"{shard(7000000)}.tsv").read_text().splitlines()
+            rows = (folder / "v1" / issue / f"{shard(7000000)}.txt").read_text().splitlines()
             self.assertIn(f"7000000\t{temps[7000000]}\t-", rows)

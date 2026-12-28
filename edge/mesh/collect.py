@@ -99,7 +99,7 @@ def stage(base, times, columns, out=OUT):
     # Round-trip every published value, including missing cells.
     seen = set()
     for i, lines in enumerate(files):
-        path = folder / f"{i}.tsv"
+        path = folder / f"{i}.txt"
         path.write_bytes(("\n".join(lines) + "\n").encode("ascii"))
         if not 1 < len(lines) or path.stat().st_size > 32768:
             raise ValueError("invalid shard size")

@@ -46,7 +46,7 @@ reading. Only the latest issue is deployed. After publication all 128 files
 and the attribution are checked. An app whose issue is unavailable retrieves
 the original JMA data directly.
 
-The static path is `/v1/{issue}/{shard}.tsv`. Timestamps are UTC yyyyMMddHHmmss.
-Header fields are JMT1, issue, shard and the ordered valid times. Each following
+The static path is `/v1/{issue}/{shard}.txt`. Timestamps are UTC yyyyMMddHHmmss.
+Use text/plain for CDN compression of the tab-separated rows. Header fields are JMT1, issue, shard and the ordered valid times. Each following
 row has a cell number followed by one Celsius value per time. A dash indicates
 missing data. Cell and shard numbering match the Japan 14-day averages.

@@ -23,7 +23,7 @@ def verify(path):
 
 
 if __name__ == "__main__":
-    files = list((OUT / "v1").glob("*/*.tsv"))
+    files = list((OUT / "v1").glob("*/*.txt"))
     if len(files) != 128:
         raise ValueError("expected exactly 128 shards")
     verify(files[0])
