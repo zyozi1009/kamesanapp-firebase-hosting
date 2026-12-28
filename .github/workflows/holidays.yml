@@ -356,9 +356,9 @@ jobs:
       - name: Keep full Hosting deployments in sync
         if: ${{ !inputs.check_only }}
         run: |
-          mkdir -p public/holiday-alarm/hourly/v1
-          cp hourly-candidate/*.tsv public/holiday-alarm/hourly/v1/
-          git add -- public/holiday-alarm/hourly/v1
+          mkdir -p public/holiday-alarm/hourly/v2
+          cp hourly-candidate/*.tsv public/holiday-alarm/hourly/v2/
+          git add -- public/holiday-alarm/hourly/v2
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

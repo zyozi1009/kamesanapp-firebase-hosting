@@ -4,22 +4,22 @@ import time
 from pathlib import Path
 
 NEW = Path('hourly-candidate')
-PREFIX = '/holiday-alarm/hourly/v1/'
+PREFIX = '/holiday-alarm/hourly/v2/'
 
 
 def check(lines, code, now):
     tag, region, start, cycle, issued = lines[0].split('\t')
     start, cycle, issued = map(int, (start, cycle, issued))
-    if (len(lines) != 49 or tag != 'HA1' or region != code or start % 3600 or cycle % 21600
+    if (len(lines) != 49 or tag != 'HA2' or region != code or start % 3600 or cycle % 21600
             or not now - 7200 <= start <= now or not now - 64800 <= cycle <= start
             or not now - 86400 <= issued <= now + 600):
         raise ValueError('Invalid hourly header or length: ' + code)
     for row in lines[1:]:
-        t, w, p, icon = row.split('\t')
+        w, p, icon = row.split('\t')
         if icon != '-' and not re.fullmatch('[a-z_]{2,60}', icon):
             raise ValueError('Invalid MET icon: ' + code)
-        temp, wind, probability = map(int, (t, w, p))
-        if not (-100 <= temp <= 70 and 0 <= wind <= 1500 and 0 <= probability <= 100):
+        wind, probability = map(int, (w, p))
+        if not (0 <= wind <= 1500 and 0 <= probability <= 100):
             raise ValueError('Invalid hourly value: ' + code)
     return start, cycle
 
