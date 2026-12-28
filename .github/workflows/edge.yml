@@ -6,11 +6,13 @@ on:
         required: true
   schedule:
     - cron: '41 16 2 * *'
+    # JMA 05:00, 11:00 and 17:00 JST releases
+    - cron: '6 2,8,20 * * *'
   workflow_dispatch:
     inputs:
       target:
         type: choice
-        options: [feeds, search]
+        options: [feeds, search, mesh]
         default: feeds
         required: true
       check_only:
@@ -25,10 +27,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      group: holiday-edge-${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || 'feeds' }}
+      group: holiday-edge-${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || (github.event.schedule == '6 2,8,20 * * *' || inputs.target == 'mesh') && 'mesh' || 'feeds' }}
       cancel-in-progress: false
     env:
-      TARGET: ${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || 'feeds' }}
+      TARGET: ${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || (github.event.schedule == '6 2,8,20 * * *' || inputs.target == 'mesh') && 'mesh' || 'feeds' }}
       WRANGLER_SEND_METRICS: 'false'
     steps:
       # The collector commits with GITHUB_TOKEN. Fetch the latest
@@ -50,6 +52,12 @@ jobs:
       - name: Stage only public holiday and weather files
         if: env.TARGET == 'feeds'
         run: python3 edge/feeds/stage.py
+      - name: Collect and validate JMA 5 km temperatures
+        if: env.TARGET == 'mesh'
+        working-directory: edge/mesh
+        run: |
+          python3 -m unittest
+          python3 collect.py
       - name: Refresh and check place names
         if: env.TARGET == 'search'
         working-directory: edge/search

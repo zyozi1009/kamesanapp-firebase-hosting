@@ -30,3 +30,23 @@ Edit only for the selected account). Set HOLIDAY_CF_ACTIVE to yes after verifyin
 previous version in service. Each target has its own deployment history.
 For local tests, use Python 3.11+, Node 24 and pnpm 11.25.0. Run the staging
 or index steps from edge.yml, then use Wrangler with the respective config.
+
+## Japan 5 km temperature forecasts
+
+The separate static deployment at
+https://holiday-alarm-mesh.ike147359.workers.dev/source.txt handles current
+[JMA temperature forecasts](https://www.jma.go.jp/bosai/wdist/). It extracts
+the original whole-degree values, rearranging them by mesh and valid time.
+No daily averages, user requests or locations are used to generate this feed.
+
+Run **Holiday Alarm Cloudflare** with target `mesh`. Scheduled publication
+starts at 05:06, 11:06 and 17:06 JST and may be delayed. A new publication
+requires an up-to-date complete index and a successful round trip of every
+reading. Only the latest issue is deployed. After publication all 128 files
+and the attribution are checked. An app whose issue is unavailable retrieves
+the original JMA data directly.
+
+The static path is `/v1/{issue}/{shard}.tsv`. Timestamps are UTC yyyyMMddHHmmss.
+Header fields are JMT1, issue, shard and the ordered valid times. Each following
+row has a cell number followed by one Celsius value per time. A dash indicates
+missing data. Cell and shard numbering match the Japan 14-day averages.
