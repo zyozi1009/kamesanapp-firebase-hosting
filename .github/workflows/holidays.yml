@@ -362,6 +362,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Sync Japan hourly hourly files with Firebase Hosting"
+            git commit -m "Sync Japan hourly forecast files with Firebase Hosting"
             git push origin HEAD:main
           fi
