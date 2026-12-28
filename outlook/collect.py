@@ -26,9 +26,18 @@ TEMP, WIND, RAIN = FIELDS
 
 
 def get(url, *args):
-    return subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
-                           '--max-time', '25', '--connect-timeout', '8', *args, url],
-                          stdout=subprocess.PIPE, check=True).stdout
+    # Retry each public S3 read with a new buffer. Reusing a pipe after a reset
+    # can prepend an incomplete response to the next HDF5 range.
+    retries = 3 if '.amazonaws.com/' in url else 0
+    for attempt in range(retries + 1):
+        try:
+            return subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                                   '--max-time', '25', '--connect-timeout', '8', *args, url],
+                                  stdout=subprocess.PIPE, check=True).stdout
+        except subprocess.CalledProcessError:
+            if attempt == retries:
+                raise
+            time.sleep(2 ** attempt)
 
 
 # Every layer occupies one compressed chunk. Avoid downloading the 14 other
@@ -63,7 +72,7 @@ class RemoteFile(io.RawIOBase):
             end = min(self.size, start + max(n, 65536))
             if len(self.blocks) >= 30 or end - start > 5_000_000:
                 raise ValueError('Unexpected NetCDF layout')
-            block = get(self.url, '--retry', '2', '--range', f'{start}-{end-1}')
+            block = get(self.url, '--range', f'{start}-{end-1}')
             if len(block) != end - start:
                 raise ValueError('Incomplete range')
             self.blocks[start] = block
@@ -81,7 +90,7 @@ def inventory(kind, cycle):
     query = {'list-type': '2', 'prefix': prefix}
     files = {}
     for _ in range(10):
-        xml = ET.fromstring(get(base + '?' + urlencode(query), '--retry', '2'))
+        xml = ET.fromstring(get(base + '?' + urlencode(query)))
         for item in xml.findall('{*}Contents'):
             key = item.findtext('{*}Key')
             stamp, _, field = key.split('/')[-1][:-3].split('-', 2)
@@ -106,7 +115,7 @@ def select_cycle(now):
             continue
         files.update(inventory('percentiles', cycle))
         times = []
-        for start in range(first, first + 7*86400, 3*HOUR):
+        for start in range(first, min(first + 7*86400, cycle + 192*HOUR), 3*HOUR):
             if not all((start, field) in files for field in FIELDS):
                 break
             times.append(start)
