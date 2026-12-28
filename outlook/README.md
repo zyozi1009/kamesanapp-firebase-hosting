@@ -1,0 +1,9 @@
+# Holiday Alarm Japan outlook
+
+The app uses these public data files only for the weather tab and calendar, starting two days ahead. The workflow prepares one file per Japanese forecast district twice daily. No device locations are collected.
+
+* [Met Office, global gridded percentiles](https://registry.opendata.aws/met-office-bpf-global-gridded-percentiles/) and [probabilities](https://registry.opendata.aws/met-office-bpf-global-gridded-probabilities/), British Crown copyright, Met Office. We extract the nearest grid cell for each representative station, convert units and round the provider's percentiles and probabilities. The grid is approximately 20 km. The source and adapted files are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* [MET Norway Locationforecast](https://api.met.no/weatherapi/locationforecast/2.0/documentation), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The weather symbols use the available one-hour code at the start of the time column or the code of the containing six-hour period. They are supplied independently of the numeric values. Icons are optional.
+* Station coordinates from the [Japan Meteorological Agency](https://www.jma.go.jp/bosai/amedas/const/amedastable.json), matched to [forecast districts](https://www.jma.go.jp/bosai/forecast/const/forecast_area.json) and rounded to four decimal degrees.
+
+The first row holds HA3, the district code, the Met Office blend time and the MET Norway update time (zero if unavailable). Timestamps are UTC epoch seconds. Each subsequent row holds the start time, the median air temperature at 1.5 m (°C), median wind speed at 10 m (tenths of m/s), probability of liquid-equivalent precipitation exceeding 0.1 mm over the following three hours (%), and the duration in hours and MET Norway symbol code, or a dash. Missing times are never interpolated. Publication keeps the preceding files if collection or validation fails.
