@@ -1,6 +1,6 @@
 # Holiday Alarm Japan outlook
 
-The app uses these public data files only for the weather tab and calendar, starting two days ahead. The workflow prepares one file per Japanese forecast district twice daily. No device locations are collected.
+The app uses these public data files only for the weather tab and calendar, starting two days ahead. The workflow prepares one file per Japanese forecast district twice daily (03:23 and 14:23 UTC, subject to runner delays). It includes one reserve day where possible to bridge midnight, but the app only displays days two through seven. No device locations are collected.
 
 * [Met Office, global gridded percentiles](https://registry.opendata.aws/met-office-bpf-global-gridded-percentiles/) and [probabilities](https://registry.opendata.aws/met-office-bpf-global-gridded-probabilities/), British Crown copyright, Met Office. We extract the nearest grid cell for each representative station, convert units and round the provider's percentiles and probabilities. The grid is approximately 20 km. The source and adapted files are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 * [MET Norway Locationforecast](https://api.met.no/weatherapi/locationforecast/2.0/documentation), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The weather symbols use the available one-hour code at the start of the time column or the code of the containing six-hour period. They are supplied independently of the numeric values. Icons are optional.

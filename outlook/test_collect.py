@@ -1,5 +1,6 @@
 import unittest
-from collect import met_symbols
+from unittest.mock import patch
+from collect import HOUR, FIELDS, met_symbols, select_cycle
 
 
 class TestSymbols(unittest.TestCase):
@@ -12,3 +13,18 @@ class TestSymbols(unittest.TestCase):
         ]}
         issued, icons = met_symbols(source, [1796083200 + n * 10800 for n in range(3)])
         self.assertEqual(icons, {issued: '1:clearsky_night', issued + 10800: '6:rain'})
+
+    def test_overnight_buffer_and_incomplete_latest_run(self):
+        cycle = 1798416000
+        start = cycle + 39 * HOUR
+
+        def listing(kind, issue):
+            count = 36 if issue == cycle else 56
+            return {(start + i * 3 * HOUR, k): None for i in range(count) for k in FIELDS}
+
+        with patch('collect.inventory', side_effect=listing):
+            chosen, _, times = select_cycle(cycle + 3 * HOUR)
+        self.assertEqual(chosen, cycle - 12 * HOUR)
+        self.assertEqual(times[0], start)
+        self.assertEqual(times[-1], start + 165 * HOUR)
+        self.assertEqual(len(times), 56)

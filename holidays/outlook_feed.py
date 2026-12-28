@@ -28,12 +28,12 @@ def validate():
         for line in lines[1:]:
             ts, temp, wind, pop, symbol = line.split("\t")
             start = int(ts)
-            if (start % 10800 or not cycle <= start <= cycle+189*3600 or
+            if (start % 10800 or not cycle <= start <= cycle+237*3600 or
                     not -100 <= int(temp) <= 70 or not 0 <= int(wind) <= 1500 or not 0 <= int(pop) <= 100
                     or not re.fullmatch(r"-|[16]:[a-z_]{2,60}", symbol)):
                 raise ValueError("Invalid outlook row")
             times.append(start)
-        if not 43 <= len(times) <= 56 or times != list(range(times[0], times[-1]+1, 10800)):
+        if not 48 <= len(times) <= 56 or times != list(range(times[0], times[-1]+1, 10800)):
             raise ValueError("Incomplete forecast")
         if reference is None:
             reference = (cycle, times)

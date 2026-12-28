@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: '17 18 * * 0'
     - cron: '37 3,9,15,21 * * *'
-    - cron: '23 3,13 * * *'
+    - cron: '23 3,14 * * *'
   workflow_dispatch:
     inputs:
       outlook:
@@ -148,7 +148,7 @@ jobs:
           fi
 
   prepare-outlook:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '23 3,13 * * *' || inputs.outlook)
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '23 3,14 * * *' || inputs.outlook)
     permissions:
       contents: read
     runs-on: ubuntu-24.04

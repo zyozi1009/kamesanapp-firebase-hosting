@@ -109,18 +109,25 @@ def inventory(kind, cycle):
 def select_cycle(now):
     # UTC+9 midnight plus two days. Include only complete, published periods.
     first = (now + 9*HOUR) // 86400 * 86400 - 9*HOUR + 2*86400
-    for cycle in range(now // 21600 * 21600, now - 18*HOUR, -21600):
+    # Prefer an extended 00/12 UTC run. Retain a reserve day to cover
+    # midnight in Japan even if the next scheduled deployment starts late.
+    fallback = None
+    for cycle in range(now // 43200 * 43200, now - 18*HOUR, -43200):
         files = inventory('probabilities', cycle)
         if not files:
             continue
         files.update(inventory('percentiles', cycle))
         times = []
-        for start in range(first, min(first + 7*86400, cycle + 192*HOUR), 3*HOUR):
+        for start in range(first, first + 7*86400, 3*HOUR):
             if not all((start, field) in files for field in FIELDS):
                 break
             times.append(start)
-        if len(times) >= 43:
+        if len(times) == 56:
             return cycle, files, times
+        if len(times) >= 48 and fallback is None:
+            fallback = (cycle, files, times)
+    if fallback is not None:
+        return fallback
     raise RuntimeError('No recent, sufficiently complete Met Office forecast')
 
 
