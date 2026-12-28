@@ -1,0 +1,7 @@
+SELECT DISTINCT ?item ?cc ?loc ?name WHERE {
+ VALUES (?country ?cc) { (wd:Q865 "TW") (wd:Q884 "KR") (wd:Q334 "SG") (wd:Q142 "FR") (wd:Q145 "GB") (wd:Q408 "AU") }
+ VALUES ?type { wd:Q11303 wd:Q12518 wd:Q179973 wd:Q1440300 }
+ ?item wdt:P31 ?type ; wdt:P17 ?country ; wdt:P625 ?loc ; rdfs:label ?name .
+ FILTER(LANG(?name) = "en")
+ FILTER NOT EXISTS { ?item wdt:P576 ?end }
+}

@@ -32,7 +32,7 @@ def record(now, feeds, reports, run):
 | 祝日データ | {rows:,}件 |
 | 対象年の欠落、日付の重複、名称の空欄 | なし |
 | 前回版との変更量・ライセンスの検査 | 合格 |
-| Firebase Hostingとの照合 | JSONとライセンスの計{len(files)+1}ファイルが一致 |
+| 検証済みの配信対象 | JSONとライセンスの計{len(files)+1}ファイル |
 
 [GitHub Actionsの実行記録]({run})
 """)

@@ -1,0 +1,74 @@
+name: Holiday Alarm Cloudflare
+on:
+  workflow_call:
+    secrets:
+      HOLIDAY_CF_WORKERS:
+        required: true
+  schedule:
+    - cron: '41 16 2 * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [feeds, search]
+        default: feeds
+        required: true
+      check_only:
+        description: Build and test without publishing
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.workflow == 'Holiday Alarm Cloudflare' && github.event_name == 'workflow_dispatch' || vars.HOLIDAY_CF_ACTIVE == 'yes')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: holiday-edge-${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || 'feeds' }}
+      cancel-in-progress: false
+    env:
+      TARGET: ${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || 'feeds' }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      # The collector commits with GITHUB_TOKEN. Fetch the latest
+      # trusted main, including that commit, and never runs code from an artifact.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            edge
+            public/holiday-alarm
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install pinned Wrangler
+        working-directory: edge
+        run: npx --yes pnpm@11.25.0 install --ignore-scripts --frozen-lockfile
+      - name: Stage only public holiday and weather files
+        if: env.TARGET == 'feeds'
+        run: python3 edge/feeds/stage.py
+      - name: Refresh and check place names
+        if: env.TARGET == 'search'
+        working-directory: edge/search
+        run: |
+          python3 download.py
+          python3 make.py
+          node test.mjs
+      - name: Check worker and static file limits
+        run: edge/node_modules/.bin/wrangler deploy --dry-run --config "edge/$TARGET/wrangler.json"
+      - name: Publish validated version
+        if: ${{ !inputs.check_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.HOLIDAY_CF_WORKERS }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.HOLIDAY_CF_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing Workers deployment credentials"; exit 1; }
+          edge/node_modules/.bin/wrangler deploy --config "edge/$TARGET/wrangler.json"
+      - name: Verify production responses
+        if: ${{ !inputs.check_only }}
+        run: |
+          cd "edge/$TARGET"
+          if [ "$TARGET" = search ]; then node test.mjs --live; else python3 verify.py; fi

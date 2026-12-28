@@ -1,0 +1,9 @@
+{
+  "name": "holiday-alarm-places",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "assets": {"directory":"./assets","binding":"INDEX","run_worker_first":true},
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled":false}
+}

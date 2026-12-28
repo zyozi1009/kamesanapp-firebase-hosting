@@ -69,3 +69,10 @@ node_modules/
 # Temporary fixed-station cache and validated hourly staging files
 /.met-stations/
 /hourly-candidate/
+
+# Built and tested anew on each publication. Never check in the search index.
+/edge/*/assets/
+/edge/search/source/
+.wrangler/
+.dev.vars*
+__pycache__/

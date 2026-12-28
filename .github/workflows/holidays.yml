@@ -69,24 +69,10 @@ jobs:
           name: feeds
           path: candidate
       - run: python3 holidays/validate.py
-      - id: auth
-        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
-        with:
-          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
-          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
-      - name: Publish only the validated holiday files
-        env:
-          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
-          CHECK_ONLY: ${{ inputs.check_only || false }}
-        run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          python3 holidays/publish.py
-      - name: Record published feeds and monthly verification
+      - name: Record validated feeds and monthly verification
         if: ${{ !inputs.check_only }}
         run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           python3 holidays/monthly.py
           cp candidate/* public/holiday-alarm/v1/
           git add -- public/holiday-alarm/v1 holidays/reports
@@ -100,6 +86,22 @@ jobs:
             git commit -m "$message"
             git push origin HEAD:main
           fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Mirror the validated holiday files
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          python3 holidays/publish.py
+
   temperature:
     if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 3,9,15,21 * * *' || (inputs.temperature && !inputs.outlook && !inputs.coastal && !inputs.hourly))
     permissions:
@@ -128,25 +130,10 @@ jobs:
             git commit -m "Collect JMA forecast temperatures and update 14-day averages"
             git push origin HEAD:refs/heads/temperature-v1
           fi
-      - id: auth
-        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
-        with:
-          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
-          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
-      - name: Publish only the validated temperature averages
-        env:
-          FEED_KIND: temperature
-          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
-          CHECK_ONLY: ${{ inputs.check_only || false }}
-        run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          python3 holidays/publish.py
-      - name: Keep full Hosting deployments in sync
+      - name: Record validated temperature files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           mkdir -p public/holiday-alarm/temperature/v1
           cp temperature-candidate/*.tsv public/holiday-alarm/temperature/v1/
           git add -- public/holiday-alarm/temperature/v1
@@ -156,6 +143,22 @@ jobs:
             git commit -m "Sync daily JMA temperature averages with Firebase Hosting"
             git push origin HEAD:main
           fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Mirror the validated temperature averages
+        env:
+          FEED_KIND: temperature
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          python3 holidays/publish.py
 
   prepare-outlook:
     if: github.ref == 'refs/heads/main' && (github.event.schedule == '23 3,14 * * *' || (inputs.outlook && !inputs.coastal && !inputs.hourly))
@@ -200,25 +203,12 @@ jobs:
         with:
           name: outlook
           path: outlook-candidate
-      - id: auth
-        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
-        with:
-          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
-          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
-      - name: Publish only the validated outlook files
-        env:
-          FEED_KIND: outlook
-          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
-          CHECK_ONLY: ${{ inputs.check_only || false }}
-        run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          python3 holidays/publish.py
-      - name: Keep full Hosting deployments in sync
+      - name: Validate downloaded outlook files
+        run: PYTHONPATH=holidays python3 -B -c 'import outlook_feed; outlook_feed.validate()'
+      - name: Record validated outlook files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           mkdir -p public/holiday-alarm/outlook/v1
           cp outlook-candidate/*.tsv public/holiday-alarm/outlook/v1/
           git add -- public/holiday-alarm/outlook/v1
@@ -228,6 +218,22 @@ jobs:
             git commit -m "Sync Japan three-hour outlook files with Firebase Hosting"
             git push origin HEAD:main
           fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Mirror the validated outlook files
+        env:
+          FEED_KIND: outlook
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          python3 holidays/publish.py
 
   prepare-coastal:
     if: github.ref == 'refs/heads/main' && (github.event.schedule == '47 0,6,12,18 * * *' || (inputs.coastal && !inputs.hourly))
@@ -265,25 +271,12 @@ jobs:
         with:
           name: coastal
           path: coastal-candidate
-      - id: auth
-        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
-        with:
-          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
-          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
-      - name: Publish only the validated coastal files
-        env:
-          FEED_KIND: coastal
-          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
-          CHECK_ONLY: ${{ inputs.check_only || false }}
-        run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          python3 holidays/publish.py
-      - name: Keep full Hosting deployments in sync
+      - name: Validate downloaded coastal files
+        run: PYTHONPATH=holidays python3 -B -c 'import coastal_feed; coastal_feed.validate()'
+      - name: Record validated coastal files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           mkdir -p public/holiday-alarm/coastal/v1
           cp coastal-candidate/*.tsv public/holiday-alarm/coastal/v1/
           git add -- public/holiday-alarm/coastal/v1
@@ -293,6 +286,22 @@ jobs:
             git commit -m "Sync Japan coastal display files with Firebase Hosting"
             git push origin HEAD:main
           fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Mirror the validated coastal files
+        env:
+          FEED_KIND: coastal
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          python3 holidays/publish.py
 
   prepare-hourly:
     if: github.ref == 'refs/heads/main' && (github.event.schedule == '09 1,7,13,19 * * *' || inputs.hourly)
@@ -337,25 +346,12 @@ jobs:
         with:
           name: hourly
           path: hourly-candidate
-      - id: auth
-        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
-        with:
-          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
-          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
-          token_format: access_token
-          create_credentials_file: false
-          export_environment_variables: false
-      - name: Publish only the validated hourly files
-        env:
-          FEED_KIND: hourly
-          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
-          CHECK_ONLY: ${{ inputs.check_only || false }}
-        run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
-          python3 holidays/publish.py
-      - name: Keep full Hosting deployments in sync
+      - name: Validate downloaded hourly files
+        run: PYTHONPATH=holidays python3 -B -c 'import hourly_feed; hourly_feed.validate()'
+      - name: Record validated hourly files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
           mkdir -p public/holiday-alarm/hourly/v2
           cp hourly-candidate/*.tsv public/holiday-alarm/hourly/v2/
           git add -- public/holiday-alarm/hourly/v2
@@ -365,3 +361,29 @@ jobs:
             git commit -m "Sync Japan hourly forecast files with Firebase Hosting"
             git push origin HEAD:main
           fi
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/89419921379/locations/global/workloadIdentityPools/holiday-feeds/providers/github
+          service_account: holiday-feeds@kamesanapp.iam.gserviceaccount.com
+          token_format: access_token
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Mirror the validated hourly files
+        env:
+          FEED_KIND: hourly
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CHECK_ONLY: ${{ inputs.check_only || false }}
+        run: |
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          python3 holidays/publish.py
+
+  publish-edge:
+    # Re-read the verified snapshots even if a legacy Firebase mirror failed.
+    needs: [release, temperature, release-outlook, release-coastal, release-hourly]
+    if: ${{ !cancelled() && !inputs.check_only && github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/edge.yml
+    secrets:
+      HOLIDAY_CF_WORKERS: ${{ secrets.HOLIDAY_CF_WORKERS }}
