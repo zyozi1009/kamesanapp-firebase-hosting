@@ -1,7 +1,6 @@
 """Build the display-only Japan three-hour outlook. No user coordinates or API keys."""
 import concurrent.futures as futures
 import io
-import json
 import re
 import subprocess
 import time
@@ -23,6 +22,7 @@ FIELDS = {
     'precipitation_accumulation-PT03H': ('probability_of_lwe_thickness_of_precipitation_amount_above_threshold', b'1', None),
 }
 TEMP, WIND, RAIN = FIELDS
+HOURLY_RAIN = "precipitation_accumulation-PT01H"
 
 
 def get(url, *args):
@@ -82,7 +82,7 @@ class RemoteFile(io.RawIOBase):
         return n
 
 
-def inventory(kind, cycle):
+def inventory(kind, cycle, rain=RAIN):
     product = 'global-gridded-' + kind
     base = f'https://met-office-{product}.s3.eu-west-2.amazonaws.com/'
     date = datetime.fromtimestamp(cycle, UTC)
@@ -94,10 +94,10 @@ def inventory(kind, cycle):
         for item in xml.findall('{*}Contents'):
             key = item.findtext('{*}Key')
             stamp, _, field = key.split('/')[-1][:-3].split('-', 2)
-            if field not in FIELDS or (kind == 'probabilities') != (field == RAIN):
+            if field not in (TEMP, WIND, rain) or (kind == 'probabilities') != (field == rain):
                 continue
             when = int(datetime.strptime(stamp, '%Y%m%dT%H%MZ').replace(tzinfo=UTC).timestamp())
-            start = when - (3 * HOUR if field == RAIN else 0)
+            start = when - (HOUR if field == HOURLY_RAIN else 3 * HOUR if field == RAIN else 0)
             files[start, field] = (base + key, int(item.findtext('{*}Size')))
         token = xml.findtext('{*}NextContinuationToken')
         if not token:
@@ -132,9 +132,12 @@ def select_cycle(now):
 
 
 def sample(data, field, ts, cycle):
+    hourly = field == HOURLY_RAIN
+    if hourly:
+        field = RAIN
     name, units, height = FIELDS[field]
     values = data[name]
-    end = ts + (3 * HOUR if field == RAIN else 0)
+    end = ts + (HOUR if hourly else 3 * HOUR if field == RAIN else 0)
     if (values.attrs['units'] != units or int(data['time'][()]) != end or
             int(data['blend_time'][()]) != cycle or
             not np.array_equal(data['latitude'][:], -89.90625 + np.arange(960)*0.1875) or
@@ -192,18 +195,18 @@ def met_symbols(properties, times):
 
 
 def icons(times, now):
-    address = 'https://api.met.no/weatherapi/locationforecast/2.0/compact?'
-    agent = 'HolidayAlarm/1.1 (https://kamesanapp.com)'
+    if __package__:
+        from .location import properties
+    else:
+        from location import properties
     result = {}
     for code, lat, lon, _ in REGIONS:
         try:
-            raw = get(address + urlencode({'lat': lat, 'lon': lon}), '--compressed', '-A', agent)
-            updated, symbols = met_symbols(json.loads(raw)['properties'], times)
+            updated, symbols = met_symbols(properties(code, lat, lon), times)
             if now - 24*HOUR <= updated <= now + 600:
                 result[code] = (updated, symbols)
-        except (subprocess.CalledProcessError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError):
             print('No symbols:', code)
-        time.sleep(0.35)
     return result
 
 

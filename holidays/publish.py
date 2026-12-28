@@ -11,7 +11,10 @@ import urllib.request
 TEMPERATURE = os.environ.get("FEED_KIND") == "temperature"
 OUTLOOK = os.environ.get("FEED_KIND") == "outlook"
 COASTAL = os.environ.get("FEED_KIND") == "coastal"
-if COASTAL:
+HOURLY = os.environ.get("FEED_KIND") == "hourly"
+if HOURLY:
+    from hourly_feed import NEW, PREFIX, validate
+elif COASTAL:
     from coastal_feed import NEW, PREFIX, validate
 elif OUTLOOK:
     from outlook_feed import NEW, PREFIX, validate
@@ -86,7 +89,7 @@ def main():
         blobs[digest] = payload
         replacement[PREFIX+p.name] = digest
     existing = {k for k in files if k.startswith(PREFIX)}
-    if existing != set(replacement) and not ((TEMPERATURE or OUTLOOK or COASTAL) and existing <= set(replacement)):
+    if existing != set(replacement) and not ((TEMPERATURE or OUTLOOK or COASTAL or HOURLY) and existing <= set(replacement)):
         raise ValueError("Unexpected live feed paths")
     if all(files.get(k) == v for k,v in replacement.items()):
         print("No deployment necessary")
@@ -104,7 +107,7 @@ def main():
     final = call(version + "?updateMask=status", {"status":"FINALIZED"}, "PATCH")
     if final["status"] != "FINALIZED" or current()["name"] != live["name"]:
         raise ValueError("Hosting version changed during deployment")
-    call(SITE + "/releases?versionName=" + version, {"message":("Japan coastal " if COASTAL else "Japan outlook " if OUTLOOK else "Temperature averages " if TEMPERATURE else "Holiday feeds ") + os.environ["GITHUB_RUN_ID"]})
+    call(SITE + "/releases?versionName=" + version, {"message":("Japan hourly " if HOURLY else "Japan coastal " if COASTAL else "Japan outlook " if OUTLOOK else "Temperature averages " if TEMPERATURE else "Holiday feeds ") + os.environ["GITHUB_RUN_ID"]})
     print("Released", version, flush=True)
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         list(pool.map(verify, NEW.iterdir()))
