@@ -82,9 +82,9 @@ def collect(out, now):
 def publish(out, today):
     history = out/'history'
     cells = set()
-    means = {}
+    comparisons = {}
     for hour in range(0, 24, 3):
-        total, count = {}, {}
+        total, count, week, days, yesterday = {}, {}, {}, {}, {}
         for age in range(15):
             path = history / f'{today-age*DAY}-{hour:02d}.gz'
             if not path.exists():
@@ -97,22 +97,37 @@ def publish(out, today):
             cells.update(values)
             if age == 0:
                 continue
+            if age == 1:
+                yesterday = values
             for key, t in values.items():
+                if not -90 <= t <= 65:
+                    raise ValueError('Invalid temperature')
+                if age <= 7:
+                    week[key] = week.get(key, 0) + t
+                    days[key] = days.get(key, 0) + 1
                 total[key] = total.get(key, 0) + t
                 count[key] = count.get(key, 0) + 1
-        means[hour] = {k: f'{v}/{count[k]}' for k, v in total.items() if count[k] >= 7}
-        print(hour, len(means[hour]), 'eligible cells')
+        comparisons[hour] = {
+            k: (str(yesterday.get(k, '-')),
+                f'{week[k]}/{days[k]}' if days.get(k, 0) >= 4 else '-',
+                f'{total[k]}/{count[k]}' if count[k] >= 7 else '-')
+            for k in total
+        }
+    v2 = out/'v2'
+    v2.mkdir(exist_ok=True)
     shards = [[f'JMA1\t{today}\t{i}\n'] for i in range(128)]
+    richer = [[f'JMA2\t{today}\t{i}\n'] for i in range(128)]
     for key in sorted(cells):
-        # Distribute nearby locations across many shards.
         shard = ((int(key)*2654435761) >> 25) & 127
-        row = [key] + [means[h].get(key, '-') for h in range(0, 24, 3)]
-        shards[shard].append('\t'.join(row)+'\n')
-    for i, lines in enumerate(shards):
-        body = ''.join(lines)
-        if not 1 < len(lines) or len(body) > 48000:
-            raise ValueError('Check shard size')
-        (out/f'{i}.tsv').write_text(body)
+        row = [comparisons[h].get(key, ('-', '-', '-')) for h in range(0, 24, 3)]
+        shards[shard].append('\t'.join([key] + [slot[2] for slot in row])+'\n')
+        richer[shard].append('\t'.join([key] + [','.join(slot) for slot in row])+'\n')
+    for target, batches, limit in ((out, shards, 48000), (v2, richer, 64000)):
+        for i, lines in enumerate(batches):
+            body = ''.join(lines)
+            if len(lines) < 2 or len(body) > limit:
+                raise ValueError('Check shard size')
+            (target/f'{i}.tsv').write_text(body)
 
 
 if __name__ == '__main__':

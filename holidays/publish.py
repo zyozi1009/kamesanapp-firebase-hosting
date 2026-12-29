@@ -50,11 +50,17 @@ def current():
     return call(SITE + "/releases?pageSize=1")["releases"][0]["version"]
 
 
+def feed_paths():
+    if TEMPERATURE:
+        return [p for v in ("v1", "v2") for p in (NEW / v).iterdir()]
+    return list(NEW.iterdir())
+
+
 def verify(path):
     for delay in (0, 3, 12, 25):
         time.sleep(delay)
         try:
-            with urllib.request.urlopen(ORIGIN + PREFIX + path.name + "?verify=" + os.environ["GITHUB_RUN_ID"], timeout=30) as r:
+            with urllib.request.urlopen(ORIGIN + PREFIX + path.relative_to(NEW).as_posix() + "?verify=" + os.environ["GITHUB_RUN_ID"], timeout=30) as r:
                 if r.read() == path.read_bytes():
                     return
         except OSError:
@@ -83,11 +89,12 @@ def main():
             break
     replacement = {}
     blobs = {}
-    for p in NEW.iterdir():
+    paths = feed_paths()
+    for p in paths:
         payload = gzip.compress(p.read_bytes(), compresslevel=9, mtime=0)
         digest = hashlib.sha256(payload).hexdigest()
         blobs[digest] = payload
-        replacement[PREFIX+p.name] = digest
+        replacement[PREFIX+p.relative_to(NEW).as_posix()] = digest
     existing = {k for k in files if k.startswith(PREFIX)}
     if existing != set(replacement) and not ((TEMPERATURE or OUTLOOK or COASTAL or HOURLY) and existing <= set(replacement)):
         raise ValueError("Unexpected live feed paths")
@@ -110,7 +117,7 @@ def main():
     call(SITE + "/releases?versionName=" + version, {"message":("Japan hourly " if HOURLY else "Japan coastal " if COASTAL else "Japan outlook " if OUTLOOK else "Temperature averages " if TEMPERATURE else "Holiday feeds ") + os.environ["GITHUB_RUN_ID"]})
     print("Released", version, flush=True)
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
-        list(pool.map(verify, NEW.iterdir()))
+        list(pool.map(verify, paths))
     print("Verified", len(replacement), "live files under", PREFIX)
 
 

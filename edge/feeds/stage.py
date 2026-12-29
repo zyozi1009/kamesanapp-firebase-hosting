@@ -1,4 +1,4 @@
-"""Only the five validated, committed feeds are allowed on this static site."""
+"""Only the validated, committed feeds are allowed on this static site."""
 from pathlib import Path
 import json
 import re
@@ -11,6 +11,7 @@ output = root / 'assets'
 groups = {
     'v1': (244, r'(?:[a-z]{2}\.json|license\.txt)', None),
     'temperature/v1': (128, r'\d{1,3}\.tsv', 'JMA1'),
+    'temperature/v2': (128, r'\d{1,3}\.tsv', 'JMA2'),
     'outlook/v1': (142, r'\d{6}\.tsv', 'HA3'),
     'hourly/v2': (142, r'\d{6}\.tsv', 'HA2'),
     'coastal/v1': (256, r'\d{1,3}\.tsv', 'HAC1'),
@@ -34,7 +35,7 @@ def prepare():
             data = f.read_text()
             if header:
                 first = data.split('\n', 1)[0].split('\t')
-                if first[0] != header or first[2 if header=='JMA1' else 1] != f.stem:
+                if first[0] != header or first[2 if header in ('JMA1','JMA2') else 1] != f.stem:
                     raise ValueError(f)
             elif f.suffix == '.json':
                 holiday = json.loads(data)

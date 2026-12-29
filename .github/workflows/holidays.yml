@@ -168,10 +168,12 @@ jobs:
         run: |
           git fetch --depth=1 origin refs/heads/temperature-v1
           git worktree add --detach "$RUNNER_TEMP/feed" FETCH_HEAD
+          python3 -B -m unittest discover -s temperature
           python3 -B temperature/collect.py "$RUNNER_TEMP/feed"
           cd "$RUNNER_TEMP/feed"
-          mkdir "$GITHUB_WORKSPACE/temperature-candidate"
-          cp *.tsv "$GITHUB_WORKSPACE/temperature-candidate/"
+          mkdir -p "$GITHUB_WORKSPACE/temperature-candidate"/{v1,v2}
+          cp *.tsv "$GITHUB_WORKSPACE/temperature-candidate/v1/"
+          cp v2/*.tsv "$GITHUB_WORKSPACE/temperature-candidate/v2/"
           cd "$GITHUB_WORKSPACE"
           PYTHONPATH=holidays python3 -B -c 'import temperature_feed; temperature_feed.validate()'
           if [ "${{ inputs.check_only || false }}" = true ]; then exit 0; fi
@@ -187,9 +189,11 @@ jobs:
         if: ${{ !inputs.check_only }}
         run: |
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
-          mkdir -p public/holiday-alarm/temperature/v1
-          cp temperature-candidate/*.tsv public/holiday-alarm/temperature/v1/
-          git add -- public/holiday-alarm/temperature/v1
+          for version in v1 v2; do
+            mkdir -p "public/holiday-alarm/temperature/$version"
+            cp temperature-candidate/"$version"/*.tsv "public/holiday-alarm/temperature/$version/"
+          done
+          git add -- public/holiday-alarm/temperature/v1 public/holiday-alarm/temperature/v2
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

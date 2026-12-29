@@ -23,7 +23,7 @@ def deadlines(base=BASE):
 
     hourly = min(int(row[2]) for row in headers("hourly/v2", 142))
     outlook = min(int(row[2]) for row in headers("outlook/v1", 142))
-    day = min(row[1] for row in headers("temperature/v1", 128))
+    day = min(row[1] for v in ("v1", "v2") for row in headers(f"temperature/{v}", 128))
     midnight = datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=JST)
     # A few coastal stations can legitimately lag. Use the same 95% cutoff
     # as the collector, and check both the fetch time and forecast origin.
