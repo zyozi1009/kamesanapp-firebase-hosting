@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import tempfile
 import unittest
-from collect import JST, STEP, STAMP, plan, shard, stage, temperatures
+from collect import JST, STEP, STAMP, mesh_index, plan, shard, stage, temperatures
 
 
 class TestCollector(unittest.TestCase):
@@ -19,6 +19,17 @@ class TestCollector(unittest.TestCase):
             for now in (issue - timedelta(minutes=1), issue + timedelta(hours=12)):
                 with self.assertRaises(ValueError):
                     plan(rows, now)
+
+    def test_index_includes_only_the_published_times_and_run(self):
+        issue = "20261228200000"
+        times = ["20261228210000", "20261229000000"]
+        rows = [dict(basetime=issue, member="none", validtime=t, elements=["temp_point"]) for t in times]
+        rows[1]["elements"] += ["wm","wm_nd","r3","s3"]
+        extra = [dict(rows[0], member="immed"), dict(rows[1], basetime="20261228080000")]
+        self.assertEqual(mesh_index(issue, times, extra + rows[::-1]),
+                         [rows[0], dict(rows[1], elements=["temp_point","wm","r3","s3"])])
+        with self.assertRaises(KeyError):
+            mesh_index(issue, times, extra + rows[:1])
 
     def test_validation(self):
         with self.assertRaisesRegex(ValueError, "invalid or duplicate"):

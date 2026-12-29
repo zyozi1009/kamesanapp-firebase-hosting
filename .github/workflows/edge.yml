@@ -16,9 +16,13 @@ on:
     inputs:
       target:
         type: choice
-        options: [feeds, search, mesh]
+        options: [feeds, search, mesh, watch]
         default: feeds
         required: true
+      only_if_missing:
+        description: Check mesh readiness before recovery
+        type: boolean
+        default: false
       check_only:
         description: Build and test without publishing
         type: boolean
@@ -31,10 +35,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     concurrency:
-      group: holiday-edge-${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || (github.event.schedule == '6,36 2,8,20 * * *' || inputs.target == 'mesh') && 'mesh' || 'feeds' }}
+      group: holiday-edge-${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || (github.event.schedule == '6,36 2,8,20 * * *' || inputs.target == 'mesh') && 'mesh' || inputs.target == 'watch' && 'watch' || 'feeds' }}
       cancel-in-progress: false
     env:
-      TARGET: ${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || (github.event.schedule == '6,36 2,8,20 * * *' || inputs.target == 'mesh') && 'mesh' || 'feeds' }}
+      TARGET: ${{ (github.event.schedule == '41 16 2 * *' || inputs.target == 'search') && 'search' || (github.event.schedule == '6,36 2,8,20 * * *' || inputs.target == 'mesh') && 'mesh' || inputs.target == 'watch' && 'watch' || 'feeds' }}
       WRANGLER_SEND_METRICS: 'false'
     steps:
       # The collector commits with GITHUB_TOKEN. Fetch the latest
@@ -48,7 +52,7 @@ jobs:
             public/holiday-alarm
       - name: Check for the latest published JMA issue before scheduled work
         id: mesh
-        if: env.TARGET == 'mesh' && github.event_name == 'schedule'
+        if: env.TARGET == 'mesh' && (github.event_name == 'schedule' || inputs.only_if_missing)
         run: python3 edge/mesh/verify.py --check-current >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         if: steps.mesh.outputs.current != 'true'
@@ -75,6 +79,9 @@ jobs:
           python3 download.py
           python3 make.py
           node test.mjs
+      - name: Test independent mesh monitor
+        if: env.TARGET == 'watch'
+        run: node edge/watch/test.mjs
       - name: Check worker and static file limits
         if: steps.mesh.outputs.current != 'true'
         run: edge/node_modules/.bin/wrangler deploy --dry-run --config "edge/$TARGET/wrangler.json"
@@ -87,7 +94,7 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing Workers deployment credentials"; exit 1; }
           edge/node_modules/.bin/wrangler deploy --config "edge/$TARGET/wrangler.json"
       - name: Verify production responses
-        if: ${{ !inputs.check_only && steps.mesh.outputs.current != 'true' }}
+        if: ${{ !inputs.check_only && steps.mesh.outputs.current != 'true' && env.TARGET != 'watch' }}
         run: |
           cd "edge/$TARGET"
           if [ "$TARGET" = search ]; then node test.mjs --live; else python3 verify.py; fi

@@ -47,6 +47,7 @@ if __name__ == "__main__":
             raise ValueError("expected 128 shards per version")
         files.extend(shards)
     files.extend((OUT / "v2").glob("*/ready.txt"))
+    files.append(files[0].parent / "targetTimes.json")
     files.append(OUT / "source.txt")
     verify(files[0])
     with ThreadPoolExecutor(max_workers=5) as pool:

@@ -116,7 +116,16 @@ def band_columns(base, times, grid, index, read, pause):
     return result, failures
 
 
-def stage(base, times, columns, out=OUT, bands=None, complete=False):
+def mesh_index(base, times, index):
+    # Keep only the exact validated JMX1 issue and client-facing elements.
+    rows = {r["validtime"]: r["elements"] for r in index
+            if r["member"] == "none" and r["basetime"] == base and "temp_point" in r["elements"]}
+    return [dict(basetime=base, member="none", validtime=t,
+                 elements=[key for key in ("temp_point", *LEVELS) if key in rows[t]])
+            for t in times]
+
+
+def stage(base, times, columns, out=OUT, bands=None, complete=False, index=None):
     if len(times) != len(columns) or not columns:
         raise ValueError("missing forecast columns")
     keys = sorted(set().union(*columns))
@@ -159,6 +168,11 @@ def stage(base, times, columns, out=OUT, bands=None, complete=False):
         if seen != set(keys):
             raise ValueError("incomplete output")
         print("Validated", version, base, len(times), "times,", len(keys), "cells, 128 files")
+    if index is not None and bands is not None:
+        payload = json.dumps(mesh_index(base, times, index), separators=(",", ":"))
+        if len(payload) > 32000:
+            raise ValueError("oversized issue index")
+        (out / "v2" / base / "targetTimes.json").write_text(payload + "\n")
     if complete and bands is not None:
         (out / "v2" / base / "ready.txt").write_text(base + "\n")
     (out / "_headers").write_text("/*\n  Cache-Control: public, max-age=300, must-revalidate\n  X-Content-Type-Options: nosniff\n")
@@ -188,5 +202,5 @@ if __name__ == "__main__":
     bands, failures = band_columns(base, times, set().union(*readings), index, fetch, lambda: time.sleep(.7))
     if current()[0] != (base, times):
         raise ValueError("JMA changed during collection")
-    stage(base, times, readings, bands=bands, complete=not failures)
+    stage(base, times, readings, bands=bands, complete=not failures, index=index)
     print("Missing supplemental layers:", failures)
