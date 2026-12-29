@@ -103,6 +103,11 @@ the same revision. The existing guard rejects concurrent changes to main.
 
 The Worker has no HTTP route and never returns a GitHub response body.
 
+To check both service bindings on demand, run Holiday Alarm Cloudflare
+with target `probe`. This reads the current mesh marker and the four recovery
+deadlines via Wrangler's remote bindings, without deploying any Worker or
+using the GitHub dispatch token. Run after the expected issue is published.
+
 Store a fine-grained repository token (Actions read/write, Metadata read)
 only in the monitor's encrypted Worker secret `MESH_DISPATCH_TOKEN`.
 Do not put it in the app, repository, build logs or deployment configuration.
