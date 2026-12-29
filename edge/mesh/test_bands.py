@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from bands import LEVELS, classify
+from verify import already_published
 from collect import band_columns, stage, shard
 
 # Two adjacent rows and columns with a hole at the north east.
@@ -72,3 +73,16 @@ class TestBands(unittest.TestCase):
             self.assertEqual(read_row("v1"), f"{KEY}\t0\t0")
             self.assertEqual(read_row("v2"), f"{KEY}\t0\t0\t-2\t-4\t--")
             self.assertFalse((out / "v2" / base / "ready.txt").exists())
+
+    @patch("verify.current", return_value=(("20261228200000", []), []))
+    @patch("verify.urlopen")
+    def test_skip_only_matching_published_issue(self, request, _):
+        marker = request.return_value.__enter__.return_value
+        marker.status = 200
+        marker.read.return_value = b"20261228080000"
+        self.assertFalse(already_published())
+        marker.read.return_value = b"20261228200000\n"
+        self.assertTrue(already_published())
+        self.assertIn("HolidayAlarmMesh", request.call_args.args[0].get_header("User-agent"))
+        request.side_effect = OSError("unavailable")
+        self.assertFalse(already_published())

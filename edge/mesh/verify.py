@@ -1,4 +1,4 @@
-"""Smoke-test the current issue and all 128 deployed shards."""
+"""Verify both versions of the current issue and skip duplicate scheduled deployments."""
 from concurrent.futures import ThreadPoolExecutor
 import sys
 import time
@@ -8,9 +8,13 @@ from collect import OUT, current
 ORIGIN = "https://holiday-alarm-mesh.ike147359.workers.dev/"
 
 
-def verify(path):
-    req = Request(ORIGIN + path.relative_to(OUT).as_posix(), headers={
+def request(name):
+    return Request(ORIGIN + name, headers={
         "User-Agent": "HolidayAlarmMeshCheck/1.0 (https://kamesanapp.com)"})
+
+
+def verify(path):
+    req = request(path.relative_to(OUT).as_posix())
     for delay in (0, 3, 8, 15, 30):
         if delay:
             time.sleep(delay)
@@ -26,7 +30,7 @@ def verify(path):
 def already_published():
     try:
         (issue, _), _ = current()
-        with urlopen(ORIGIN + f"v2/{issue}/ready.txt", timeout=8) as response:
+        with urlopen(request(f"v2/{issue}/ready.txt"), timeout=8) as response:
             return response.status == 200 and response.read(32).strip() == issue.encode()
     except (OSError, EOFError, ValueError, KeyError):
         return False
