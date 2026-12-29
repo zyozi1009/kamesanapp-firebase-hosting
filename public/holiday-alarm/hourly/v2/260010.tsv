@@ -1,6 +1,4 @@
-HA2	260010	1798567200	1798567200	1798564702
-14	0	clearsky_night
-13	0	clearsky_night
+HA2	260010	1798574400	1798567200	1798571836
 11	0	clearsky_night
 9	0	clearsky_night
 8	0	clearsky_day
@@ -17,7 +15,7 @@ HA2	260010	1798567200	1798567200	1798564702
 14	0	partlycloudy_night
 11	0	partlycloudy_night
 8	0	partlycloudy_night
-8	0	cloudy
+8	0	partlycloudy_night
 8	0	cloudy
 12	0	cloudy
 9	0	cloudy
@@ -27,23 +25,25 @@ HA2	260010	1798567200	1798567200	1798564702
 9	6	cloudy
 10	3	cloudy
 11	3	cloudy
-12	8	cloudy
+12	8	partlycloudy_day
 14	5	cloudy
 14	9	cloudy
 14	14	cloudy
 14	17	cloudy
-15	40	cloudy
+15	40	lightrain
 16	55	rain
-16	86	rain
-16	97	rain
-15	100	rain
-15	97	heavyrain
-16	100	heavyrain
+16	86	lightrain
+16	97	heavyrain
+15	100	heavyrain
+15	97	rain
 16	100	rain
-19	97	heavyrain
+16	100	rain
+19	97	rain
 18	100	rain
-16	89	heavyrain
-12	76	heavyrain
+16	89	rain
+12	76	lightrain
 9	41	rain
 12	20	lightrain
 18	14	lightrain
+24	7	partlycloudy_night
+28	5	fair_night

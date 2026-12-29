@@ -1,7 +1,5 @@
-HA2	013020	1798567200	1798567200	1798564689
-28	0	fair_night
+HA2	013020	1798574400	1798567200	1798571823
 29	0	fair_night
-29	0	clearsky_night
 26	2	clearsky_night
 27	3	clearsky_day
 26	5	clearsky_day
@@ -10,8 +8,8 @@ HA2	013020	1798567200	1798567200	1798564689
 46	11	clearsky_day
 47	3	clearsky_day
 44	3	clearsky_day
-40	9	fair_day
-35	10	fair_day
+40	9	clearsky_day
+35	10	clearsky_day
 33	6	fair_night
 32	3	fair_night
 30	0	fair_night
@@ -22,20 +20,20 @@ HA2	013020	1798567200	1798567200	1798564689
 24	0	clearsky_night
 24	0	clearsky_night
 20	0	clearsky_night
-16	0	fair_night
+16	0	clearsky_night
 17	0	fog
 18	0	fog
-21	0	fair_night
+21	0	partlycloudy_night
 22	0	fair_night
 19	0	partlycloudy_day
 16	0	fair_day
-12	0	partlycloudy_day
-17	0	partlycloudy_day
+12	0	fair_day
+17	0	fair_day
 28	1	partlycloudy_day
-34	2	cloudy
+34	2	partlycloudy_day
 36	2	cloudy
 36	4	cloudy
-36	7	lightsnow
+36	7	cloudy
 36	7	lightsnow
 35	7	lightsnow
 36	8	lightsnow
@@ -45,5 +43,7 @@ HA2	013020	1798567200	1798567200	1798564689
 28	3	lightsnow
 23	3	lightsnow
 18	3	lightsnow
-14	9	cloudy
-11	13	cloudy
+14	9	lightsnow
+11	13	lightsnow
+11	19	cloudy
+7	27	cloudy

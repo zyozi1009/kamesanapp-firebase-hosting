@@ -1,6 +1,4 @@
-HA2	016010	1798567200	1798567200	1798564689
-54	13	lightsnowshowers_night
-56	9	lightsnowshowers_night
+HA2	016010	1798574400	1798567200	1798571818
 59	42	lightsnowshowers_night
 59	69	lightsnowshowers_night
 57	77	lightsnowshowers_day
@@ -10,11 +8,11 @@ HA2	016010	1798567200	1798567200	1798564689
 59	12	lightsnowshowers_day
 64	9	lightsnowshowers_day
 62	10	lightsnowshowers_day
-56	9	lightsnowshowers_day
+56	9	partlycloudy_day
 53	6	partlycloudy_day
 46	0	partlycloudy_night
 41	0	partlycloudy_night
-34	0	lightsnowshowers_night
+34	0	partlycloudy_night
 29	0	partlycloudy_night
 27	0	partlycloudy_night
 25	0	partlycloudy_night
@@ -34,16 +32,18 @@ HA2	016010	1798567200	1798567200	1798564689
 26	24	lightsnow
 35	37	lightsnow
 41	52	lightsnow
-46	74	snow
-50	76	heavysnow
-48	63	snow
+46	74	lightsnow
+50	76	snow
+48	63	heavysnow
 38	58	snow
 31	43	lightsnow
-26	30	lightsnow
-22	37	lightsleet
+26	30	snow
+22	37	sleet
 19	38	lightsleet
 18	54	lightsleet
-16	66	sleet
+16	66	lightsleet
 16	76	lightsleet
 14	83	lightsleet
 14	79	lightsleet
+16	87	lightsleet
+16	92	lightsleet
