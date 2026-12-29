@@ -87,10 +87,11 @@ only in the monitor's encrypted Worker secret `MESH_DISPATCH_TOKEN`.
 Do not put it in the app, repository, build logs or deployment configuration.
 Renew before expiry. Deploy with target `watch` and `check_only=false`.
 After rotation, also enable `test_monitor` for a bounded end-to-end exercise.
-It temporarily adds a second cron trigger, simulates a missing marker only in
-that trigger, checks that a recovery run starts and restores the normal
-configuration. The existing trigger stays active. If the job is interrupted,
+It temporarily adds a second cron trigger, simulates a missing marker,
+checks that a recovery run starts and restores the normal configuration.
+The existing trigger stays active and can also exercise the dispatch if the
+test trigger is still propagating. If the job is interrupted,
 redeploy `watch` with `test_monitor=false`. The simulated event stops making
-requests after ten minutes even if the restore step could not run.
+requests after 18 minutes even if the restore step could not run.
 A GitHub Actions outage can delay collection until a later check. Devices
 continue to use direct JMA fetches if the requested edition is unavailable.
