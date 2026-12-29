@@ -1,8 +1,9 @@
 """Smoke-test the current issue and all 128 deployed shards."""
 from concurrent.futures import ThreadPoolExecutor
+import sys
 import time
 from urllib.request import Request, urlopen
-from collect import OUT
+from collect import OUT, current
 
 ORIGIN = "https://holiday-alarm-mesh.ike147359.workers.dev/"
 
@@ -15,18 +16,35 @@ def verify(path):
             time.sleep(delay)
         try:
             with urlopen(req, timeout=12) as response:
-                if response.status == 200 and response.read(32769) == path.read_bytes():
+                if response.status == 200 and response.read(49153) == path.read_bytes():
                     return
         except OSError:
             pass
     raise RuntimeError(path)
 
 
+def already_published():
+    try:
+        (issue, _), _ = current()
+        with urlopen(ORIGIN + f"v2/{issue}/ready.txt", timeout=8) as response:
+            return response.status == 200 and response.read(32).strip() == issue.encode()
+    except (OSError, EOFError, ValueError, KeyError):
+        return False
+
+
 if __name__ == "__main__":
-    files = list((OUT / "v1").glob("*/*.txt"))
-    if len(files) != 128:
-        raise ValueError("expected exactly 128 shards")
+    if "--check-current" in sys.argv:
+        print("current=" + str(already_published()).lower())
+        sys.exit()
+    files = []
+    for version in ("v2", "v1"):
+        shards = list((OUT / version).glob("*/[0-9]*.txt"))
+        if len(shards) != 128:
+            raise ValueError("expected 128 shards per version")
+        files.extend(shards)
+    files.extend((OUT / "v2").glob("*/ready.txt"))
+    files.append(OUT / "source.txt")
     verify(files[0])
     with ThreadPoolExecutor(max_workers=5) as pool:
-        list(pool.map(verify, files[1:] + [OUT / "source.txt"]))
-    print("Verified 128 live temperature files and attribution for", files[0].parent.name)
+        list(pool.map(verify, files[1:]))
+    print("Verified current and legacy mesh files and attribution for", files[0].parent.name)

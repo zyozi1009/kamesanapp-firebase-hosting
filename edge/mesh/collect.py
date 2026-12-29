@@ -1,4 +1,5 @@
-"""Stage one complete JMA 5 km temperature issue as 128 static files."""
+"""Publish the current JMA 5 km forecast without changing the temperature-only feed."""
+from bands import LEVELS, classify
 from datetime import datetime, timedelta, timezone
 import gzip
 import json
@@ -85,50 +86,95 @@ def shard(cell):
     return ((cell * 2654435761) >> 25) & 127
 
 
-def stage(base, times, columns, out=OUT):
+def band_columns(base, times, grid, index, read, pause):
+    # Temperature is instantaneous. A band at T ends at T, starting at T-3h.
+    # The first temperature in a regular issue has no preceding band.
+    offered = {r["validtime"]: set(r["elements"]) for r in index
+               if r["member"] == "none" and r["basetime"] == base}
+    result = {layer: [] for layer in LEVELS}
+    failures = 0
+    deadline = time.monotonic() + 300
+    for i, valid in enumerate(times):
+        for layer in LEVELS:
+            values = {}
+            if i or layer in offered.get(valid, set()):
+                try:
+                    if not {layer, layer + "_nd"} <= offered.get(valid, set()):
+                        raise ValueError("layer absent from index")
+                    if time.monotonic() > deadline:
+                        raise TimeoutError("supplemental collection deadline")
+                    folder = f"{base}/none/{valid}/surf/{layer}"
+                    pause()
+                    data = read(folder + "/data.geojson")
+                    pause()
+                    mask = read(folder + "_nd/data.geojson")
+                    values = classify(layer, data, mask, grid)
+                except (OSError, EOFError, ValueError, KeyError, TypeError, AttributeError, ArithmeticError) as exc:
+                    failures += 1
+                    print(f"::warning::Missing {valid} {layer} ({type(exc).__name__}), clients will request JMA")
+            result[layer].append(values)
+    return result, failures
+
+
+def stage(base, times, columns, out=OUT, bands=None, complete=False):
     if len(times) != len(columns) or not columns:
         raise ValueError("missing forecast columns")
     keys = sorted(set().union(*columns))
-    files = [["\t".join(["JMT1", base, str(i)] + times)] for i in range(128)]
-    for key in keys:
-        files[shard(key)].append("\t".join([str(key)] + [str(col.get(key, "-")) for col in columns]))
     if out.exists():
         shutil.rmtree(out)
-    folder = out / "v1" / base
-    folder.mkdir(parents=True)
-    # Round-trip every published value, including missing cells.
-    seen = set()
-    for i, lines in enumerate(files):
-        path = folder / f"{i}.txt"
-        path.write_bytes(("\n".join(lines) + "\n").encode("ascii"))
-        if not 1 < len(lines) or path.stat().st_size > 32768:
-            raise ValueError("invalid shard size")
-        header, *rows = path.read_text().splitlines()
-        if header.split("\t") != ["JMT1", base, str(i)] + times:
-            raise ValueError("bad header")
-        for row in rows:
-            k, *values = row.split("\t")
-            cell = int(k)
-            if (shard(cell) != i or cell in seen
-                    or [None if v == "-" else int(v) for v in values] != [c.get(cell) for c in columns]):
-                raise ValueError("round trip mismatch")
-            seen.add(cell)
-    if seen != set(keys):
-        raise ValueError("incomplete output")
-    (out / "_headers").write_text("/v1/*\n  Cache-Control: public, max-age=300, must-revalidate\n  X-Content-Type-Options: nosniff\n")
+    for version in ("v1", "v2") if bands is not None else ("v1",):
+        combined = version == "v2"
+        magic = "JMX1" if combined else "JMT1"
+        folder = out / version / base
+        folder.mkdir(parents=True)
+        files = [["\t".join([magic, base, str(i)] + times)] for i in range(128)]
+        for key in keys:
+            row = [str(key)] + [str(col.get(key, "-")) for col in columns]
+            if combined:
+                row += ["".join(col.get(key, "-") for col in bands[layer]) for layer in LEVELS]
+            files[shard(key)].append("\t".join(row))
+        seen = set()
+        for i, lines in enumerate(files):
+            path = folder / f"{i}.txt"
+            path.write_bytes(("\n".join(lines) + "\n").encode("ascii"))
+            if not 1 < len(lines) or path.stat().st_size > (49152 if combined else 32768):
+                raise ValueError("invalid shard size")
+            header, *rows = path.read_text().splitlines()
+            if header.split("\t") != [magic, base, str(i)] + times:
+                raise ValueError("bad header")
+            for row in rows:
+                k, *fields = row.split("\t")
+                cell = int(k)
+                values = fields[:len(times)]
+                layers = fields[len(times):]
+                if (shard(cell) != i or cell in seen or len(layers) != (3 if combined else 0)
+                        or [None if v == "-" else int(v) for v in values] != [c.get(cell) for c in columns]):
+                    raise ValueError("round trip mismatch")
+                for layer, codes in zip(LEVELS, layers):
+                    allowed = set(LEVELS[layer].values()) | ({"-"} if layer == "wm" else {"-", "0"})
+                    if (len(codes) != len(times) or not set(codes) <= allowed or
+                            list(codes) != [c.get(cell, "-") for c in bands[layer]]):
+                        raise ValueError("band mismatch")
+                seen.add(cell)
+        if seen != set(keys):
+            raise ValueError("incomplete output")
+        print("Validated", version, base, len(times), "times,", len(keys), "cells, 128 files")
+    if complete and bands is not None:
+        (out / "v2" / base / "ready.txt").write_text(base + "\n")
+    (out / "_headers").write_text("/*\n  Cache-Control: public, max-age=300, must-revalidate\n  X-Content-Type-Options: nosniff\n")
     (out / "source.txt").write_text("気象庁「天気分布予報」 https://www.jma.go.jp/bosai/wdist/\n"
-        "祝日アラームが気温を格子番号・発表時刻・予報対象時刻別に抽出、再配置。時刻はUTC、気温は℃。- は欠測。\n")
-    print("Validated", base, len(times), "times,", len(keys), "cells, 128 files")
+        "祝日アラームが気温・天気・3時間降水量・3時間降雪量を格子ごとに抽出、区分を符号化。時刻はUTC、気温は℃。- は欠測。\n")
 
 
 def current():
-    return plan(fetch("targetTimes.json"), datetime.now(timezone.utc))
+    index = fetch("targetTimes.json")
+    return plan(index, datetime.now(timezone.utc)), index
 
 
 if __name__ == "__main__":
     for attempt in range(3):
         try:
-            base, times = current()
+            (base, times), index = current()
             break
         except ValueError:
             if attempt == 2:
@@ -139,6 +185,8 @@ if __name__ == "__main__":
         time.sleep(1)
         readings.append(temperatures(fetch(f"{base}/none/{valid}/surf/temp_point/data.geojson")))
         print(valid, len(readings[-1]), flush=True)
-    if current() != (base, times):
+    bands, failures = band_columns(base, times, set().union(*readings), index, fetch, lambda: time.sleep(.7))
+    if current()[0] != (base, times):
         raise ValueError("JMA changed during collection")
-    stage(base, times, readings)
+    stage(base, times, readings, bands=bands, complete=not failures)
+    print("Missing supplemental layers:", failures)

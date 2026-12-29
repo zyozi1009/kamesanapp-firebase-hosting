@@ -387,3 +387,14 @@ jobs:
     uses: ./.github/workflows/edge.yml
     secrets:
       HOLIDAY_CF_WORKERS: ${{ secrets.HOLIDAY_CF_WORKERS }}
+
+  check-mesh:
+    # Catch a missed JMA schedule without rebuilding a healthy publication.
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/edge.yml
+    with:
+      target: mesh
+    secrets:
+      HOLIDAY_CF_WORKERS: ${{ secrets.HOLIDAY_CF_WORKERS }}
