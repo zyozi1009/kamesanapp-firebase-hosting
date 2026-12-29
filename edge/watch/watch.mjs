@@ -13,7 +13,9 @@ export function issueAt(clock) {
 
 export async function watch(clock, env, request = fetch) {
   const issue = issueAt(clock)
-  const options = () => ({redirect: 'error', signal: AbortSignal.timeout(8000)})
+  // Workers with our compatibility date reject redirect:'error'. Never
+  // follow a redirect with credentials. Treat every 3xx as a failed probe.
+  const options = () => ({redirect: 'manual', signal: AbortSignal.timeout(8000)})
   // A failed probe is inconclusive. The workflow rechecks under the deployment
   // lock, so it is safe to request recovery even during an edge outage.
   try {

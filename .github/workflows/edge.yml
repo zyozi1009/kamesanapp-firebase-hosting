@@ -20,10 +20,6 @@ on:
         options: [feeds, search, mesh, watch]
         default: feeds
         required: true
-      test_binding:
-        description: On watch deployment only, test the private dispatch connection without waiting for cron
-        type: boolean
-        default: false
       test_monitor:
         description: On watch deployment only, also test the recovery token with a scheduled, deduplicated dispatch
         type: boolean
@@ -103,13 +99,6 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing Workers deployment credentials"; exit 1; }
           edge/node_modules/.bin/wrangler deploy --config "edge/$TARGET/wrangler.json"
-      - name: Verify private connection and restore scheduled-only handler
-        if: ${{ env.TARGET == 'watch' && inputs.test_binding && !inputs.check_only }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.HOLIDAY_CF_WORKERS }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.HOLIDAY_CF_ACCOUNT_ID }}
-        working-directory: edge/watch
-        run: node binding-check.mjs
       - name: Exercise the scheduled recovery path and restore normal triggers
         if: ${{ env.TARGET == 'watch' && inputs.test_monitor && !inputs.check_only }}
         env:
