@@ -39,14 +39,18 @@ https://holiday-alarm-mesh.ike147359.workers.dev/source.txt reorders
 Use the Holiday Alarm Cloudflare workflow with target `mesh`. It is scheduled
 six minutes after the 05:00, 11:00 and 17:00 JST releases. Scheduled jobs
 check for a successful publication again 30 minutes later and alongside other
-feed jobs. A matching ready marker skips the build. The app always checks
-the issue against the JMA index and can fetch missing data directly.
+feed jobs. A matching ready marker skips the build. Android and iOS check the matching
+regional bulletin and try the mirrored JMA index before the original. They can
+retrieve missing readings directly without depending on either scheduler.
 
 Each issue has 128 tab-separated shards per version. Cloudflare sends text/plain
 for HTTP compression. Paths include the UTC issue yyyyMMddHHmmss and the same
 shard number used for Japan temperature averages. No coordinates or account
 identifiers are sent by the app to request a shard.
 
+- `/v2/{issue}/targetTimes.json` contains the validated UTC index for that
+  issue, limited to the app's four elements. Clients reject incomplete or
+  mismatched editions and fall back to JMA.
 - `/v1/{issue}/{shard}.txt` retains the JMT1 temperature-only format.
 - `/v2/{issue}/{shard}.txt` uses the JMX1 format. The header contains JMX1,
   issue, shard number and ascending valid timestamps in UTC. Each row contains
@@ -63,4 +67,30 @@ identifiers are sent by the app to request a shard.
   A complete build adds `/v2/{issue}/ready.txt` containing that issue. A
   missing marker allows future scheduled retries. A failed temperature
   collection or change of issue during collection stops publication. The
-  workflow checks both sets of 128 files and attribution after publication.
+  workflow checks both sets of 128 files, the index, the marker when present,
+  and attribution after publication.
+
+
+## Independent recovery for Japan mesh updates
+
+The scheduled-only Worker in `edge/watch` runs at minutes 18 and 48 of each
+hour (48 invocations/day). It computes the expected scheduled issue without
+depending on JMA's index. When the ready marker is unavailable or mismatched,
+the Worker dispatches `edge.yml` on main with target `mesh`, `check_only=false`
+and `only_if_missing=true`. The job rechecks the JMA issue and deployment
+under the existing per-target concurrency lock before starting a collection.
+The monitor never handles client requests or location data.
+The Worker has no HTTP route and never returns a GitHub response body.
+
+Store a fine-grained repository token (Actions read/write, Metadata read)
+only in the monitor's encrypted Worker secret `MESH_DISPATCH_TOKEN`.
+Do not put it in the app, repository, build logs or deployment configuration.
+Renew before expiry. Deploy with target `watch` and `check_only=false`.
+After rotation, also enable `test_monitor` for a bounded end-to-end exercise.
+It temporarily adds a second cron trigger, simulates a missing marker only in
+that trigger, checks that a recovery run starts and restores the normal
+configuration. The existing trigger stays active. If the job is interrupted,
+redeploy `watch` with `test_monitor=false`. The simulated event stops making
+requests after ten minutes even if the restore step could not run.
+A GitHub Actions outage can delay collection until a later check. Devices
+continue to use direct JMA fetches if the requested edition is unavailable.
