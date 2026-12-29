@@ -20,7 +20,7 @@ def verify(file):
             pass
     raise RuntimeError(file)
 if __name__=='__main__':
-    files=[]
+    files=[output / 'holiday-alarm/weather-status.json']
     for name in groups:
         paths=sorted((output/'holiday-alarm'/name).iterdir())
         files.extend(paths if '--all' in sys.argv else [paths[0],paths[len(paths)//2],paths[-1]])

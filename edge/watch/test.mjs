@@ -34,3 +34,43 @@ await assert.rejects(watch(now,{MESH_DISPATCH_TOKEN:'fake'},denied),/HTTP 403/)
 const redirect = async () => new Response(null,{status:307,headers:{Location:'https://example.invalid/'}})
 await assert.rejects(watch(now,{MESH_DISPATCH_TOKEN:'fake'},redirect),/HTTP 307/)
 console.log('Mesh watchdog checks passed')
+
+const {watchFeeds, kindAt, verifyBindings} = await import('./watch.mjs')
+const fresh = Object.fromEntries(['hourly','outlook','coastal','temperature'].map(k => [k, now/1000 + 86400]))
+const bound = {
+  MESH: {fetch: async (url, init) => {
+    assert.match(url, /20270101020000\/ready\.txt$/)
+    assert.equal(init.headers.Authorization, undefined)
+    return new Response(expected)
+  }},
+  DATA: {fetch: async (url, init) => {
+    assert.match(url, /holiday-alarm\/weather-status\.json$/)
+    assert.equal(init.headers.Authorization, undefined)
+    return Response.json(fresh)
+  }}
+}
+await verifyBindings(now, bound)
+assert.equal((await watch(now, bound)).state, 'current')
+assert.equal((await watchFeeds(now, bound)).state, 'current')
+await assert.rejects(verifyBindings(now, {...bound, DATA: {fetch: denied}}), /403/)
+for (const [i, kind] of ['outlook','hourly','coastal','temperature'].entries()) {
+  const tick = now + i*1800000
+  assert.equal(kindAt(tick), kind)
+  for (const marker of [fresh, {...fresh,[kind]: tick/1000}, {}, null]) {
+    let calls = 0
+    const result = await watchFeeds(tick, {MESH_DISPATCH_TOKEN:'fake'}, async (url, init) => {
+      if (++calls === 1) {
+        assert.equal(init.headers.Authorization, undefined)
+        if (!marker) throw new Error('unavailable')
+        return Response.json(marker)
+      }
+      assert.equal(url,'https://api.github.com/repos/zyozi1009/kamesanapp-firebase-hosting/actions/workflows/holidays.yml/dispatches')
+      assert.equal(init.headers.Authorization,'Bearer fake')
+      assert.deepEqual(JSON.parse(init.body), {ref:'main',inputs:{recover_weather:kind,check_only:'false'}})
+      return new Response(null,{status:204})
+    })
+    assert.equal(result.kind,kind)
+    assert.equal(calls, marker === fresh ? 1 : 2)
+  }
+}
+console.log('Feed rotation, binding and deadline checks passed')

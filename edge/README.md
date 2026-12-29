@@ -71,7 +71,7 @@ identifiers are sent by the app to request a shard.
   and attribution after publication.
 
 
-## Independent recovery for Japan mesh updates
+## Independent recovery for Japan weather updates
 
 The scheduled-only Worker in `edge/watch` runs at minutes 18 and 48 of each
 hour (48 invocations/day). It computes the expected scheduled issue without
@@ -79,7 +79,28 @@ depending on JMA's index. When the ready marker is unavailable or mismatched,
 the Worker dispatches `edge.yml` on main with target `mesh`, `check_only=false`
 and `only_if_missing=true`. The job rechecks the JMA issue and deployment
 under the existing per-target concurrency lock before starting a collection.
-The monitor never handles client requests or location data.
+Both checks use private service bindings to the static Workers. The monitor
+never handles client requests or location data.
+
+On each tick it also checks one entry of `/holiday-alarm/weather-status.json`,
+rotating through the four weather feeds every two hours. This file holds
+recovery deadlines in UTC seconds, derived from the underlying observations
+and forecasts. Redeploying the same data never extends these deadlines.
+
+- Hourly bars: 9 hours after the first hour.
+- Three-hour outlook: 18 hours after the model cycle.
+- Coastal supplement: at least 95% of points should have been fetched in
+  the last 9 hours and come from a forecast issued in the last 14 hours.
+- Daily averages: 08:00 JST on the day after the published date.
+
+An overdue or unreachable entry dispatches `holidays.yml` with only the
+specific `recover_weather` selection and `check_only=false`. The workflow
+queues updates and checks main again after acquiring the lock. It skips a
+healthy feed, republishes an already current snapshot if the live marker
+differs, and collects only if the committed data is overdue. The holiday
+calendar is never a recovery target. Every job in the same collection uses
+the same revision. The existing guard rejects concurrent changes to main.
+
 The Worker has no HTTP route and never returns a GitHub response body.
 
 Store a fine-grained repository token (Actions read/write, Metadata read)
@@ -87,10 +108,9 @@ only in the monitor's encrypted Worker secret `MESH_DISPATCH_TOKEN`.
 Do not put it in the app, repository, build logs or deployment configuration.
 Renew before expiry. Deploy with target `watch` and `check_only=false`.
 After rotation, also enable `test_monitor` for a bounded end-to-end exercise.
-It temporarily adds a second cron trigger, simulates a missing marker,
+It checks both live service bindings on a temporary cron, simulates a missing marker,
 checks that a recovery run starts and restores the normal configuration.
-The existing trigger stays active and can also exercise the dispatch if the
-test trigger is still propagating. If the job is interrupted,
+The existing scheduled checks stay active during the test. If the job is interrupted,
 redeploy `watch` with `test_monitor=false`. The simulated event stops making
 requests after 18 minutes even if the restore step could not run.
 A GitHub Actions outage can delay collection until a later check. Devices

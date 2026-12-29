@@ -15,7 +15,7 @@ Path("exercise.json").write_text(json.dumps(config))
 # Keep the test bounded even if the runner cannot restore the trigger.
 window = 18 * 60
 Path("exercise.mjs").write_text("""
-import regular, {watch} from './watch.mjs'
+import regular, {watch, verifyBindings} from './watch.mjs'
 export default {
   async scheduled(event, env) {
     if (event.cron === '* * * * *' && [18,48].includes(new Date(event.scheduledTime).getUTCMinutes())) return
@@ -23,11 +23,8 @@ export default {
       if (event.cron !== '* * * * *') return regular.scheduled(event, env)
       return
     }
-    if (event.cron !== '* * * * *') {
-      const status = await watch(event.scheduledTime, env)
-      console.log(status)
-      if (status.state !== 'current') return
-    }
+    if (event.cron !== '* * * * *') return regular.scheduled(event, env)
+    await verifyBindings(event.scheduledTime, env)
     const missing = (url, init) => init.method === 'POST' ? fetch(url, init) : Promise.resolve(new Response(null, {status:404}))
     console.log(await watch(event.scheduledTime, env, missing))
   }

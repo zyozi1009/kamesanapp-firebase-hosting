@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import re
 import shutil
+from freshness import deadlines
 
 root = Path(__file__).resolve().parent
 base = root.parents[1] / 'public' / 'holiday-alarm'
@@ -41,6 +42,7 @@ def prepare():
                     raise ValueError(f)
             shutil.copyfile(f, dest / f.name)
             total += f.stat().st_size
+    (output / 'holiday-alarm/weather-status.json').write_text(json.dumps(deadlines(base)) + '\n')
     (output / '_headers').write_text('/holiday-alarm/*\n  Cache-Control: public, max-age=60, must-revalidate\n  X-Content-Type-Options: nosniff\n')
     print('Validated',sum(s[0] for s in groups.values()),'files,',total,'bytes')
 

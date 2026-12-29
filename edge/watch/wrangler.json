@@ -5,6 +5,10 @@
   "workers_dev": false,
   "preview_urls": false,
   "keep_vars": true,
+  "services": [
+    {"binding": "MESH", "service": "holiday-alarm-mesh"},
+    {"binding": "DATA", "service": "holiday-alarm-data"}
+  ],
   "triggers": {"crons": ["18,48 * * * *"]},
   "observability": {"enabled": true}
 }

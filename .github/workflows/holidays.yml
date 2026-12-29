@@ -8,6 +8,11 @@ on:
     - cron: '09 1,7,13,19 * * *'
   workflow_dispatch:
     inputs:
+      recover_weather:
+        description: Recheck one weather feed under the lock, collect only if overdue
+        type: choice
+        options: [disabled, hourly, outlook, coastal, temperature]
+        default: disabled
       hourly:
         description: Update the Japan hourly forecast
         type: boolean
@@ -31,10 +36,52 @@ on:
 permissions: {}
 concurrency:
   group: holiday-feeds
-  cancel-in-progress: false
+  queue: max
 jobs:
+  plan:
+    # A different feed can have committed while this run was waiting.
+    # Pin all jobs in this run to the same verified main revision.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+    outputs:
+      kind: ${{ steps.plan.outputs.kind }}
+      revision: ${{ steps.plan.outputs.revision }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            edge/feeds
+            public/holiday-alarm
+      - id: plan
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          RECOVER: ${{ inputs.recover_weather }}
+          MANUAL: ${{ inputs.hourly && 'hourly' || inputs.coastal && 'coastal' || inputs.outlook && 'outlook' || inputs.temperature && 'temperature' || 'holidays' }}
+        run: |
+          case "$SCHEDULE" in
+            '17 18 * * 0') kind=holidays ;;
+            '37 3,9,15,21 * * *') kind=temperature ;;
+            '23 3,14 * * *') kind=outlook ;;
+            '47 0,6,12,18 * * *') kind=coastal ;;
+            '09 1,7,13,19 * * *') kind=hourly ;;
+            '')
+              kind="$MANUAL"
+              if [ -n "$RECOVER" ] && [ "$RECOVER" != disabled ]; then
+                kind=$(python3 edge/feeds/freshness.py "$RECOVER")
+              fi ;;
+            *) exit 1 ;;
+          esac
+          echo "Selected feed operation: $kind"
+          echo "kind=$kind" >> "$GITHUB_OUTPUT"
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   generate:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '17 18 * * 0' || (github.event_name == 'workflow_dispatch' && !inputs.temperature && !inputs.outlook && !inputs.coastal && !inputs.hourly))
+    needs: plan
+    if: needs.plan.outputs.kind == 'holidays'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -42,6 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -56,7 +104,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
   release:
-    needs: generate
+    needs: [plan, generate]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
@@ -64,6 +112,8 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: feeds
@@ -72,7 +122,7 @@ jobs:
       - name: Record validated feeds and monthly verification
         if: ${{ !inputs.check_only }}
         run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
           python3 holidays/monthly.py
           cp candidate/* public/holiday-alarm/v1/
           git add -- public/holiday-alarm/v1 holidays/reports
@@ -103,7 +153,8 @@ jobs:
           python3 holidays/publish.py
 
   temperature:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '37 3,9,15,21 * * *' || (inputs.temperature && !inputs.outlook && !inputs.coastal && !inputs.hourly))
+    needs: plan
+    if: needs.plan.outputs.kind == 'temperature'
     permissions:
       contents: write
       id-token: write
@@ -111,6 +162,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
       - name: Collect forecasts and compute rolling averages
         run: |
           git fetch --depth=1 origin refs/heads/temperature-v1
@@ -133,7 +186,7 @@ jobs:
       - name: Record validated temperature files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
           mkdir -p public/holiday-alarm/temperature/v1
           cp temperature-candidate/*.tsv public/holiday-alarm/temperature/v1/
           git add -- public/holiday-alarm/temperature/v1
@@ -161,7 +214,8 @@ jobs:
           python3 holidays/publish.py
 
   prepare-outlook:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '23 3,14 * * *' || (inputs.outlook && !inputs.coastal && !inputs.hourly))
+    needs: plan
+    if: needs.plan.outputs.kind == 'outlook'
     permissions:
       contents: read
     runs-on: ubuntu-24.04
@@ -169,6 +223,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -191,7 +246,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   release-outlook:
-    needs: prepare-outlook
+    needs: [plan, prepare-outlook]
     permissions:
       contents: write
       id-token: write
@@ -199,6 +254,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: outlook
@@ -208,7 +265,7 @@ jobs:
       - name: Record validated outlook files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
           mkdir -p public/holiday-alarm/outlook/v1
           cp outlook-candidate/*.tsv public/holiday-alarm/outlook/v1/
           git add -- public/holiday-alarm/outlook/v1
@@ -236,7 +293,8 @@ jobs:
           python3 holidays/publish.py
 
   prepare-coastal:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '47 0,6,12,18 * * *' || (inputs.coastal && !inputs.hourly))
+    needs: plan
+    if: needs.plan.outputs.kind == 'coastal'
     permissions:
       contents: read
     runs-on: ubuntu-24.04
@@ -244,6 +302,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -259,7 +318,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   release-coastal:
-    needs: prepare-coastal
+    needs: [plan, prepare-coastal]
     permissions:
       contents: write
       id-token: write
@@ -267,6 +326,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: coastal
@@ -276,7 +337,7 @@ jobs:
       - name: Record validated coastal files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
           mkdir -p public/holiday-alarm/coastal/v1
           cp coastal-candidate/*.tsv public/holiday-alarm/coastal/v1/
           git add -- public/holiday-alarm/coastal/v1
@@ -304,7 +365,8 @@ jobs:
           python3 holidays/publish.py
 
   prepare-hourly:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '09 1,7,13,19 * * *' || inputs.hourly)
+    needs: plan
+    if: needs.plan.outputs.kind == 'hourly'
     permissions:
       contents: read
     runs-on: ubuntu-24.04
@@ -312,6 +374,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -334,7 +397,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   release-hourly:
-    needs: prepare-hourly
+    needs: [plan, prepare-hourly]
     permissions:
       contents: write
       id-token: write
@@ -342,6 +405,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.plan.outputs.revision }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: hourly
@@ -351,7 +416,7 @@ jobs:
       - name: Record validated hourly files before mirroring
         if: ${{ !inputs.check_only }}
         run: |
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
           mkdir -p public/holiday-alarm/hourly/v2
           cp hourly-candidate/*.tsv public/holiday-alarm/hourly/v2/
           git add -- public/holiday-alarm/hourly/v2
@@ -380,8 +445,8 @@ jobs:
 
   publish-edge:
     # Re-read the verified snapshots even if a legacy Firebase mirror failed.
-    needs: [release, temperature, release-outlook, release-coastal, release-hourly]
-    if: ${{ !cancelled() && !inputs.check_only && github.ref == 'refs/heads/main' }}
+    needs: [plan, release, temperature, release-outlook, release-coastal, release-hourly]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.kind != 'skip' && !inputs.check_only && github.ref == 'refs/heads/main' }}
     permissions:
       contents: read
       actions: read

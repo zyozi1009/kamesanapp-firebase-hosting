@@ -71,7 +71,9 @@ jobs:
         run: npx --yes pnpm@11.25.0 install --ignore-scripts --frozen-lockfile
       - name: Stage only public holiday and weather files
         if: env.TARGET == 'feeds'
-        run: python3 edge/feeds/stage.py
+        run: |
+          python3 -m unittest discover -s edge/feeds
+          python3 edge/feeds/stage.py
       - name: Collect and validate JMA 5 km forecasts
         if: env.TARGET == 'mesh' && steps.mesh.outputs.current != 'true'
         working-directory: edge/mesh
