@@ -1,11 +1,11 @@
-HA3	340010	1798545600	1798564689
+HA3	340010	1798545600	1798571837
 1798729200	5	15	52	1:cloudy
-1798740000	5	34	88	1:cloudy
+1798740000	5	34	88	1:lightrain
 1798750800	5	50	66	1:partlycloudy_night
-1798761600	0	81	7	1:partlycloudy_day
+1798761600	0	81	7	1:lightrainshowers_day
 1798772400	0	84	10	1:partlycloudy_day
-1798783200	0	68	12	6:partlycloudy_night
-1798794000	-1	44	3	6:partlycloudy_night
+1798783200	0	68	12	1:partlycloudy_day
+1798794000	-1	44	3	1:partlycloudy_night
 1798804800	-1	33	3	6:partlycloudy_night
 1798815600	-1	36	4	6:partlycloudy_night
 1798826400	-1	40	9	6:partlycloudy_night

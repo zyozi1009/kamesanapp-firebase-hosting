@@ -1,11 +1,11 @@
-HA3	340020	1798545600	1798564689
-1798729200	5	24	80	1:cloudy
-1798740000	5	35	97	1:lightrain
+HA3	340020	1798545600	1798571818
+1798729200	5	24	80	1:partlycloudy_night
+1798740000	5	35	97	1:rain
 1798750800	4	56	78	1:partlycloudy_night
 1798761600	0	84	44	1:lightsnowshowers_day
-1798772400	-1	86	66	1:lightsnowshowers_day
-1798783200	-1	74	75	6:lightsnowshowers_night
-1798794000	-2	49	52	6:lightsnowshowers_night
+1798772400	-1	86	66	1:lightsleetshowers_day
+1798783200	-1	74	75	1:partlycloudy_day
+1798794000	-2	49	52	1:partlycloudy_night
 1798804800	-2	42	17	6:partlycloudy_night
 1798815600	-1	44	17	6:partlycloudy_night
 1798826400	-2	51	61	6:lightsnowshowers_night
