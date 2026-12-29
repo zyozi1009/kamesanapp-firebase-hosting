@@ -384,6 +384,7 @@ jobs:
     if: ${{ !cancelled() && !inputs.check_only && github.ref == 'refs/heads/main' }}
     permissions:
       contents: read
+      actions: read
     uses: ./.github/workflows/edge.yml
     secrets:
       HOLIDAY_CF_WORKERS: ${{ secrets.HOLIDAY_CF_WORKERS }}
@@ -393,6 +394,7 @@ jobs:
     if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
+      actions: read
     uses: ./.github/workflows/edge.yml
     with:
       target: mesh
