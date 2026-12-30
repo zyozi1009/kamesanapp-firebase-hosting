@@ -1,5 +1,4 @@
-HA2	013010	1798610400	1798610400	1798608160
-62	11	clearsky_day
+HA2	013010	1798614000	1798610400	1798615103
 62	11	clearsky_night
 63	8	clearsky_night
 64	0	clearsky_night
@@ -13,7 +12,7 @@ HA2	013010	1798610400	1798610400	1798608160
 56	0	clearsky_night
 54	0	fair_night
 47	0	fair_night
-39	0	fair_night
+39	0	partlycloudy_night
 34	0	partlycloudy_night
 32	0	partlycloudy_day
 27	0	partlycloudy_day
@@ -21,29 +20,30 @@ HA2	013010	1798610400	1798610400	1798608160
 27	0	partlycloudy_day
 34	0	partlycloudy_day
 34	0	cloudy
-34	0	cloudy
+34	0	partlycloudy_day
 35	1	cloudy
-36	2	lightsnow
+36	2	cloudy
 38	3	cloudy
 42	4	cloudy
 42	6	cloudy
 46	7	cloudy
-47	4	cloudy
-46	4	cloudy
+47	4	lightsnow
+46	4	lightsnow
 39	4	lightsnow
-34	3	lightsnow
-29	5	cloudy
+34	3	snow
+29	5	lightsnow
 22	11	lightsnow
-16	16	cloudy
+16	16	lightsnow
 16	18	cloudy
 14	14	cloudy
 11	24	cloudy
 12	30	cloudy
-14	30	lightsnow
-14	33	lightsleet
+14	30	partlycloudy_day
+14	33	partlycloudy_day
 12	37	cloudy
-16	33	partlycloudy_day
+16	33	cloudy
 18	39	partlycloudy_day
 30	39	partlycloudy_day
-43	31	fair_day
+43	31	partlycloudy_day
 61	26	sleet
+62	16	cloudy
