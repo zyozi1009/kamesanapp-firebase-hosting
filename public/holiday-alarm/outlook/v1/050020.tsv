@@ -1,15 +1,15 @@
-HA3	050020	1798588800	1798608152
+HA3	050020	1798588800	1798622641
 1798729200	-1	15	84	1:heavysleet
 1798740000	0	12	98	1:heavyrain
-1798750800	0	8	100	1:rain
-1798761600	0	9	100	1:heavyrain
+1798750800	0	8	100	1:heavysleet
+1798761600	0	9	100	1:rain
 1798772400	-1	61	100	1:lightsnow
-1798783200	-4	74	100	1:lightsnowshowers_day
-1798794000	-7	86	97	1:lightsnow
-1798804800	-7	89	97	1:lightsnow
+1798783200	-4	74	100	1:lightsnow
+1798794000	-7	86	97	1:lightsnowshowers_night
+1798804800	-7	89	97	1:lightsnowshowers_night
 1798815600	-7	89	100	1:lightsnowshowers_night
-1798826400	-7	89	100	6:lightsnowshowers_night
-1798837200	-7	84	97	6:lightsnowshowers_night
+1798826400	-7	89	100	1:lightsnowshowers_night
+1798837200	-7	84	97	1:lightsnowshowers_night
 1798848000	-6	84	100	6:lightsnowshowers_day
 1798858800	-5	82	100	6:lightsnowshowers_day
 1798869600	-5	78	99	6:lightsnowshowers_night

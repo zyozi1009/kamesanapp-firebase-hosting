@@ -1,15 +1,15 @@
-HA3	030030	1798588800	1798608160
-1798729200	0	11	66	1:cloudy
+HA3	030030	1798588800	1798622641
+1798729200	0	11	66	1:fog
 1798740000	1	14	62	1:cloudy
 1798750800	1	16	9	1:cloudy
 1798761600	3	19	55	1:partlycloudy_day
-1798772400	5	41	62	1:lightrain
-1798783200	-1	98	36	1:lightsnowshowers_day
-1798794000	-5	99	29	1:partlycloudy_night
+1798772400	5	41	62	1:rain
+1798783200	-1	98	36	1:partlycloudy_day
+1798794000	-5	99	29	1:fair_night
 1798804800	-6	97	28	1:partlycloudy_night
-1798815600	-6	99	45	1:partlycloudy_night
-1798826400	-6	96	36	6:partlycloudy_night
-1798837200	-6	89	23	6:partlycloudy_night
+1798815600	-6	99	45	1:fair_night
+1798826400	-6	96	36	1:lightsnowshowers_night
+1798837200	-6	89	23	1:lightsnowshowers_night
 1798848000	-5	85	10	6:lightsnowshowers_day
 1798858800	-3	82	28	6:lightsnowshowers_day
 1798869600	-3	66	49	6:lightsnowshowers_night

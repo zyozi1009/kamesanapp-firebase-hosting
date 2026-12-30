@@ -1,15 +1,15 @@
-HA3	060030	1798588800	1798608160
+HA3	060030	1798588800	1798622620
 1798729200	5	18	81	1:cloudy
 1798740000	5	16	100	1:heavyrain
-1798750800	6	31	100	1:rain
+1798750800	6	31	100	1:heavyrain
 1798761600	8	70	100	1:heavyrain
 1798772400	4	124	100	1:heavyrain
 1798783200	1	133	100	1:lightsleetshowers_day
-1798794000	-1	140	100	1:snowshowers_night
-1798804800	-1	143	100	1:lightsnowshowers_night
-1798815600	-1	144	92	1:lightsnowshowers_night
-1798826400	-1	141	66	6:lightsnowshowers_night
-1798837200	0	133	63	6:lightsnowshowers_night
+1798794000	-1	140	100	1:lightsnowshowers_night
+1798804800	-1	143	100	1:snow
+1798815600	-1	144	92	1:snowshowers_night
+1798826400	-1	141	66	1:lightsleetshowers_night
+1798837200	0	133	63	1:lightsleetshowers_night
 1798848000	0	119	64	6:lightsleetshowers_day
 1798858800	1	116	74	6:lightsleetshowers_day
 1798869600	1	112	52	6:sleetshowers_night

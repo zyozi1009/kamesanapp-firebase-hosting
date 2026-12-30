@@ -1,15 +1,15 @@
-HA3	150010	1798588800	1798608152
+HA3	150010	1798588800	1798622638
 1798729200	7	38	67	1:lightrain
 1798740000	7	51	97	1:heavyrain
 1798750800	9	68	100	1:rain
 1798761600	10	108	100	1:heavyrain
 1798772400	5	170	100	1:rain
-1798783200	3	154	97	1:sleetshowers_day
+1798783200	3	154	97	1:lightsleetshowers_day
 1798794000	1	154	95	1:lightsnowshowers_night
 1798804800	2	147	76	1:lightsnowshowers_night
-1798815600	2	145	40	1:lightsnowshowers_night
-1798826400	3	142	18	6:lightsleetshowers_night
-1798837200	3	136	37	6:lightsleetshowers_night
+1798815600	2	145	40	1:fair_night
+1798826400	3	142	18	1:lightsnowshowers_night
+1798837200	3	136	37	1:lightsleetshowers_night
 1798848000	3	121	71	6:lightsleetshowers_day
 1798858800	4	114	74	6:lightsleetshowers_day
 1798869600	4	112	87	6:lightsleetshowers_night

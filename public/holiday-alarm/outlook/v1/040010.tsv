@@ -1,15 +1,15 @@
-HA3	040010	1798588800	1798608160
+HA3	040010	1798588800	1798622638
 1798729200	1	12	60	1:cloudy
 1798740000	1	15	38	1:cloudy
 1798750800	1	21	17	1:partlycloudy_night
-1798761600	4	19	93	1:partlycloudy_day
-1798772400	6	57	96	1:rain
+1798761600	4	19	93	1:lightrainshowers_day
+1798772400	6	57	96	1:lightrainshowers_day
 1798783200	-1	90	98	1:lightsnow
 1798794000	-4	89	74	1:lightsnowshowers_night
-1798804800	-5	85	58	1:lightsnowshowers_night
+1798804800	-5	85	58	1:partlycloudy_night
 1798815600	-5	78	55	1:partlycloudy_night
-1798826400	-5	75	52	6:lightsnowshowers_night
-1798837200	-4	66	38	6:lightsnowshowers_night
+1798826400	-5	75	52	1:partlycloudy_night
+1798837200	-4	66	38	1:lightsnowshowers_night
 1798848000	-3	54	36	6:lightsnowshowers_day
 1798858800	-2	42	67	6:lightsnowshowers_day
 1798869600	-2	33	85	6:lightsnowshowers_night

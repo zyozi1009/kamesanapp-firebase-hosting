@@ -1,15 +1,15 @@
-HA3	190010	1798588800	1798608172
-1798729200	3	16	76	1:partlycloudy_night
-1798740000	3	24	11	1:partlycloudy_night
+HA3	190010	1798588800	1798622638
+1798729200	3	16	76	1:lightrain
+1798740000	3	24	11	1:lightrainshowers_night
 1798750800	2	24	11	1:partlycloudy_night
-1798761600	5	21	89	1:partlycloudy_day
-1798772400	3	61	65	1:lightrainshowers_day
+1798761600	5	21	89	1:lightrainshowers_day
+1798772400	3	61	65	1:partlycloudy_day
 1798783200	0	57	8	1:fair_day
 1798794000	-4	49	0	1:fair_night
 1798804800	-5	28	0	1:fair_night
 1798815600	-5	13	0	1:clearsky_night
-1798826400	-6	8	1	6:partlycloudy_night
-1798837200	-5	11	2	6:partlycloudy_night
+1798826400	-6	8	1	1:fair_night
+1798837200	-5	11	2	1:partlycloudy_night
 1798848000	-4	14	3	6:partlycloudy_day
 1798858800	0	32	4	6:partlycloudy_day
 1798869600	0	34	9	6:partlycloudy_night
