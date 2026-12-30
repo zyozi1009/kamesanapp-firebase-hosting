@@ -1,11 +1,11 @@
-HA3	380030	1798632000	1798651095
+HA3	380030	1798632000	1798658293
 1798815600	2	76	8	1:lightrain
-1798826400	2	77	31	1:lightrainshowers_night
-1798837200	1	71	85	1:lightrainshowers_night
+1798826400	2	77	31	1:lightrain
+1798837200	1	71	85	1:lightsleet
 1798848000	2	64	84	1:lightrainshowers_day
-1798858800	3	72	63	1:rainshowers_day
-1798869600	4	74	56	6:lightrainshowers_night
-1798880400	4	71	80	6:lightrainshowers_night
+1798858800	3	72	63	1:lightrainshowers_day
+1798869600	4	74	56	1:rainshowers_day
+1798880400	4	71	80	1:lightrainshowers_night
 1798891200	4	74	84	6:rainshowers_night
 1798902000	3	81	89	6:rainshowers_night
 1798912800	2	82	19	6:lightrain

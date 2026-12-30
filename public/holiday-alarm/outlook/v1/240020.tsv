@@ -1,11 +1,11 @@
-HA3	240020	1798632000	1798651088
-1798815600	1	56	0	1:partlycloudy_night
+HA3	240020	1798632000	1798658293
+1798815600	1	56	0	1:cloudy
 1798826400	1	63	0	1:partlycloudy_night
 1798837200	1	56	0	1:partlycloudy_night
 1798848000	3	54	0	1:partlycloudy_day
 1798858800	5	70	0	1:partlycloudy_day
-1798869600	5	72	0	6:partlycloudy_night
-1798880400	3	58	0	6:partlycloudy_night
+1798869600	5	72	0	1:partlycloudy_day
+1798880400	3	58	0	1:partlycloudy_night
 1798891200	3	58	0	6:partlycloudy_night
 1798902000	2	60	0	6:partlycloudy_night
 1798912800	2	64	0	6:partlycloudy_night

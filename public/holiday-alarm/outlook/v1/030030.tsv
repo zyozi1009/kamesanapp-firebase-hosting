@@ -1,11 +1,11 @@
-HA3	030030	1798632000	1798651087
-1798815600	-6	94	43	1:lightsnowshowers_night
+HA3	030030	1798632000	1798658293
+1798815600	-6	94	43	1:partlycloudy_night
 1798826400	-6	92	63	1:partlycloudy_night
-1798837200	-6	85	41	1:lightsnowshowers_night
+1798837200	-6	85	41	1:partlycloudy_night
 1798848000	-5	81	26	1:lightsnowshowers_day
 1798858800	-3	78	39	1:partlycloudy_day
-1798869600	-4	71	56	6:lightsnowshowers_night
-1798880400	-4	66	60	6:lightsnowshowers_night
+1798869600	-4	71	56	1:partlycloudy_day
+1798880400	-4	66	60	1:lightsnowshowers_night
 1798891200	-4	64	79	6:lightsnowshowers_night
 1798902000	-5	63	89	6:lightsnowshowers_night
 1798912800	-5	67	63	6:lightsnowshowers_night

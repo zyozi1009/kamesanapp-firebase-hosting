@@ -1,11 +1,11 @@
-HA3	060030	1798632000	1798651095
-1798815600	-1	144	82	1:lightsleetshowers_night
+HA3	060030	1798632000	1798658248
+1798815600	-1	144	82	1:lightsnowshowers_night
 1798826400	0	142	58	1:lightsleetshowers_night
 1798837200	0	134	48	1:lightsleetshowers_night
 1798848000	1	126	47	1:lightsleetshowers_day
 1798858800	1	126	67	1:lightsleetshowers_day
-1798869600	1	128	60	6:lightsleetshowers_night
-1798880400	1	128	55	6:lightsleetshowers_night
+1798869600	1	128	60	1:lightsleetshowers_day
+1798880400	1	128	55	1:sleetshowers_night
 1798891200	1	126	43	6:sleetshowers_night
 1798902000	1	130	45	6:sleetshowers_night
 1798912800	1	136	66	6:sleetshowers_night

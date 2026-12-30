@@ -1,11 +1,11 @@
-HA3	170010	1798632000	1798651095
-1798815600	4	77	100	1:lightrainshowers_night
-1798826400	5	118	100	1:sleetshowers_night
+HA3	170010	1798632000	1798658293
+1798815600	4	77	100	1:lightsleetshowers_night
+1798826400	5	118	100	1:rainshowers_night
 1798837200	5	126	100	1:rainshowers_night
-1798848000	5	131	97	1:rainshowers_day
+1798848000	5	131	97	1:lightrainshowers_day
 1798858800	5	133	100	1:rainshowers_day
-1798869600	6	132	100	6:rainshowers_night
-1798880400	5	129	100	6:rainshowers_night
+1798869600	6	132	100	1:rainshowers_day
+1798880400	5	129	100	1:rainshowers_night
 1798891200	5	126	100	6:rainshowers_night
 1798902000	5	119	100	6:rainshowers_night
 1798912800	5	111	100	6:lightsleetshowers_night

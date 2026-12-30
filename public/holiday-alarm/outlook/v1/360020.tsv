@@ -1,11 +1,11 @@
-HA3	360020	1798632000	1798651087
+HA3	360020	1798632000	1798658248
 1798815600	5	60	0	1:partlycloudy_night
 1798826400	5	59	0	1:partlycloudy_night
 1798837200	5	66	0	1:partlycloudy_night
 1798848000	5	54	0	1:partlycloudy_day
 1798858800	7	53	0	1:partlycloudy_day
-1798869600	9	64	0	6:fair_night
-1798880400	8	72	0	6:fair_night
+1798869600	9	64	0	1:partlycloudy_day
+1798880400	8	72	0	1:partlycloudy_night
 1798891200	8	74	6	6:partlycloudy_night
 1798902000	8	80	6	6:partlycloudy_night
 1798912800	7	85	0	6:partlycloudy_night

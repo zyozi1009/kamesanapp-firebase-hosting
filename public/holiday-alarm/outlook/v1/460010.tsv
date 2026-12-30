@@ -1,11 +1,11 @@
-HA3	460010	1798632000	1798651087
+HA3	460010	1798632000	1798658248
 1798815600	4	52	59	1:partlycloudy_night
-1798826400	4	46	72	1:lightrainshowers_night
-1798837200	4	38	51	1:lightrainshowers_night
+1798826400	4	46	72	1:lightsleetshowers_night
+1798837200	4	38	51	1:lightsleetshowers_night
 1798848000	5	38	78	1:lightrainshowers_day
-1798858800	7	57	67	1:rain
-1798869600	7	57	54	6:lightrainshowers_night
-1798880400	7	46	64	6:lightrainshowers_night
+1798858800	7	57	67	1:lightrainshowers_day
+1798869600	7	57	54	1:lightrainshowers_day
+1798880400	7	46	64	1:lightrainshowers_night
 1798891200	7	44	47	6:lightrainshowers_night
 1798902000	7	52	43	6:lightrainshowers_night
 1798912800	6	52	20	6:fair_night

@@ -1,11 +1,11 @@
-HA3	320010	1798632000	1798651087
-1798815600	5	144	37	1:partlycloudy_night
+HA3	320010	1798632000	1798658246
+1798815600	5	144	37	1:heavysleetshowers_night
 1798826400	5	152	58	1:sleetshowers_night
-1798837200	4	151	80	1:lightsleetshowers_night
-1798848000	5	147	86	1:sleetshowers_day
-1798858800	5	154	55	1:rainshowers_day
-1798869600	6	156	89	6:sleetshowers_night
-1798880400	5	155	92	6:sleetshowers_night
+1798837200	4	151	80	1:sleetshowers_night
+1798848000	5	147	86	1:lightsleetshowers_day
+1798858800	5	154	55	1:sleetshowers_day
+1798869600	6	156	89	1:rainshowers_day
+1798880400	5	155	92	1:rainshowers_night
 1798891200	6	155	74	6:sleetshowers_night
 1798902000	5	144	74	6:sleetshowers_night
 1798912800	4	130	42	6:sleetshowers_night

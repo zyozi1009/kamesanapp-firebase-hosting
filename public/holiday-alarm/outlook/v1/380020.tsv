@@ -1,11 +1,11 @@
-HA3	380020	1798632000	1798651095
+HA3	380020	1798632000	1798658293
 1798815600	-2	52	1	1:partlycloudy_night
 1798826400	-2	53	21	1:partlycloudy_night
 1798837200	-2	49	55	1:fair_night
 1798848000	-2	39	71	1:partlycloudy_day
 1798858800	0	44	82	1:partlycloudy_day
-1798869600	0	49	90	6:partlycloudy_night
-1798880400	0	34	97	6:partlycloudy_night
+1798869600	0	49	90	1:partlycloudy_day
+1798880400	0	34	97	1:partlycloudy_night
 1798891200	0	33	100	6:lightrainshowers_night
 1798902000	-1	42	96	6:lightrainshowers_night
 1798912800	-2	43	65	6:partlycloudy_night

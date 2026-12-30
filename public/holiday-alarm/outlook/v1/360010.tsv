@@ -1,11 +1,11 @@
-HA3	360010	1798632000	1798651095
-1798815600	4	86	0	1:clearsky_night
-1798826400	4	82	0	1:clearsky_night
+HA3	360010	1798632000	1798658293
+1798815600	4	86	0	1:fair_night
+1798826400	4	82	0	1:fair_night
 1798837200	4	79	0	1:fair_night
 1798848000	4	76	2	1:fair_day
-1798858800	6	74	4	1:lightrainshowers_day
-1798869600	6	77	7	6:lightrainshowers_night
-1798880400	6	66	7	6:lightrainshowers_night
+1798858800	6	74	4	1:partlycloudy_day
+1798869600	6	77	7	1:partlycloudy_day
+1798880400	6	66	7	1:fair_night
 1798891200	6	64	43	6:lightsleetshowers_night
 1798902000	5	71	37	6:lightsleetshowers_night
 1798912800	4	83	3	6:fair_night
