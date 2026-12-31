@@ -1,21 +1,20 @@
-HA2	440040	1798696800	1798696800	1798694313
-64	100	heavyrain
+HA2	440040	1798700400	1798696800	1798701409
 64	99	heavyrain
 61	96	heavyrain
-53	65	lightrain
+53	65	rain
 46	23	cloudy
-47	3	partlycloudy_night
+47	3	cloudy
 46	0	partlycloudy_night
 50	0	partlycloudy_night
-54	0	cloudy
-52	3	partlycloudy_night
+54	0	partlycloudy_night
+52	3	cloudy
 54	0	partlycloudy_night
 55	0	cloudy
-56	0	partlycloudy_night
+56	0	lightrain
 59	0	cloudy
-62	0	cloudy
+62	0	partlycloudy_night
 76	0	partlycloudy_night
-86	0	partlycloudy_day
+86	0	cloudy
 96	0	partlycloudy_day
 104	0	partlycloudy_day
 105	0	partlycloudy_day
@@ -27,7 +26,7 @@ HA2	440040	1798696800	1798696800	1798694313
 91	0	fair_day
 85	0	fair_night
 79	0	fair_night
-75	0	fair_night
+75	0	clearsky_night
 73	0	clearsky_night
 73	0	fair_night
 71	0	fair_night
@@ -39,11 +38,12 @@ HA2	440040	1798696800	1798696800	1798694313
 52	0	partlycloudy_night
 48	0	partlycloudy_night
 46	0	partlycloudy_night
-44	0	partlycloudy_day
-42	0	fair_day
+44	0	fair_day
+42	0	partlycloudy_day
 46	0	fair_day
-56	0	partlycloudy_day
+56	0	fair_day
 63	0	cloudy
-68	0	partlycloudy_day
-69	0	cloudy
+68	0	fair_day
+69	0	partlycloudy_day
 71	0	partlycloudy_day
+69	0	partlycloudy_day

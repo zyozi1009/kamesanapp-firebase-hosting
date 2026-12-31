@@ -1,22 +1,21 @@
-HA2	471010	1798696800	1798696800	1798694293
-108	0	partlycloudy_day
-108	0	clearsky_day
+HA2	471010	1798700400	1798696800	1798701409
 108	0	fair_day
-108	0	cloudy
+108	0	partlycloudy_day
+108	0	partlycloudy_night
 108	0	partlycloudy_night
 109	0	partlycloudy_night
 108	1	cloudy
-109	0	cloudy
+109	0	partlycloudy_night
 112	0	cloudy
 119	0	cloudy
 124	0	cloudy
 129	1	cloudy
 135	1	cloudy
-138	1	partlycloudy_night
+138	1	cloudy
 137	0	fair_night
 136	1	fair_night
 133	1	fair_day
-133	1	lightrainshowers_day
+133	1	fair_day
 131	1	fair_day
 130	0	fair_day
 129	2	fair_day
@@ -31,7 +30,7 @@ HA2	471010	1798696800	1798696800	1798694293
 102	1	cloudy
 98	3	cloudy
 94	0	cloudy
-92	1	cloudy
+92	1	partlycloudy_night
 88	1	cloudy
 86	7	cloudy
 82	4	cloudy
@@ -44,6 +43,7 @@ HA2	471010	1798696800	1798696800	1798694293
 64	1	cloudy
 59	1	cloudy
 60	1	partlycloudy_day
-61	1	cloudy
-64	1	partlycloudy_day
-66	0	fair_day
+61	1	partlycloudy_day
+64	1	cloudy
+66	0	cloudy
+70	0	partlycloudy_day

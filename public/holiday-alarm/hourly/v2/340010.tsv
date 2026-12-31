@@ -1,17 +1,16 @@
-HA2	340010	1798696800	1798696800	1798694310
-13	97	heavyrain
+HA2	340010	1798700400	1798696800	1798701386
 6	100	heavyrain
-6	85	rain
-5	63	lightrain
-5	25	cloudy
+6	85	heavyrain
+5	63	rain
+5	25	lightrain
 5	2	cloudy
-6	5	cloudy
-7	0	cloudy
+6	5	partlycloudy_night
+7	0	partlycloudy_night
 6	0	cloudy
 12	0	cloudy
-16	4	fog
+16	4	cloudy
 26	56	cloudy
-34	83	lightrain
+34	83	cloudy
 42	75	lightrain
 47	72	lightrain
 56	36	cloudy
@@ -40,10 +39,11 @@ HA2	340010	1798696800	1798696800	1798694310
 34	36	partlycloudy_night
 28	57	partlycloudy_night
 24	68	cloudy
-25	67	cloudy
-31	59	lightrain
-35	36	lightrainshowers_day
+25	67	partlycloudy_day
+31	59	partlycloudy_day
+35	36	partlycloudy_day
 44	17	lightrainshowers_day
 47	4	lightrainshowers_day
 51	6	partlycloudy_day
 51	17	partlycloudy_day
+47	28	partlycloudy_day

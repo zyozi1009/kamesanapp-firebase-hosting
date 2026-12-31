@@ -1,18 +1,17 @@
-HA2	350030	1798696800	1798696800	1798694294
-23	97	heavyrain
+HA2	350030	1798700400	1798696800	1798701391
 19	100	heavyrain
 18	92	heavyrain
-17	80	lightrain
+17	80	rain
 12	48	fog
 11	8	fog
 14	3	fog
 24	0	fog
-28	0	fog
+28	0	cloudy
 41	0	partlycloudy_night
 53	0	cloudy
-64	0	partlycloudy_night
-76	0	partlycloudy_night
-87	0	partlycloudy_night
+64	0	cloudy
+76	0	cloudy
+87	0	cloudy
 98	3	partlycloudy_night
 114	0	partlycloudy_night
 125	0	partlycloudy_day
@@ -20,9 +19,9 @@ HA2	350030	1798696800	1798696800	1798694294
 126	0	fair_day
 123	0	partlycloudy_day
 117	0	partlycloudy_day
-115	0	fair_day
+115	0	partlycloudy_day
 111	0	fair_day
-105	0	partlycloudy_day
+105	0	fair_day
 101	0	fair_day
 94	0	fair_day
 89	0	fair_night
@@ -30,9 +29,9 @@ HA2	350030	1798696800	1798696800	1798694294
 85	0	fair_night
 85	0	fair_night
 85	0	fair_night
+86	0	partlycloudy_night
 86	0	fair_night
-86	0	fair_night
-89	0	partlycloudy_night
+89	0	fair_night
 91	0	fair_night
 91	0	fair_night
 89	0	fair_night
@@ -41,9 +40,10 @@ HA2	350030	1798696800	1798696800	1798694294
 78	0	clearsky_night
 78	0	fair_day
 81	0	fair_day
-85	0	partlycloudy_day
+85	0	fair_day
 88	3	partlycloudy_day
-92	0	lightrainshowers_day
-94	0	lightrainshowers_day
+92	0	partlycloudy_day
+94	0	partlycloudy_day
 94	0	partlycloudy_day
 95	0	partlycloudy_day
+94	5	partlycloudy_day

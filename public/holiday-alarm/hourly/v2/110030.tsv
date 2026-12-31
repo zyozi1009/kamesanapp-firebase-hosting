@@ -1,9 +1,8 @@
-HA2	110030	1798696800	1798696800	1798694310
-9	0	cloudy
+HA2	110030	1798700400	1798696800	1798701386
 6	1	cloudy
-6	3	cloudy
-5	12	cloudy
-5	20	cloudy
+6	3	lightrain
+5	12	lightrain
+5	20	lightrain
 6	25	cloudy
 9	41	cloudy
 14	50	cloudy
@@ -13,15 +12,15 @@ HA2	110030	1798696800	1798696800	1798694310
 24	17	cloudy
 25	1	partlycloudy_night
 25	1	partlycloudy_night
-25	0	fair_night
+25	0	partlycloudy_night
 26	0	fair_night
 26	0	fair_day
-25	0	fair_day
+25	0	partlycloudy_day
 18	1	fair_day
 25	2	partlycloudy_day
 42	10	fair_day
-60	4	partlycloudy_day
-66	19	fair_day
+60	4	fair_day
+66	19	lightrainshowers_day
 66	17	lightrainshowers_day
 66	1	partlycloudy_day
 65	0	fair_day
@@ -38,12 +37,13 @@ HA2	110030	1798696800	1798696800	1798694310
 19	0	fair_night
 22	0	fair_night
 21	3	fair_night
-19	0	partlycloudy_night
+19	0	fair_night
 17	0	partlycloudy_day
+15	0	partlycloudy_day
 15	0	fair_day
-15	0	fair_day
-24	0	partlycloudy_day
-35	0	partlycloudy_day
+24	0	fair_day
+35	0	fair_day
 42	0	fair_day
 45	0	fair_day
-48	0	fair_day
+48	0	partlycloudy_day
+43	0	partlycloudy_day

@@ -1,25 +1,24 @@
-HA2	220020	1798696800	1798696800	1798694313
-16	55	cloudy
-17	80	cloudy
+HA2	220020	1798700400	1798696800	1798701386
+17	80	lightrain
 22	97	rain
-31	100	lightrain
-35	100	rain
-39	99	rain
-43	99	rain
-45	96	rain
-42	91	fog
+31	100	heavyrain
+35	100	heavyrain
+39	99	heavyrain
+43	99	heavyrain
+45	96	rainshowers_night
+42	91	lightrainshowers_night
 31	74	fog
 17	53	fog
 14	47	fog
-16	34	fog
+16	34	lightrain
 15	9	fog
 14	1	fog
 17	8	fog
 42	0	fog
-64	0	fair_day
-103	0	fair_day
+64	0	fog
+103	0	clearsky_day
 132	0	fair_day
-144	0	fair_day
+144	0	clearsky_day
 144	0	fair_day
 142	0	fair_day
 134	0	clearsky_day
@@ -47,3 +46,4 @@ HA2	220020	1798696800	1798696800	1798694313
 119	0	fair_day
 121	0	fair_day
 121	0	clearsky_day
+123	0	clearsky_day

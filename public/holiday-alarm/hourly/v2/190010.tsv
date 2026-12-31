@@ -1,30 +1,29 @@
-HA2	190010	1798696800	1798696800	1798694294
-14	9	cloudy
-8	42	cloudy
-6	54	lightrain
-6	64	lightrain
+HA2	190010	1798700400	1798696800	1798701391
+8	42	rain
+6	54	heavyrain
+6	64	rain
 5	65	rain
 6	52	lightrain
 12	44	lightrain
-14	32	lightrain
+14	32	cloudy
 15	23	partlycloudy_night
-21	24	cloudy
+21	24	partlycloudy_night
 24	24	cloudy
 24	10	partlycloudy_night
 21	4	partlycloudy_night
 23	3	partlycloudy_night
 19	1	partlycloudy_night
-22	1	partlycloudy_night
+22	1	fair_night
 22	1	partlycloudy_day
-20	2	fog
+20	2	partlycloudy_day
 19	50	partlycloudy_day
 29	93	lightrainshowers_day
-44	92	lightrainshowers_day
-59	65	lightrainshowers_day
+44	92	rainshowers_day
+59	65	rainshowers_day
 58	25	partlycloudy_day
 48	15	fair_day
-61	7	fair_day
-62	1	lightrainshowers_day
+61	7	partlycloudy_day
+62	1	fair_day
 49	0	fair_night
 42	0	fair_night
 36	0	fair_night
@@ -32,7 +31,7 @@ HA2	190010	1798696800	1798696800	1798694294
 18	0	clearsky_night
 12	0	clearsky_night
 9	0	clearsky_night
-7	0	fair_night
+7	0	clearsky_night
 6	0	fair_night
 6	0	fair_night
 7	0	partlycloudy_night
@@ -47,3 +46,4 @@ HA2	190010	1798696800	1798696800	1798694294
 45	1	partlycloudy_day
 51	6	partlycloudy_day
 48	9	partlycloudy_day
+42	17	partlycloudy_day

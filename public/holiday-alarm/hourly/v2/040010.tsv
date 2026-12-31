@@ -1,6 +1,5 @@
-HA2	040010	1798696800	1798696800	1798694310
-8	0	partlycloudy_day
-12	0	partlycloudy_night
+HA2	040010	1798700400	1798696800	1798701391
+12	0	cloudy
 12	0	cloudy
 7	0	cloudy
 8	0	cloudy
@@ -18,11 +17,11 @@ HA2	040010	1798696800	1798696800	1798694310
 23	0	partlycloudy_day
 19	2	partlycloudy_day
 16	37	partlycloudy_day
-21	66	partlycloudy_day
+21	66	lightrainshowers_day
 36	91	rainshowers_day
-62	86	rain
+62	86	heavyrain
 87	33	rain
-92	34	sleetshowers_day
+92	34	lightsleet
 89	48	lightsnowshowers_day
 86	77	lightsnowshowers_night
 86	54	lightsnowshowers_night
@@ -30,16 +29,16 @@ HA2	040010	1798696800	1798696800	1798694310
 86	31	lightsnowshowers_night
 84	36	lightsnowshowers_night
 81	19	lightsnowshowers_night
-81	26	partlycloudy_night
-78	16	partlycloudy_night
+81	26	lightsnowshowers_night
+78	16	lightsnowshowers_night
 76	9	partlycloudy_night
 74	12	partlycloudy_night
 74	10	partlycloudy_night
-74	10	partlycloudy_night
+74	10	lightsnowshowers_night
 71	14	partlycloudy_night
 67	22	lightsnowshowers_night
-63	15	partlycloudy_night
-57	25	lightsnowshowers_day
+63	15	lightsnowshowers_night
+57	25	partlycloudy_day
 52	34	lightsnowshowers_day
 51	41	lightsnowshowers_day
 51	45	lightsnowshowers_day
@@ -47,3 +46,4 @@ HA2	040010	1798696800	1798696800	1798694310
 50	55	lightsnowshowers_day
 52	56	lightsnowshowers_day
 53	58	lightsnowshowers_day
+51	62	lightsnowshowers_day

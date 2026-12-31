@@ -1,6 +1,5 @@
-HA2	020030	1798696800	1798696800	1798694313
-37	4	lightsleet
-30	7	lightsleet
+HA2	020030	1798700400	1798696800	1798701386
+30	7	cloudy
 28	19	cloudy
 24	8	cloudy
 21	2	cloudy
@@ -10,17 +9,17 @@ HA2	020030	1798696800	1798696800	1798694313
 30	0	cloudy
 30	0	cloudy
 31	0	cloudy
-29	0	lightsleet
+29	0	cloudy
 29	3	lightsleet
 32	3	cloudy
 33	1	cloudy
 39	2	cloudy
 43	3	cloudy
 46	6	lightsleet
-53	21	lightrain
+53	21	rain
 86	38	rain
-126	41	sleet
-142	30	sleet
+126	41	lightsleet
+142	30	lightsleet
 141	7	lightsnow
 144	4	lightsnow
 149	3	partlycloudy_day
@@ -33,17 +32,18 @@ HA2	020030	1798696800	1798696800	1798694313
 175	38	partlycloudy_night
 176	39	partlycloudy_night
 174	55	partlycloudy_night
-174	49	partlycloudy_night
+174	49	fair_night
 176	37	partlycloudy_night
 176	31	partlycloudy_night
 177	18	partlycloudy_night
-177	22	fair_night
+177	22	partlycloudy_night
 176	6	partlycloudy_night
 174	4	partlycloudy_day
-171	11	partlycloudy_day
+171	11	fair_day
 170	13	partlycloudy_day
 171	13	partlycloudy_day
 171	10	partlycloudy_day
 168	13	partlycloudy_day
 163	21	partlycloudy_day
 158	24	partlycloudy_day
+155	13	partlycloudy_day
