@@ -1,11 +1,11 @@
-HA3	016010	1798718400	1798737562
+HA3	016010	1798718400	1798744721
 1798902000	-7	56	100	1:lightsnowshowers_night
 1798912800	-6	58	100	1:lightsnow
-1798923600	-6	61	100	1:lightsnow
-1798934400	-6	64	99	1:lightsnow
-1798945200	-5	66	100	1:lightsnowshowers_day
-1798956000	-5	57	97	6:lightsnowshowers_night
-1798966800	-6	51	93	6:lightsnowshowers_night
+1798923600	-6	61	100	1:lightsnowshowers_night
+1798934400	-6	64	99	1:partlycloudy_day
+1798945200	-5	66	100	1:partlycloudy_day
+1798956000	-5	57	97	1:partlycloudy_day
+1798966800	-6	51	93	1:partlycloudy_night
 1798977600	-6	46	90	6:partlycloudy_night
 1798988400	-6	41	87	6:partlycloudy_night
 1798999200	-6	36	67	6:partlycloudy_night

@@ -1,11 +1,11 @@
-HA3	250020	1798718400	1798737530
+HA3	250020	1798718400	1798744723
 1798902000	1	66	90	1:partlycloudy_night
-1798912800	1	66	92	1:lightrainshowers_night
+1798912800	1	66	92	1:rainshowers_night
 1798923600	1	62	95	1:rainshowers_night
-1798934400	1	59	60	1:lightrainshowers_day
+1798934400	1	59	60	1:rainshowers_day
 1798945200	2	66	77	1:lightrainshowers_day
-1798956000	2	57	83	6:fair_night
-1798966800	2	44	61	6:fair_night
+1798956000	2	57	83	1:lightrainshowers_day
+1798966800	2	44	61	1:partlycloudy_night
 1798977600	2	34	28	6:partlycloudy_night
 1798988400	2	18	20	6:partlycloudy_night
 1798999200	1	18	15	6:partlycloudy_night

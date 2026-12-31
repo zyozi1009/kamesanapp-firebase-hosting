@@ -1,11 +1,11 @@
-HA3	015010	1798718400	1798737561
-1798902000	-2	141	34	1:partlycloudy_night
-1798912800	-2	142	50	1:partlycloudy_night
-1798923600	-2	136	55	1:partlycloudy_night
+HA3	015010	1798718400	1798744725
+1798902000	-2	141	34	1:snowshowers_night
+1798912800	-2	142	50	1:snowshowers_night
+1798923600	-2	136	55	1:lightsnowshowers_night
 1798934400	-2	130	55	1:partlycloudy_day
 1798945200	-2	131	54	1:partlycloudy_day
-1798956000	-1	124	55	6:partlycloudy_night
-1798966800	-1	118	56	6:partlycloudy_night
+1798956000	-1	124	55	1:partlycloudy_day
+1798966800	-1	118	56	1:partlycloudy_night
 1798977600	-1	119	45	6:partlycloudy_night
 1798988400	-1	116	32	6:partlycloudy_night
 1798999200	-1	115	28	6:partlycloudy_night

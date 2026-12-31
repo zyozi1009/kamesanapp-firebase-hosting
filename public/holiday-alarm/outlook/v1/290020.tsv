@@ -1,11 +1,11 @@
-HA3	290020	1798718400	1798737561
-1798902000	-3	54	93	1:cloudy
+HA3	290020	1798718400	1798744727
+1798902000	-3	54	93	1:partlycloudy_night
 1798912800	-4	56	65	1:partlycloudy_night
-1798923600	-4	53	16	1:cloudy
+1798923600	-4	53	16	1:partlycloudy_night
 1798934400	-3	54	3	1:partlycloudy_day
 1798945200	-1	59	0	1:partlycloudy_day
-1798956000	-1	54	0	6:partlycloudy_night
-1798966800	-2	33	3	6:partlycloudy_night
+1798956000	-1	54	0	1:partlycloudy_day
+1798966800	-2	33	3	1:partlycloudy_night
 1798977600	-3	26	3	6:partlycloudy_night
 1798988400	-3	24	0	6:partlycloudy_night
 1798999200	-3	25	3	6:partlycloudy_night

@@ -1,11 +1,11 @@
-HA3	210020	1798718400	1798737561
-1798902000	-7	43	100	1:heavysnowshowers_night
-1798912800	-7	37	100	1:snowshowers_night
+HA3	210020	1798718400	1798744727
+1798902000	-7	43	100	1:lightsnowshowers_night
+1798912800	-7	37	100	1:snow
 1798923600	-8	28	100	1:lightsnowshowers_night
 1798934400	-7	24	100	1:lightsnowshowers_day
-1798945200	-6	34	94	1:lightsnow
-1798956000	-6	21	96	6:partlycloudy_night
-1798966800	-7	7	76	6:partlycloudy_night
+1798945200	-6	34	94	1:lightsnowshowers_day
+1798956000	-6	21	96	1:partlycloudy_day
+1798966800	-7	7	76	1:partlycloudy_night
 1798977600	-8	6	55	6:lightsnow
 1798988400	-9	8	39	6:lightsnow
 1798999200	-9	11	48	6:lightsnow

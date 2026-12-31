@@ -1,11 +1,11 @@
-HA3	200020	1798718400	1798737561
+HA3	200020	1798718400	1798744721
 1798902000	-5	26	100	1:lightsleetshowers_night
 1798912800	-6	24	100	1:lightsleetshowers_night
 1798923600	-6	18	89	1:partlycloudy_night
 1798934400	-6	15	21	1:partlycloudy_day
 1798945200	-4	22	12	1:partlycloudy_day
-1798956000	-3	17	20	6:partlycloudy_night
-1798966800	-5	11	16	6:partlycloudy_night
+1798956000	-3	17	20	1:partlycloudy_day
+1798966800	-5	11	16	1:partlycloudy_night
 1798977600	-6	14	21	6:partlycloudy_night
 1798988400	-6	15	24	6:partlycloudy_night
 1798999200	-6	15	17	6:partlycloudy_night

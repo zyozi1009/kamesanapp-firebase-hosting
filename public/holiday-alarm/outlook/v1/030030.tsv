@@ -1,11 +1,11 @@
-HA3	030030	1798718400	1798737561
+HA3	030030	1798718400	1798744725
 1798902000	-5	66	67	1:lightsnowshowers_night
 1798912800	-5	69	66	1:partlycloudy_night
-1798923600	-6	68	57	1:partlycloudy_night
+1798923600	-6	68	57	1:lightsnowshowers_night
 1798934400	-5	73	47	1:partlycloudy_day
 1798945200	-4	83	39	1:partlycloudy_day
-1798956000	-4	74	15	6:fair_night
-1798966800	-4	64	7	6:fair_night
+1798956000	-4	74	15	1:partlycloudy_day
+1798966800	-4	64	7	1:partlycloudy_night
 1798977600	-5	60	10	6:partlycloudy_night
 1798988400	-4	53	19	6:partlycloudy_night
 1798999200	-4	50	25	6:fair_night

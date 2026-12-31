@@ -1,11 +1,11 @@
-HA3	390030	1798718400	1798737530
+HA3	390030	1798718400	1798744723
 1798902000	6	104	14	1:lightrainshowers_night
-1798912800	6	101	6	1:clearsky_night
+1798912800	6	101	6	1:fair_night
 1798923600	5	94	1	1:partlycloudy_night
 1798934400	5	88	0	1:partlycloudy_day
 1798945200	7	84	0	1:partlycloudy_day
-1798956000	7	79	1	6:partlycloudy_night
-1798966800	6	69	0	6:partlycloudy_night
+1798956000	7	79	1	1:fair_day
+1798966800	6	69	0	1:partlycloudy_night
 1798977600	6	63	1	6:partlycloudy_night
 1798988400	6	58	1	6:partlycloudy_night
 1798999200	6	56	1	6:cloudy

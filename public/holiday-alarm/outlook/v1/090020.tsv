@@ -1,11 +1,11 @@
-HA3	090020	1798718400	1798737561
+HA3	090020	1798718400	1798744727
 1798902000	-2	15	92	1:fair_night
 1798912800	-2	14	95	1:partlycloudy_night
 1798923600	-3	12	97	1:partlycloudy_night
-1798934400	-1	11	62	1:partlycloudy_day
+1798934400	-1	11	62	1:fair_day
 1798945200	2	27	17	1:partlycloudy_day
-1798956000	2	23	16	6:partlycloudy_night
-1798966800	-1	12	7	6:partlycloudy_night
+1798956000	2	23	16	1:fair_day
+1798966800	-1	12	7	1:partlycloudy_night
 1798977600	-2	14	3	6:partlycloudy_night
 1798988400	-2	11	3	6:partlycloudy_night
 1798999200	-2	16	4	6:partlycloudy_night
