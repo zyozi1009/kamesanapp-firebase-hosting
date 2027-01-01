@@ -1,16 +1,14 @@
-HA2	015020	1798826400	1798826400	1798823990
-196	66	partlycloudy_night
-194	55	fair_night
-196	49	lightsnowshowers_night
+HA2	015020	1798833600	1798826400	1798830995
+196	49	fair_night
 198	40	fair_night
 198	24	fair_day
 196	9	fair_day
 195	5	fair_day
 192	5	fair_day
-190	5	fair_day
+190	5	partlycloudy_day
 186	5	lightsnowshowers_day
-182	5	fair_day
-176	5	lightsnowshowers_day
+182	5	partlycloudy_day
+176	5	partlycloudy_day
 171	5	fair_day
 164	5	fair_night
 160	5	fair_night
@@ -22,22 +20,22 @@ HA2	015020	1798826400	1798826400	1798823990
 140	5	partlycloudy_night
 137	5	partlycloudy_night
 136	7	fair_night
-136	5	fair_night
+136	5	clearsky_night
 136	7	fair_night
-136	4	fair_night
+136	4	partlycloudy_night
 134	5	partlycloudy_night
 133	3	partlycloudy_night
 132	3	partlycloudy_day
 131	3	partlycloudy_day
 133	3	partlycloudy_day
 135	6	fair_day
-137	6	clearsky_day
+137	6	fair_day
 138	6	fair_day
 140	4	fair_day
 138	4	clearsky_day
 135	4	fair_day
 134	4	fair_night
-132	4	partlycloudy_night
+132	4	fair_night
 129	3	fair_night
 129	4	fair_night
 128	4	fair_night
@@ -47,3 +45,5 @@ HA2	015020	1798826400	1798826400	1798823990
 122	6	fair_night
 118	9	fair_night
 116	6	fair_night
+114	14	fair_night
+111	8	fair_night

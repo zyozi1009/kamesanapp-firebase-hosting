@@ -1,6 +1,4 @@
-HA2	030010	1798826400	1798826400	1798823968
-65	87	partlycloudy_night
-65	68	partlycloudy_night
+HA2	030010	1798833600	1798826400	1798830995
 64	50	partlycloudy_night
 60	37	partlycloudy_night
 57	22	partlycloudy_day
@@ -9,7 +7,7 @@ HA2	030010	1798826400	1798826400	1798823968
 57	41	partlycloudy_day
 66	67	partlycloudy_day
 72	66	partlycloudy_day
-74	37	partlycloudy_day
+74	37	lightsnowshowers_day
 72	35	partlycloudy_day
 64	35	fair_day
 59	41	partlycloudy_night
@@ -20,8 +18,8 @@ HA2	030010	1798826400	1798826400	1798823968
 53	25	partlycloudy_night
 51	45	partlycloudy_night
 52	48	partlycloudy_night
-49	44	partlycloudy_night
-47	43	lightsnowshowers_night
+49	44	fair_night
+47	43	partlycloudy_night
 47	60	partlycloudy_night
 46	57	partlycloudy_night
 46	37	partlycloudy_night
@@ -35,15 +33,17 @@ HA2	030010	1798826400	1798826400	1798823968
 56	26	partlycloudy_day
 55	15	partlycloudy_day
 54	18	partlycloudy_day
-49	23	partlycloudy_day
-43	0	partlycloudy_night
+49	23	fair_day
+43	0	fair_night
 37	2	fair_night
 34	0	fair_night
 34	1	partlycloudy_night
-36	1	fair_night
-36	0	partlycloudy_night
+36	1	partlycloudy_night
+36	0	fair_night
 34	0	partlycloudy_night
 34	0	partlycloudy_night
 32	3	partlycloudy_night
 33	4	partlycloudy_night
 33	3	partlycloudy_night
+34	5	partlycloudy_night
+32	5	partlycloudy_night

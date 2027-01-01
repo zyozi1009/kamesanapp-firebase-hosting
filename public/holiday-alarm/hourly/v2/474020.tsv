@@ -1,8 +1,6 @@
-HA2	474020	1798826400	1798826400	1798823968
-86	47	lightrain
-87	39	cloudy
+HA2	474020	1798833600	1798826400	1798830995
 85	28	lightrain
-86	26	lightrain
+86	26	cloudy
 84	15	cloudy
 83	9	cloudy
 77	14	cloudy
@@ -13,14 +11,14 @@ HA2	474020	1798826400	1798826400	1798823968
 88	29	cloudy
 94	26	cloudy
 96	28	cloudy
-98	20	lightrain
+98	20	cloudy
 101	19	lightrain
 102	17	lightrain
 100	15	lightrain
-100	13	lightrain
+100	13	rain
 99	9	lightrain
-98	11	cloudy
-97	3	cloudy
+98	11	lightrain
+97	3	lightrain
 97	5	cloudy
 98	5	cloudy
 99	5	cloudy
@@ -43,7 +41,9 @@ HA2	474020	1798826400	1798826400	1798823968
 71	19	cloudy
 70	24	cloudy
 66	11	cloudy
-63	19	cloudy
-63	16	partlycloudy_night
+63	19	partlycloudy_night
+63	16	cloudy
 62	15	cloudy
 62	23	cloudy
+64	16	cloudy
+63	19	cloudy

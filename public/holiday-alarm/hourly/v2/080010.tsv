@@ -1,9 +1,7 @@
-HA2	080010	1798826400	1798826400	1798823968
-64	0	clearsky_night
-64	0	clearsky_night
+HA2	080010	1798833600	1798826400	1798831021
 64	0	clearsky_night
 56	0	clearsky_night
-52	0	fair_day
+52	0	clearsky_day
 52	0	fair_day
 58	0	clearsky_day
 69	0	clearsky_day
@@ -17,8 +15,8 @@ HA2	080010	1798826400	1798826400	1798823968
 61	3	fair_night
 60	3	fair_night
 58	0	clearsky_night
-63	0	clearsky_night
-65	3	fair_night
+63	0	fair_night
+65	3	clearsky_night
 67	0	clearsky_night
 68	3	fair_night
 69	0	clearsky_night
@@ -46,4 +44,6 @@ HA2	080010	1798826400	1798826400	1798823968
 28	0	clearsky_night
 29	0	clearsky_night
 32	0	clearsky_night
-34	0	fair_night
+34	0	clearsky_night
+32	0	clearsky_night
+32	0	clearsky_night

@@ -1,21 +1,19 @@
-HA2	020020	1798826400	1798826400	1798823968
-153	66	partlycloudy_night
-153	58	lightsnowshowers_night
-153	56	fair_night
-151	52	fair_night
-150	23	fair_day
-147	17	fair_day
-145	20	fair_day
-141	35	partlycloudy_day
-140	46	partlycloudy_day
+HA2	020020	1798833600	1798826400	1798830997
+153	56	partlycloudy_night
+151	52	partlycloudy_night
+150	23	partlycloudy_day
+147	17	partlycloudy_day
+145	20	partlycloudy_day
+141	35	lightsnowshowers_day
+140	46	lightsnowshowers_day
 137	53	partlycloudy_day
 135	55	lightsnowshowers_day
-132	51	lightsnowshowers_day
-127	30	partlycloudy_day
-124	32	fair_night
+132	51	partlycloudy_day
+127	30	fair_day
+124	32	partlycloudy_night
 120	34	partlycloudy_night
 118	29	fair_night
-116	33	partlycloudy_night
+116	33	fair_night
 114	39	fair_night
 112	40	fair_night
 112	40	fair_night
@@ -25,14 +23,14 @@ HA2	020020	1798826400	1798826400	1798823968
 104	36	fair_night
 104	35	fair_night
 101	26	fair_night
-98	25	lightsnowshowers_night
+98	25	fair_night
 96	17	lightsnowshowers_night
 95	10	lightsnowshowers_day
 96	13	lightsnowshowers_day
 96	17	lightsnowshowers_day
 96	23	lightsnowshowers_day
-101	22	fair_day
-102	26	fair_day
+101	22	lightsnowshowers_day
+102	26	partlycloudy_day
 104	15	partlycloudy_day
 103	13	partlycloudy_day
 102	11	partlycloudy_day
@@ -47,3 +45,5 @@ HA2	020020	1798826400	1798826400	1798823968
 99	13	fair_night
 99	19	fair_night
 96	20	fair_night
+96	26	fair_night
+94	24	fair_night
