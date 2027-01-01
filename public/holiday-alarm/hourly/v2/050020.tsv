@@ -1,18 +1,16 @@
-HA2	050020	1798783200	1798783200	1798780794
-72	100	lightsnow
-76	99	lightsnow
+HA2	050020	1798790400	1798783200	1798787970
 78	96	partlycloudy_night
 76	75	lightsnowshowers_night
 82	71	lightsnowshowers_night
 84	68	lightsnowshowers_night
 84	64	lightsnowshowers_night
 85	65	lightsnowshowers_night
-86	94	lightsnow
+86	94	lightsnowshowers_night
 86	91	lightsnowshowers_night
 86	95	lightsnowshowers_night
 88	84	lightsnowshowers_night
-89	82	lightsnow
-88	81	lightsnowshowers_night
+89	82	lightsnowshowers_night
+88	81	lightsnow
 86	96	lightsnowshowers_night
 86	80	lightsnowshowers_night
 84	80	lightsnowshowers_day
@@ -21,13 +19,13 @@ HA2	050020	1798783200	1798783200	1798780794
 86	71	lightsnowshowers_day
 86	77	lightsnowshowers_day
 85	82	lightsnowshowers_day
-86	85	lightsnowshowers_day
+86	85	lightsnow
 83	86	lightsnowshowers_day
 81	89	lightsnowshowers_day
-78	83	lightsnowshowers_night
-76	84	lightsnow
-75	77	lightsnowshowers_night
-75	78	lightsnowshowers_night
+78	83	lightsnow
+76	84	lightsnowshowers_night
+75	77	lightsnow
+75	78	lightsnow
 74	85	lightsnowshowers_night
 74	80	lightsnowshowers_night
 73	76	lightsnowshowers_night
@@ -36,7 +34,7 @@ HA2	050020	1798783200	1798783200	1798780794
 68	72	lightsnowshowers_night
 66	83	lightsnowshowers_night
 65	70	lightsnowshowers_night
-64	74	partlycloudy_night
+64	74	lightsnowshowers_night
 63	67	lightsnowshowers_night
 60	65	lightsnowshowers_night
 56	65	lightsnowshowers_day
@@ -47,3 +45,5 @@ HA2	050020	1798783200	1798783200	1798780794
 58	54	lightsnowshowers_day
 62	91	lightsnowshowers_day
 60	89	lightsnowshowers_day
+58	81	lightsnowshowers_day
+56	84	lightsnowshowers_night

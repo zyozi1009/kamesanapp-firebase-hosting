@@ -1,9 +1,7 @@
-HA2	120020	1798783200	1798783200	1798780822
-126	5	cloudy
-114	0	partlycloudy_day
-116	0	clearsky_night
+HA2	120020	1798790400	1798783200	1798787936
+116	0	fair_night
 117	0	clearsky_night
-119	0	clearsky_night
+119	0	fair_night
 109	0	clearsky_night
 103	0	clearsky_night
 97	0	clearsky_night
@@ -16,7 +14,7 @@ HA2	120020	1798783200	1798783200	1798780822
 46	0	clearsky_night
 47	0	clearsky_night
 60	0	clearsky_day
-80	0	clearsky_day
+80	0	fair_day
 91	0	clearsky_day
 93	0	clearsky_day
 92	0	clearsky_day
@@ -24,17 +22,17 @@ HA2	120020	1798783200	1798783200	1798780822
 84	0	clearsky_day
 79	0	fair_day
 71	0	fair_day
-67	0	fair_day
-66	0	fair_night
-76	0	fair_night
-82	0	fair_night
+67	0	clearsky_day
+66	0	clearsky_night
+76	0	clearsky_night
+82	0	clearsky_night
 85	0	clearsky_night
-84	0	fair_night
 84	0	clearsky_night
-84	0	fair_night
-84	0	fair_night
 84	0	clearsky_night
-82	0	fair_night
+84	0	clearsky_night
+84	0	clearsky_night
+84	0	clearsky_night
+82	0	clearsky_night
 81	0	clearsky_night
 78	0	clearsky_night
 76	0	clearsky_night
@@ -47,3 +45,5 @@ HA2	120020	1798783200	1798783200	1798780822
 69	0	clearsky_day
 65	0	clearsky_day
 63	0	clearsky_day
+60	0	clearsky_day
+59	0	clearsky_day

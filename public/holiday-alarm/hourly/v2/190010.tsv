@@ -1,18 +1,16 @@
-HA2	190010	1798783200	1798783200	1798780794
-61	3	lightrainshowers_day
-61	0	fair_day
-46	0	clearsky_night
+HA2	190010	1798790400	1798783200	1798787970
+46	0	fair_night
 42	0	fair_night
 36	0	fair_night
 30	0	fair_night
-19	0	clearsky_night
+19	0	fair_night
 13	0	clearsky_night
 12	0	clearsky_night
 9	0	clearsky_night
 6	0	clearsky_night
+6	0	clearsky_night
 6	0	fair_night
-6	0	fair_night
-10	0	partlycloudy_night
+10	0	fair_night
 12	0	partlycloudy_night
 12	0	partlycloudy_night
 9	0	partlycloudy_day
@@ -27,14 +25,14 @@ HA2	190010	1798783200	1798783200	1798780794
 33	24	partlycloudy_day
 18	41	partlycloudy_night
 9	32	fair_night
-8	44	fair_night
+8	44	partlycloudy_night
 7	20	partlycloudy_night
 8	21	partlycloudy_night
 6	29	partlycloudy_night
 8	22	partlycloudy_night
 6	19	partlycloudy_night
 6	14	fair_night
-7	17	fair_night
+7	17	partlycloudy_night
 6	3	fair_night
 6	3	fair_night
 6	0	fair_night
@@ -43,7 +41,9 @@ HA2	190010	1798783200	1798783200	1798780794
 6	0	fair_day
 14	0	fair_day
 22	0	clearsky_day
-42	0	fair_day
+42	0	clearsky_day
 48	0	fair_day
-53	0	fair_day
+53	0	clearsky_day
 51	0	clearsky_day
+44	0	clearsky_day
+32	0	clearsky_day

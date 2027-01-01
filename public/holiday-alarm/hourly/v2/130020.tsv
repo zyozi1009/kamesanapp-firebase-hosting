@@ -1,6 +1,4 @@
-HA2	130020	1798783200	1798783200	1798780794
-141	0	clearsky_day
-129	0	clearsky_day
+HA2	130020	1798790400	1798783200	1798787932
 99	0	clearsky_night
 81	0	clearsky_night
 83	0	clearsky_night
@@ -13,18 +11,18 @@ HA2	130020	1798783200	1798783200	1798780794
 85	0	clearsky_night
 95	0	clearsky_night
 111	0	clearsky_night
-128	0	fair_night
+128	0	clearsky_night
 133	0	fair_night
 136	0	fair_day
-140	0	fair_day
-139	0	clearsky_day
 140	0	clearsky_day
-136	0	fair_day
-135	0	clearsky_day
-138	0	clearsky_day
-144	0	clearsky_day
+139	0	fair_day
 140	0	fair_day
-138	0	clearsky_day
+136	0	clearsky_day
+135	0	clearsky_day
+138	0	fair_day
+144	0	fair_day
+140	0	clearsky_day
+138	0	fair_day
 144	0	clearsky_night
 146	0	clearsky_night
 148	0	clearsky_night
@@ -32,11 +30,11 @@ HA2	130020	1798783200	1798783200	1798780794
 152	0	clearsky_night
 148	0	clearsky_night
 147	0	clearsky_night
-146	0	clearsky_night
+146	0	fair_night
 142	0	clearsky_night
-134	0	fair_night
+134	0	clearsky_night
 133	0	fair_night
-126	0	clearsky_night
+126	0	fair_night
 120	0	clearsky_night
 113	0	clearsky_night
 108	0	clearsky_day
@@ -47,3 +45,5 @@ HA2	130020	1798783200	1798783200	1798780794
 99	0	clearsky_day
 92	0	clearsky_day
 84	0	clearsky_day
+80	0	clearsky_day
+78	0	clearsky_day

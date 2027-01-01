@@ -1,18 +1,16 @@
-HA2	290010	1798783200	1798783200	1798780794
-74	9	lightsleetshowers_day
-68	28	partlycloudy_day
+HA2	290010	1798790400	1798783200	1798787970
 59	34	partlycloudy_night
-49	25	partlycloudy_night
-44	23	partlycloudy_night
+49	25	fair_night
+44	23	fair_night
 41	20	fair_night
-43	18	cloudy
+43	18	partlycloudy_night
 44	15	partlycloudy_night
 45	13	partlycloudy_night
-48	12	fair_night
+48	12	partlycloudy_night
 52	3	fair_night
 52	0	clearsky_night
 54	0	clearsky_night
-56	0	fair_night
+56	0	clearsky_night
 57	0	clearsky_night
 57	0	clearsky_night
 56	0	clearsky_day
@@ -21,10 +19,10 @@ HA2	290010	1798783200	1798783200	1798780794
 66	0	clearsky_day
 68	0	clearsky_day
 68	6	fair_day
-69	23	partlycloudy_day
+69	23	fair_day
 66	47	partlycloudy_day
-64	55	fair_day
-61	46	clearsky_day
+64	55	partlycloudy_day
+61	46	fair_day
 57	27	clearsky_night
 56	23	clearsky_night
 56	4	clearsky_night
@@ -39,11 +37,13 @@ HA2	290010	1798783200	1798783200	1798780794
 52	0	clearsky_night
 52	0	clearsky_night
 51	0	fair_night
-49	0	partlycloudy_day
+49	0	fair_day
 47	0	fair_day
-53	0	clearsky_day
+53	0	fair_day
 55	0	clearsky_day
 56	0	clearsky_day
 56	0	fair_day
 54	0	partlycloudy_day
 53	0	cloudy
+47	0	partlycloudy_day
+46	0	partlycloudy_day

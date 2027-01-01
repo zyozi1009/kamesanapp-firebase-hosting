@@ -1,6 +1,4 @@
-HA2	030010	1798783200	1798783200	1798780794
-63	42	lightsnowshowers_day
-65	69	partlycloudy_night
+HA2	030010	1798790400	1798783200	1798787970
 69	57	partlycloudy_night
 69	2	partlycloudy_night
 69	4	partlycloudy_night
@@ -36,7 +34,7 @@ HA2	030010	1798783200	1798783200	1798780794
 50	49	partlycloudy_night
 49	47	partlycloudy_night
 47	43	partlycloudy_night
-46	55	lightsnowshowers_night
+46	55	partlycloudy_night
 43	41	partlycloudy_night
 43	26	partlycloudy_night
 39	24	partlycloudy_day
@@ -47,3 +45,5 @@ HA2	030010	1798783200	1798783200	1798780794
 56	32	partlycloudy_day
 56	28	partlycloudy_day
 55	18	partlycloudy_day
+49	24	partlycloudy_day
+45	15	fair_night

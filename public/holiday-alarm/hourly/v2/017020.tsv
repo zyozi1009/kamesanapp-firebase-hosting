@@ -1,6 +1,4 @@
-HA2	017020	1798783200	1798783200	1798780822
-94	96	snowshowers_day
-95	64	snowshowers_night
+HA2	017020	1798790400	1798783200	1798787936
 97	41	snowshowers_night
 99	51	snowshowers_night
 105	46	snowshowers_night
@@ -14,7 +12,7 @@ HA2	017020	1798783200	1798783200	1798780822
 112	68	snowshowers_night
 109	72	snowshowers_night
 107	59	snowshowers_night
-106	68	lightsnowshowers_night
+106	68	snowshowers_night
 105	58	lightsnowshowers_day
 101	50	lightsnowshowers_day
 98	48	lightsnowshowers_day
@@ -26,24 +24,26 @@ HA2	017020	1798783200	1798783200	1798780822
 86	97	lightsnowshowers_day
 78	97	lightsnowshowers_night
 76	100	lightsnowshowers_night
-74	100	snowshowers_night
-72	100	snowshowers_night
+74	100	lightsnowshowers_night
+72	100	lightsnowshowers_night
 67	100	snowshowers_night
-67	100	snowshowers_night
-68	97	snowshowers_night
-67	100	snowshowers_night
-66	98	snowshowers_night
+67	100	snow
+68	97	snow
+67	100	snow
+66	98	snow
 66	97	snow
-67	99	snowshowers_night
-67	100	lightsnowshowers_night
-66	100	lightsnowshowers_night
-64	97	lightsnow
-62	93	lightsnow
+67	99	snow
+67	100	snowshowers_night
+66	100	snowshowers_night
+64	97	snowshowers_night
+62	93	snow
 59	88	lightsnow
 58	86	lightsnow
-62	88	lightsnowshowers_day
+62	88	lightsnow
 64	97	lightsnow
 64	79	lightsnowshowers_day
-66	87	lightsnowshowers_day
-66	92	lightsnowshowers_day
+66	87	lightsnow
+66	92	lightsnow
 62	83	lightsnowshowers_day
+62	82	lightsnow
+56	82	lightsnowshowers_night

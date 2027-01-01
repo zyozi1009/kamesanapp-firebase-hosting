@@ -1,6 +1,4 @@
-HA2	474010	1798783200	1798783200	1798780794
-112	1	cloudy
-111	0	cloudy
+HA2	474010	1798790400	1798783200	1798787936
 109	0	cloudy
 106	0	cloudy
 103	2	cloudy
@@ -8,15 +6,15 @@ HA2	474010	1798783200	1798783200	1798780794
 93	1	cloudy
 88	0	cloudy
 86	0	cloudy
-84	0	cloudy
-82	0	cloudy
-80	0	cloudy
-80	0	cloudy
+84	0	partlycloudy_night
+82	0	partlycloudy_night
+80	0	partlycloudy_night
+80	0	partlycloudy_night
 79	0	cloudy
-79	0	cloudy
-80	0	cloudy
-74	0	cloudy
-73	0	partlycloudy_day
+79	0	partlycloudy_night
+80	0	partlycloudy_night
+74	0	partlycloudy_day
+73	0	cloudy
 69	0	partlycloudy_day
 66	0	partlycloudy_day
 64	0	partlycloudy_day
@@ -27,7 +25,7 @@ HA2	474010	1798783200	1798783200	1798780794
 74	0	cloudy
 76	0	cloudy
 80	0	cloudy
-82	0	cloudy
+82	0	lightrain
 82	0	cloudy
 84	0	cloudy
 84	0	cloudy
@@ -36,14 +34,16 @@ HA2	474010	1798783200	1798783200	1798780794
 84	0	cloudy
 84	0	partlycloudy_night
 83	0	partlycloudy_night
-84	0	fair_night
-82	0	fair_night
+84	0	partlycloudy_night
+82	0	cloudy
 81	0	partlycloudy_night
 77	0	partlycloudy_day
 74	0	partlycloudy_day
 71	0	partlycloudy_day
 66	0	partlycloudy_day
 64	0	partlycloudy_day
-62	0	cloudy
+62	0	partlycloudy_day
 61	0	partlycloudy_day
 62	0	cloudy
+62	0	cloudy
+64	3	cloudy

@@ -1,6 +1,4 @@
-HA2	200030	1798783200	1798783200	1798780794
-43	50	partlycloudy_day
-42	12	fair_day
+HA2	200030	1798790400	1798783200	1798787932
 29	1	partlycloudy_night
 19	0	fair_night
 18	5	fair_night
@@ -10,7 +8,7 @@ HA2	200030	1798783200	1798783200	1798780794
 11	0	fair_night
 8	3	fair_night
 9	11	partlycloudy_night
-9	39	cloudy
+9	39	partlycloudy_night
 8	84	lightsnow
 8	98	snow
 8	100	snow
@@ -21,7 +19,7 @@ HA2	200030	1798783200	1798783200	1798780794
 34	100	lightsnow
 37	100	snow
 41	100	snow
-41	100	snow
+41	100	lightsnow
 36	100	lightsnow
 33	100	lightsnow
 33	100	lightsnow
@@ -31,19 +29,21 @@ HA2	200030	1798783200	1798783200	1798780794
 39	100	snow
 34	100	snow
 31	100	snow
-29	100	snow
+29	100	lightsnow
 24	100	lightsnow
 24	100	lightsnow
 28	99	lightsnow
-26	98	fog
-26	97	fog
-21	89	cloudy
+26	98	lightsnow
+26	97	cloudy
+21	89	fog
 19	81	fog
 16	76	fog
 12	62	fog
 18	52	fog
 21	56	partlycloudy_day
 31	59	partlycloudy_day
-36	59	cloudy
+36	59	partlycloudy_day
 33	41	partlycloudy_day
-34	39	partlycloudy_day
+34	39	cloudy
+29	50	partlycloudy_day
+18	34	partlycloudy_day

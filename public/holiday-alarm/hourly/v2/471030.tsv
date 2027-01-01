@@ -1,12 +1,10 @@
-HA2	471030	1798783200	1798783200	1798780822
-128	1	cloudy
-124	1	cloudy
+HA2	471030	1798790400	1798783200	1798787936
 121	4	cloudy
 118	4	cloudy
 114	6	cloudy
 108	14	cloudy
 104	10	cloudy
-99	9	lightrain
+99	9	cloudy
 96	1	cloudy
 91	3	cloudy
 85	5	cloudy
@@ -31,7 +29,7 @@ HA2	471030	1798783200	1798783200	1798780822
 88	0	cloudy
 88	0	cloudy
 86	0	cloudy
-86	0	cloudy
+86	0	partlycloudy_night
 85	0	cloudy
 84	0	cloudy
 81	0	cloudy
@@ -47,3 +45,5 @@ HA2	471030	1798783200	1798783200	1798780822
 61	0	cloudy
 61	0	cloudy
 63	0	cloudy
+61	0	cloudy
+65	0	cloudy
