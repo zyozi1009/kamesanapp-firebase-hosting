@@ -1,11 +1,11 @@
-HA3	420040	1798804800	1798823968
+HA3	420040	1798804800	1798830995
 1798988400	8	39	48	1:cloudy
-1798999200	8	37	64	1:lightrainshowers_night
-1799010000	9	31	56	1:rainshowers_night
+1798999200	8	37	64	1:fair_night
+1799010000	9	31	56	1:lightrainshowers_night
 1799020800	9	34	55	1:lightrain
-1799031600	10	52	47	1:rainshowers_day
-1799042400	11	78	24	6:lightrainshowers_night
-1799053200	11	94	30	6:lightrainshowers_night
+1799031600	10	52	47	1:lightrainshowers_day
+1799042400	11	78	24	1:lightrainshowers_day
+1799053200	11	94	30	1:lightrainshowers_night
 1799064000	11	101	38	6:lightrainshowers_night
 1799074800	10	106	35	6:lightrainshowers_night
 1799085600	10	114	7	6:partlycloudy_night

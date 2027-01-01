@@ -1,11 +1,11 @@
-HA3	020010	1798804800	1798823993
+HA3	020010	1798804800	1798831021
 1798988400	-5	54	87	1:lightsnowshowers_night
 1798999200	-5	50	80	1:lightsnowshowers_night
-1799010000	-5	45	69	1:snow
+1799010000	-5	45	69	1:lightsnow
 1799020800	-4	38	77	1:lightsnow
-1799031600	-3	47	47	1:partlycloudy_day
-1799042400	-2	38	37	6:lightsnowshowers_night
-1799053200	-3	26	33	6:lightsnowshowers_night
+1799031600	-3	47	47	1:lightsnowshowers_day
+1799042400	-2	38	37	1:partlycloudy_day
+1799053200	-3	26	33	1:snow
 1799064000	-4	24	56	6:lightsnowshowers_night
 1799074800	-5	21	70	6:lightsnowshowers_night
 1799085600	-5	16	84	6:lightsnowshowers_night

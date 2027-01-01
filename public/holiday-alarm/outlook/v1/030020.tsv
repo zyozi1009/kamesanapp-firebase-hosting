@@ -1,11 +1,11 @@
-HA3	030020	1798804800	1798823993
-1798988400	-4	52	0	1:fair_night
+HA3	030020	1798804800	1798831021
+1798988400	-4	52	0	1:clearsky_night
 1798999200	-5	48	0	1:fair_night
-1799010000	-5	44	0	1:clearsky_night
+1799010000	-5	44	0	1:fair_night
 1799020800	-3	37	0	1:clearsky_day
 1799031600	0	44	0	1:partlycloudy_day
-1799042400	0	36	1	6:partlycloudy_night
-1799053200	-3	19	1	6:partlycloudy_night
+1799042400	0	36	1	1:partlycloudy_day
+1799053200	-3	19	1	1:partlycloudy_night
 1799064000	-4	18	12	6:partlycloudy_night
 1799074800	-4	16	23	6:partlycloudy_night
 1799085600	-4	19	43	6:partlycloudy_night

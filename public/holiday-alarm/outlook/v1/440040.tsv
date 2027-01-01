@@ -1,11 +1,11 @@
-HA3	440040	1798804800	1798823990
-1798988400	0	31	0	1:cloudy
-1798999200	-1	24	0	1:partlycloudy_night
-1799010000	-3	21	0	1:clearsky_night
+HA3	440040	1798804800	1798831021
+1798988400	0	31	0	1:partlycloudy_night
+1798999200	-1	24	0	1:clearsky_night
+1799010000	-3	21	0	1:fog
 1799020800	1	21	0	1:clearsky_day
 1799031600	8	16	0	1:partlycloudy_day
-1799042400	9	23	2	6:partlycloudy_night
-1799053200	6	32	0	6:partlycloudy_night
+1799042400	9	23	2	1:partlycloudy_day
+1799053200	6	32	0	1:clearsky_night
 1799064000	4	39	3	6:partlycloudy_night
 1799074800	3	44	0	6:partlycloudy_night
 1799085600	4	50	0	6:partlycloudy_night

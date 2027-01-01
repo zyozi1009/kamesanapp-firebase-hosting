@@ -1,11 +1,11 @@
-HA3	450010	1798804800	1798823993
+HA3	450010	1798804800	1798831021
 1798988400	3	24	0	1:partlycloudy_night
 1798999200	3	25	0	1:partlycloudy_night
-1799010000	2	25	0	1:fair_night
+1799010000	2	25	0	1:clearsky_night
 1799020800	4	24	0	1:clearsky_day
-1799031600	9	18	0	1:partlycloudy_day
-1799042400	12	33	0	6:partlycloudy_night
-1799053200	9	37	0	6:partlycloudy_night
+1799031600	9	18	0	1:clearsky_day
+1799042400	12	33	0	1:partlycloudy_day
+1799053200	9	37	0	1:fair_night
 1799064000	8	38	3	6:partlycloudy_night
 1799074800	7	42	0	6:partlycloudy_night
 1799085600	6	40	0	6:fair_night

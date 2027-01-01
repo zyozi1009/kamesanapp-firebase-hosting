@@ -1,11 +1,11 @@
-HA3	310010	1798804800	1798823993
-1798988400	3	63	34	1:sleet
+HA3	310010	1798804800	1798831021
+1798988400	3	63	34	1:snowshowers_night
 1798999200	3	58	52	1:partlycloudy_night
 1799010000	3	58	75	1:partlycloudy_night
-1799020800	3	52	58	1:partlycloudy_day
-1799031600	4	51	50	1:lightrainshowers_day
-1799042400	5	51	39	6:lightrainshowers_night
-1799053200	5	48	39	6:lightrainshowers_night
+1799020800	3	52	58	1:fair_day
+1799031600	4	51	50	1:fair_day
+1799042400	5	51	39	1:lightrainshowers_day
+1799053200	5	48	39	1:lightrainshowers_night
 1799064000	4	52	82	6:lightsleetshowers_night
 1799074800	4	60	97	6:lightsleetshowers_night
 1799085600	4	78	97	6:snowshowers_night

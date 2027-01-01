@@ -1,11 +1,11 @@
-HA3	017020	1798804800	1798823993
+HA3	017020	1798804800	1798830997
 1798988400	-6	55	89	1:lightsnowshowers_night
 1798999200	-5	52	82	1:lightsnowshowers_night
 1799010000	-5	51	49	1:lightsnowshowers_night
 1799020800	-4	42	50	1:lightsnowshowers_day
-1799031600	-3	53	42	1:fair_day
-1799042400	-3	46	26	6:lightsnowshowers_night
-1799053200	-4	35	31	6:lightsnowshowers_night
+1799031600	-3	53	42	1:lightsnowshowers_day
+1799042400	-3	46	26	1:lightsnowshowers_day
+1799053200	-4	35	31	1:lightsnowshowers_night
 1799064000	-4	29	29	6:lightsnow
 1799074800	-5	24	27	6:lightsnow
 1799085600	-5	25	31	6:lightsnow

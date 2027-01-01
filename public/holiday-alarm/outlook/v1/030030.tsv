@@ -1,11 +1,11 @@
-HA3	030030	1798804800	1798823968
-1798988400	-5	55	11	1:partlycloudy_night
+HA3	030030	1798804800	1798831021
+1798988400	-5	55	11	1:fair_night
 1798999200	-4	52	27	1:fair_night
-1799010000	-4	44	26	1:partlycloudy_night
-1799020800	-3	40	10	1:fair_day
+1799010000	-4	44	26	1:fair_night
+1799020800	-3	40	10	1:partlycloudy_day
 1799031600	-2	42	5	1:cloudy
-1799042400	-1	31	9	6:partlycloudy_night
-1799053200	-3	13	5	6:partlycloudy_night
+1799042400	-1	31	9	1:partlycloudy_day
+1799053200	-3	13	5	1:partlycloudy_night
 1799064000	-5	13	21	6:partlycloudy_night
 1799074800	-5	16	31	6:partlycloudy_night
 1799085600	-5	16	34	6:partlycloudy_night
