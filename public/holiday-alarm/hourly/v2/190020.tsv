@@ -1,7 +1,6 @@
-HA2	190020	1798869600	1798869600	1798867233
-41	0	partlycloudy_day
+HA2	190020	1798873200	1798869600	1798874163
 34	16	fair_day
-28	28	fog
+28	28	partlycloudy_night
 19	17	fog
 15	12	fog
 14	19	fog
@@ -17,12 +16,12 @@ HA2	190020	1798869600	1798869600	1798867233
 8	0	fog
 9	0	fog
 8	0	fog
-8	0	fair_day
+8	0	fog
 15	0	fair_day
 17	0	fair_day
-20	0	fair_day
-21	0	fair_day
-22	0	fair_day
+20	0	partlycloudy_day
+21	0	partlycloudy_day
+22	0	partlycloudy_day
 22	0	fair_day
 21	0	fair_day
 12	0	fog
@@ -45,5 +44,6 @@ HA2	190020	1798869600	1798869600	1798867233
 7	0	clearsky_day
 8	0	clearsky_day
 12	0	clearsky_day
+14	0	clearsky_day
 14	0	clearsky_day
 14	0	clearsky_day

@@ -1,9 +1,8 @@
-HA2	110020	1798869600	1798869600	1798867233
-59	3	fair_day
+HA2	110020	1798873200	1798869600	1798874195
 52	3	fair_day
-46	0	clearsky_night
-39	0	fair_night
-36	0	partlycloudy_night
+46	0	fair_night
+39	0	partlycloudy_night
+36	0	fair_night
 36	0	partlycloudy_night
 36	0	fair_night
 37	0	fair_night
@@ -19,7 +18,7 @@ HA2	110020	1798869600	1798869600	1798867233
 25	0	fair_day
 25	0	fair_day
 36	0	fair_day
-44	0	clearsky_day
+44	0	fair_day
 48	0	fair_day
 48	0	fair_day
 47	0	fair_day
@@ -47,3 +46,4 @@ HA2	110020	1798869600	1798869600	1798867233
 7	0	clearsky_day
 9	0	clearsky_day
 14	0	clearsky_day
+16	0	clearsky_day

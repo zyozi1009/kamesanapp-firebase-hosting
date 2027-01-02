@@ -1,5 +1,4 @@
-HA2	200010	1798869600	1798869600	1798867205
-14	73	lightsnowshowers_day
+HA2	200010	1798873200	1798869600	1798874194
 11	89	lightsnowshowers_day
 14	89	lightsnowshowers_night
 12	83	lightsnowshowers_night
@@ -11,31 +10,31 @@ HA2	200010	1798869600	1798869600	1798867205
 18	95	lightsnowshowers_night
 17	91	lightsnowshowers_night
 14	95	lightsnowshowers_night
-13	100	lightsnowshowers_night
+13	100	lightsnow
 11	93	lightsnowshowers_night
 9	90	lightsnowshowers_night
 12	89	lightsnowshowers_night
 10	91	lightsnowshowers_day
 9	92	lightsnowshowers_day
-7	73	partlycloudy_day
-6	50	partlycloudy_day
-6	41	partlycloudy_day
+7	73	lightsnowshowers_day
+6	50	lightsnowshowers_day
+6	41	lightsnowshowers_day
 6	47	lightsnowshowers_day
-6	25	partlycloudy_day
+6	25	lightsnowshowers_day
 6	32	lightsnowshowers_day
-6	34	partlycloudy_day
+6	34	lightsnowshowers_day
 6	42	partlycloudy_day
 7	42	partlycloudy_night
 6	35	partlycloudy_night
 6	33	partlycloudy_night
-6	21	fog
+6	21	partlycloudy_night
 6	9	partlycloudy_night
 6	6	partlycloudy_night
-6	6	fog
-6	3	fog
-6	4	fog
-6	4	fog
-6	1	fog
+6	6	partlycloudy_night
+6	3	partlycloudy_night
+6	4	partlycloudy_night
+6	4	partlycloudy_night
+6	1	partlycloudy_night
 7	1	partlycloudy_night
 7	1	partlycloudy_night
 9	4	partlycloudy_night
@@ -47,3 +46,4 @@ HA2	200010	1798869600	1798869600	1798867205
 6	9	partlycloudy_day
 6	26	partlycloudy_day
 6	43	partlycloudy_day
+7	42	partlycloudy_day

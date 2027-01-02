@@ -1,5 +1,4 @@
-HA2	200020	1798869600	1798869600	1798867205
-45	29	lightsleetshowers_day
+HA2	200020	1798873200	1798869600	1798874163
 38	42	lightsleetshowers_day
 39	41	lightsleetshowers_night
 42	76	lightsleetshowers_night
@@ -31,19 +30,20 @@ HA2	200020	1798869600	1798869600	1798867205
 9	0	partlycloudy_night
 10	0	partlycloudy_night
 14	11	partlycloudy_night
-14	4	partlycloudy_night
-14	5	partlycloudy_night
-14	4	partlycloudy_night
+14	4	fair_night
+14	5	fair_night
+14	4	fair_night
 14	6	fair_night
 15	8	fair_night
-15	7	partlycloudy_night
+15	7	fair_night
 15	6	partlycloudy_night
 15	3	partlycloudy_night
 15	0	partlycloudy_day
-15	0	partlycloudy_day
 15	0	fair_day
 15	0	fair_day
-16	1	partlycloudy_day
+15	0	fair_day
+16	1	fair_day
 22	2	partlycloudy_day
 24	1	partlycloudy_day
 26	5	partlycloudy_day
+28	12	partlycloudy_day

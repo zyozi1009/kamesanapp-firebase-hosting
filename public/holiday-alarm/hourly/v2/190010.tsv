@@ -1,5 +1,4 @@
-HA2	190010	1798869600	1798869600	1798867205
-56	4	partlycloudy_day
+HA2	190010	1798873200	1798869600	1798874163
 44	14	partlycloudy_day
 29	23	partlycloudy_night
 19	31	fair_night
@@ -8,17 +7,17 @@ HA2	190010	1798869600	1798869600	1798867205
 8	20	partlycloudy_night
 9	27	partlycloudy_night
 8	14	partlycloudy_night
-7	5	partlycloudy_night
-6	3	partlycloudy_night
-6	2	partlycloudy_night
-6	3	partlycloudy_night
-6	0	partlycloudy_night
+7	5	fair_night
+6	3	fair_night
+6	2	fair_night
+6	3	fair_night
+6	0	fair_night
 6	1	fair_night
-6	0	partlycloudy_night
+6	0	fair_night
 6	0	fair_day
 8	0	fair_day
-15	0	fair_day
-20	0	fair_day
+15	0	clearsky_day
+20	0	clearsky_day
 31	0	fair_day
 36	0	fair_day
 41	0	fair_day
@@ -26,13 +25,13 @@ HA2	190010	1798869600	1798869600	1798867205
 36	0	clearsky_day
 28	0	clearsky_day
 15	0	clearsky_night
-13	0	fair_night
+13	0	clearsky_night
 14	0	clearsky_night
 15	0	clearsky_night
 15	0	clearsky_night
 15	0	clearsky_night
 15	0	clearsky_night
-15	0	fair_night
+15	0	clearsky_night
 15	0	clearsky_night
 16	0	clearsky_night
 15	0	clearsky_night
@@ -45,5 +44,6 @@ HA2	190010	1798869600	1798869600	1798867205
 13	0	clearsky_day
 12	0	clearsky_day
 13	0	clearsky_day
-13	0	fair_day
-18	0	fair_day
+13	0	clearsky_day
+18	0	clearsky_day
+19	0	clearsky_day

@@ -1,10 +1,9 @@
-HA2	090010	1798869600	1798869600	1798867233
-43	13	fair_day
+HA2	090010	1798873200	1798869600	1798874163
 35	0	fair_day
 34	3	fair_night
-35	11	fair_night
-34	13	partlycloudy_night
-32	3	fair_night
+35	11	partlycloudy_night
+34	13	fair_night
+32	3	clearsky_night
 33	5	fair_night
 35	8	fair_night
 35	8	fair_night
@@ -12,22 +11,22 @@ HA2	090010	1798869600	1798869600	1798867233
 34	3	fair_night
 33	6	fair_night
 32	0	fair_night
-28	9	partlycloudy_night
+28	9	fair_night
 24	3	fair_night
 21	8	fair_night
 21	0	fair_day
 17	3	fair_day
 19	0	fair_day
-28	0	clearsky_day
+28	0	fair_day
 34	0	fair_day
 39	0	fair_day
-42	0	clearsky_day
-43	0	clearsky_day
-41	0	clearsky_day
+42	0	fair_day
+43	0	fair_day
+41	0	fair_day
 32	0	fair_day
 24	0	fair_night
 21	0	fair_night
-17	0	fair_night
+17	0	clearsky_night
 16	0	clearsky_night
 18	0	clearsky_night
 18	0	clearsky_night
@@ -46,4 +45,5 @@ HA2	090010	1798869600	1798869600	1798867233
 16	0	clearsky_day
 26	0	clearsky_day
 33	0	clearsky_day
-35	0	clearsky_day
+35	0	fair_day
+34	0	fair_day
