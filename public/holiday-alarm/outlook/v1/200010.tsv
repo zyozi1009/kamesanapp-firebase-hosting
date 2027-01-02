@@ -1,15 +1,15 @@
-HA3	200010	1798848000	1798867205
-1798988400	-8	6	21	1:fog
-1798999200	-9	6	18	1:fog
+HA3	200010	1798848000	1798881583
+1798988400	-8	6	21	1:partlycloudy_night
+1798999200	-9	6	18	1:partlycloudy_night
 1799010000	-8	7	17	1:partlycloudy_night
 1799020800	-5	7	18	1:partlycloudy_day
 1799031600	-1	6	67	1:partlycloudy_day
 1799042400	0	7	67	1:partlycloudy_day
 1799053200	-2	8	47	1:lightsnowshowers_night
-1799064000	-5	6	41	1:lightsnowshowers_night
+1799064000	-5	6	41	1:partlycloudy_night
 1799074800	-5	6	52	1:lightsnowshowers_night
-1799085600	-4	8	64	6:snowshowers_night
-1799096400	-4	9	84	6:snowshowers_night
+1799085600	-4	8	64	1:snowshowers_night
+1799096400	-4	9	84	1:lightsnowshowers_night
 1799107200	-3	6	97	6:lightsnowshowers_day
 1799118000	-1	14	94	6:lightsnowshowers_day
 1799128800	-1	16	97	6:partlycloudy_night

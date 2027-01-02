@@ -1,15 +1,15 @@
-HA3	040020	1798848000	1798867233
+HA3	040020	1798848000	1798881583
 1798988400	-4	48	92	1:partlycloudy_night
 1798999200	-4	42	91	1:partlycloudy_night
 1799010000	-4	23	84	1:partlycloudy_night
 1799020800	-3	11	77	1:partlycloudy_day
 1799031600	-2	12	75	1:lightsleet
-1799042400	-1	13	75	1:lightsnow
+1799042400	-1	13	75	1:lightsleet
 1799053200	-2	7	66	1:lightsnow
 1799064000	-3	6	73	1:lightsnowshowers_night
-1799074800	-3	6	66	1:lightsnow
-1799085600	-4	7	74	6:lightsnow
-1799096400	-4	9	55	6:lightsnow
+1799074800	-3	6	66	1:partlycloudy_night
+1799085600	-4	7	74	1:lightsnow
+1799096400	-4	9	55	1:lightsnow
 1799107200	-3	10	31	6:partlycloudy_day
 1799118000	-1	18	36	6:partlycloudy_day
 1799128800	-1	31	40	6:lightsnowshowers_night

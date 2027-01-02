@@ -1,15 +1,15 @@
-HA3	360010	1798848000	1798867205
+HA3	360010	1798848000	1798881583
 1798988400	5	57	0	1:partlycloudy_night
 1798999200	5	54	0	1:clearsky_night
 1799010000	5	49	0	1:clearsky_night
 1799020800	5	41	0	1:clearsky_day
-1799031600	7	41	0	1:partlycloudy_day
-1799042400	8	37	6	1:partlycloudy_day
-1799053200	9	28	6	1:lightrainshowers_night
-1799064000	9	31	1	1:partlycloudy_night
-1799074800	8	43	9	1:fair_night
-1799085600	7	51	21	6:partlycloudy_night
-1799096400	6	72	15	6:partlycloudy_night
+1799031600	7	41	0	1:clearsky_day
+1799042400	8	37	6	1:fair_day
+1799053200	9	28	6	1:clearsky_night
+1799064000	9	31	1	1:fair_night
+1799074800	8	43	9	1:clearsky_night
+1799085600	7	51	21	1:fair_night
+1799096400	6	72	15	1:lightrainshowers_night
 1799107200	6	72	3	6:clearsky_day
 1799118000	7	79	0	6:clearsky_day
 1799128800	7	76	0	6:partlycloudy_night
